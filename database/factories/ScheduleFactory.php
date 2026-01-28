@@ -26,9 +26,9 @@ class ScheduleFactory extends Factory
         return [
             'resource_id' => Resource::factory(),
             'user_id' => null,
-            'day_of_week' => fake()->numberBetween(0, 6),
-            'start_time' => fake()->time('08:00', '10:00'),
-            'end_time' => fake()->time('17:00', '20:00'),
+            'day_of_week' => $this->faker->numberBetween(0, 6),
+            'start_time' => $this->faker->time('08:00', '10:00'),
+            'end_time' => $this->faker->time('17:00', '20:00'),
             'is_available' => true,
         ];
     }

@@ -27,8 +27,8 @@ class ResourceFactory extends Factory
         return [
             'location_id' => Location::factory(),
             'resource_type_id' => ResourceType::factory(),
-            'name' => fake()->words(2, true),
-            'description' => fake()->optional()->sentence(),
+            'name' => $this->faker->words(2, true),
+            'description' => $this->faker->optional()->sentence(),
             'user_id' => null,
             'capacity' => 1,
             'is_active' => true,
@@ -64,7 +64,7 @@ class ResourceFactory extends Factory
             return [
                 'resource_type_id' => $resourceType->id,
                 'user_id' => null,
-                'name' => fake()->randomElement(['Cancha 1', 'Cancha 2', 'Sala A', 'Consultorio 1']),
+                'name' => $this->faker->randomElement(['Cancha 1', 'Cancha 2', 'Sala A', 'Consultorio 1']),
             ];
         });
     }

@@ -22,7 +22,7 @@ class ResourceTypeFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->randomElement([
+            'name' => $this->faker->randomElement([
                 'Cancha de Fútbol',
                 'Cancha de Tenis',
                 'Cancha de Baloncesto',
@@ -32,7 +32,7 @@ class ResourceTypeFactory extends Factory
                 'Consultorio Médico',
                 'Consultorio Dental',
             ]),
-            'description' => fake()->optional()->sentence(),
+            'description' => $this->faker->optional()->sentence(),
             'is_human' => false,
         ];
     }
@@ -44,7 +44,7 @@ class ResourceTypeFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'is_human' => true,
-            'name' => fake()->randomElement([
+            'name' => $this->faker->randomElement([
                 'Entrenador Personal',
                 'Instructor de Yoga',
                 'Peluquero',
@@ -62,7 +62,7 @@ class ResourceTypeFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'is_human' => false,
-            'name' => fake()->randomElement([
+            'name' => $this->faker->randomElement([
                 'Cancha de Fútbol',
                 'Cancha de Tenis',
                 'Cancha de Baloncesto',

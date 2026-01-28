@@ -23,9 +23,9 @@ class LocationFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->company() . ' ' . fake()->randomElement(['Sede', 'Sucursal', 'Oficina']),
-            'address' => fake()->address(),
-            'timezone' => fake()->randomElement(['America/Bogota', 'America/Mexico_City', 'America/New_York', 'UTC']),
+            'name' => $this->faker->company() . ' ' . $this->faker->randomElement(['Sede', 'Sucursal', 'Oficina']),
+            'address' => $this->faker->address(),
+            'timezone' => $this->faker->randomElement(['America/Bogota', 'America/Mexico_City', 'America/New_York', 'UTC']),
             'is_active' => true,
         ];
     }

@@ -27,7 +27,7 @@ class ReservationFactory extends Factory
      */
     public function definition(): array
     {
-        $start = fake()->dateTimeBetween('+1 day', '+30 days');
+        $start = $this->faker->dateTimeBetween('+1 day', '+30 days');
         $service = Service::factory()->create();
         $end = Carbon::parse($start)
             ->addMinutes($service->buffer_before)
@@ -46,7 +46,7 @@ class ReservationFactory extends Factory
             'recurring_rule_id' => null,
             'parent_reservation_id' => null,
             'timezone' => 'UTC',
-            'notes' => fake()->optional()->sentence(),
+            'notes' => $this->faker->optional()->sentence(),
             'internal_notes' => null,
             'metadata' => null,
         ];
@@ -78,7 +78,7 @@ class ReservationFactory extends Factory
     public function completed(): static
     {
         return $this->state(function (array $attributes) {
-            $start = fake()->dateTimeBetween('-30 days', '-1 day');
+            $start = $this->faker->dateTimeBetween('-30 days', '-1 day');
             $service = Service::find($attributes['service_id'] ?? null) ?? Service::factory()->create();
             $end = Carbon::parse($start)
                 ->addMinutes($service->buffer_before)
@@ -99,7 +99,7 @@ class ReservationFactory extends Factory
     public function forResourceAndService(Resource $resource, Service $service): static
     {
         return $this->state(function (array $attributes) use ($resource, $service) {
-            $start = fake()->dateTimeBetween('+1 day', '+30 days');
+            $start = $this->faker->dateTimeBetween('+1 day', '+30 days');
             $end = Carbon::parse($start)
                 ->addMinutes($service->buffer_before)
                 ->addMinutes($service->duration)
