@@ -182,11 +182,6 @@
                                             <textarea id="location_address" wire:model.blur="location_address" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm"></textarea>
                                             @error('location_address') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                                         </div>
-                                        <div>
-                                            <label for="timezone" class="block text-sm font-medium text-gray-700">Zona horaria</label>
-                                            <input type="text" id="timezone" wire:model.blur="timezone" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
-                                            @error('timezone') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
-                                        </div>
                                     @endif
                                 </div>
                             </div>
@@ -194,13 +189,16 @@
                     @endif
 
                     <!-- Navigation Buttons -->
-                    <div class="mt-8 flex items-center justify-between border-t border-gray-200 pt-6">
+                    <div class="mt-8 flex items-center justify-between border-t border-gray-200 dark:border-gray-700 pt-6">
                         <button
                             wire:click="previousStep"
                             type="button"
-                            class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 {{ $this->currentStep === 1 ? 'invisible' : '' }}"
+                            class="inline-flex items-center justify-center px-6 py-3 border-2 border-gray-300 dark:border-gray-600 rounded-lg shadow-md text-base font-semibold text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-colors duration-200 {{ $this->currentStep === 1 ? 'invisible' : '' }}"
                             {{ $this->currentStep === 1 ? 'disabled' : '' }}
                         >
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                            </svg>
                             Anterior
                         </button>
 
@@ -208,16 +206,22 @@
                             <button
                                 wire:click="nextStep"
                                 type="button"
-                                class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
+                                class="inline-flex items-center justify-center px-8 py-3 border-2 border-transparent rounded-lg shadow-lg text-base font-semibold text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200 transform hover:scale-105"
                             >
                                 Siguiente
+                                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
                             </button>
                         @else
                             <button
                                 wire:click="save"
                                 type="button"
-                                class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-success-600 hover:bg-success-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-success-500"
+                                class="inline-flex items-center justify-center px-8 py-3 border-2 border-transparent rounded-lg shadow-lg text-base font-semibold text-white bg-green-600 hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-all duration-200 transform hover:scale-105"
                             >
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
                                 {{ $this->isEditMode ? 'Guardar Cambios' : 'Finalizar Instalación' }}
                             </button>
                         @endif

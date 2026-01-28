@@ -35,7 +35,6 @@ class SetupWizard extends Component
     // Step 3: Location
     public ?string $location_name = null;
     public ?string $location_address = null;
-    public string $timezone = '';
 
     public int $currentStep = 1;
     public const TOTAL_STEPS = 4;
@@ -55,9 +54,7 @@ class SetupWizard extends Component
             $this->loadExistingData();
         }
 
-        if (empty($this->timezone)) {
-            $this->timezone = config('app.timezone', 'UTC');
-        }
+        // Timezone is fixed to Colombia in app config
     }
 
     protected function loadExistingData(): void
@@ -74,7 +71,6 @@ class SetupWizard extends Component
         if ($firstLocation) {
             $this->location_name = $firstLocation->name;
             $this->location_address = $firstLocation->address;
-            $this->timezone = $firstLocation->timezone ?? config('app.timezone', 'UTC');
         }
     }
 
@@ -113,7 +109,6 @@ class SetupWizard extends Component
             3 => [
                 'location_name' => 'nullable|string|max:255',
                 'location_address' => 'nullable|string',
-                'timezone' => 'nullable|string|max:255',
             ],
             default => [],
         };
@@ -152,13 +147,13 @@ class SetupWizard extends Component
                     $firstLocation->update([
                         'name' => $this->location_name,
                         'address' => $this->location_address,
-                        'timezone' => $this->timezone ?: config('app.timezone', 'UTC'),
+                        'timezone' => config('app.timezone', 'America/Bogota'),
                     ]);
                 } else {
                     Location::create([
                         'name' => $this->location_name,
                         'address' => $this->location_address,
-                        'timezone' => $this->timezone ?: config('app.timezone', 'UTC'),
+                        'timezone' => config('app.timezone', 'America/Bogota'),
                         'is_active' => true,
                     ]);
                 }

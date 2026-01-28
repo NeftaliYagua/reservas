@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Enums\ReservationStatus;
+use App\Enums\UserRole;
+use App\Models\InstallationStatus;
+use App\Models\LegalSetting;
 use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\Resource;
@@ -13,13 +16,15 @@ use App\Models\Schedule;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 /**
  * Staging Seeder
  *
  * Seeds comprehensive test data for staging/development environment.
- * This seeder creates a full dataset with multiple locations, resources,
- * services, users, schedules, and reservations for testing purposes.
+ * This seeder replicates the SetupWizard functionality to avoid manual registration
+ * and creates a full dataset with multiple locations, resources, services, users,
+ * schedules, and reservations for testing purposes.
  */
 class StagingSeeder extends Seeder
 {
@@ -29,19 +34,72 @@ class StagingSeeder extends Seeder
     public function run(): void
     {
         $this->command->info('Seeding staging database with test data...');
+        $this->command->info('Replicating SetupWizard functionality...');
 
-        // Create multiple locations
-        $locations = [
-            Location::factory()->create([
+        // Step 1: Create superuser (same as SetupWizard)
+        $superuser = User::firstOrCreate(
+            ['email' => 'admin@cortex-ia.com.co'],
+            [
+                'name' => 'Neftali Yagua',
+                'email' => 'admin@cortex-ia.com.co',
+                'password' => Hash::make('password'),
+                'role' => UserRole::SUPERUSER,
+            ]
+        );
+
+        if ($superuser->wasRecentlyCreated) {
+            $this->command->info('✓ Created superuser: '.$superuser->email);
+        } else {
+            $this->command->info('✓ Superuser already exists: '.$superuser->email);
+        }
+
+        // Mark system as installed (same as SetupWizard)
+        InstallationStatus::getInstance()->markAsInstalled($superuser);
+        $this->command->info('✓ System marked as installed');
+
+        // Step 2: Configure legal settings (same as SetupWizard)
+        LegalSetting::getInstance()->updateSettings([
+            'business_name' => 'Cortex IA - Staging',
+            'trade_registry' => 'STAGING-123456',
+            'legal_address' => 'Calle Principal 123, Bogotá, Colombia',
+            'phone' => '+57 1 234 5678',
+            'email' => 'contacto@cortex-ia.com.co',
+            'tax_id' => '900123456-7',
+        ]);
+        $this->command->info('✓ Legal settings configured');
+
+        // Step 3: Create first location (same as SetupWizard)
+        $firstLocation = Location::first();
+        if (!$firstLocation) {
+            $firstLocation = Location::create([
                 'name' => 'Sede Principal',
                 'address' => 'Calle Principal 123, Bogotá',
                 'timezone' => 'America/Bogota',
-            ]),
-            Location::factory()->create([
-                'name' => 'Sede Norte',
-                'address' => 'Avenida Norte 456, Medellín',
+                'is_active' => true,
+            ]);
+            $this->command->info('✓ Created first location: '.$firstLocation->name);
+        } else {
+            $firstLocation->update([
+                'name' => 'Sede Principal',
+                'address' => 'Calle Principal 123, Bogotá',
                 'timezone' => 'America/Bogota',
-            ]),
+                'is_active' => true,
+            ]);
+            $this->command->info('✓ Updated first location: '.$firstLocation->name);
+        }
+
+        // Create additional locations for comprehensive testing
+        $locations = [
+            $firstLocation,
+            Location::firstOrCreate(
+                ['name' => 'Sede Norte'],
+                [
+                    'name' => 'Sede Norte',
+                    'address' => 'Avenida Norte 456, Medellín',
+                    'timezone' => 'America/Bogota',
+                    'is_active' => true,
+                ]
+            ),
         ];
 
         $this->command->info('✓ Created '.count($locations).' locations');
