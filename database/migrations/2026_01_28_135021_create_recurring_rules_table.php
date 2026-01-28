@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('recurring_rules', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('reservation_id')->nullable()->constrained()->nullOnDelete();
+            $table->unsignedBigInteger('reservation_id')->nullable();
             $table->string('frequency');
             $table->integer('interval')->default(1);
             $table->date('end_date')->nullable();
