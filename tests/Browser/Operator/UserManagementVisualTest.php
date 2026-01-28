@@ -377,7 +377,7 @@ class UserManagementVisualTest extends DuskTestCase
                 ->within("tr[wire\\:key='{$userId}']", function ($row) {
                     $row->assertMissing('button[aria-label*="Delete"]');
                 });
-            
+
             // Verify user still exists
             $this->assertDatabaseHas('users', ['id' => $userId]);
         });
@@ -402,7 +402,7 @@ class UserManagementVisualTest extends DuskTestCase
                 ->waitFor('.fi-modal', 5)
                 ->press('Eliminar')
                 ->pause(2000); // Wait for Livewire to process deletion
-            
+
             // Verify user was deleted
             $this->assertDatabaseMissing('users', ['id' => $userId]);
         });
@@ -424,7 +424,7 @@ class UserManagementVisualTest extends DuskTestCase
                     $row->click('input[type="checkbox"]');
                 })
                 ->pause(2000); // Wait for Livewire to update
-            
+
             // Verify database was updated
             $targetUser->refresh();
             $this->assertNotEquals($initialStatus, $targetUser->status, 'Status should have been toggled');
@@ -446,7 +446,7 @@ class UserManagementVisualTest extends DuskTestCase
                 ->within("tr[wire\\:key='{$targetUser->id}']", function ($row) {
                     $row->assertAttribute('input[type="checkbox"]', 'disabled', 'true');
                 });
-            
+
             // Verify database was NOT updated
             $targetUser->refresh();
             $this->assertEquals($initialStatus, $targetUser->status, 'Status should not have changed');
@@ -487,7 +487,7 @@ class UserManagementVisualTest extends DuskTestCase
                 ->press('Guardar')
                 ->waitFor('.fi-notification-success', 10)
                 ->pause(1000);
-            
+
             // Verify user was updated
             $this->assertDatabaseHas('users', [
                 'id' => $targetUser->id,
@@ -510,7 +510,7 @@ class UserManagementVisualTest extends DuskTestCase
                 ->press('Guardar')
                 ->waitFor('.fi-notification-success', 10)
                 ->pause(1000);
-            
+
             // Verify password was updated
             $targetUser->refresh();
             $this->assertTrue(\Illuminate\Support\Facades\Hash::check('newpassword123', $targetUser->password));
@@ -532,7 +532,7 @@ class UserManagementVisualTest extends DuskTestCase
                 ->press('Guardar')
                 ->waitFor('.fi-notification-success', 10)
                 ->pause(1000);
-            
+
             // Verify password was NOT changed
             $targetUser->refresh();
             $this->assertEquals($originalPassword, $targetUser->password);

@@ -19,11 +19,11 @@ class EnsureOperatorRole
     {
         $user = $request->user();
 
-        if (!$user) {
+        if (! $user) {
             abort(403, 'Access denied. Authentication required.');
         }
 
-        if (!$user->canManageOperations()) {
+        if (! $user->canManageOperations()) {
             abort(403, 'Access denied. Operator or Admin role required.');
         }
 

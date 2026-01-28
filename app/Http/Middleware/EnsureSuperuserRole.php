@@ -17,7 +17,7 @@ class EnsureSuperuserRole
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!$request->user() || !$request->user()->isSuperuser()) {
+        if (! $request->user() || ! $request->user()->isSuperuser()) {
             abort(403, 'Access denied. Superuser role required.');
         }
 

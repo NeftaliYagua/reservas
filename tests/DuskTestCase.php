@@ -20,7 +20,7 @@ abstract class DuskTestCase extends BaseTestCase
         if (! static::runningInSail()) {
             // Only start ChromeDriver if it's not already running
             $driverUrl = $_ENV['DUSK_DRIVER_URL'] ?? env('DUSK_DRIVER_URL') ?? 'http://localhost:9515';
-            $ch = curl_init($driverUrl . '/status');
+            $ch = curl_init($driverUrl.'/status');
             curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
             curl_setopt($ch, CURLOPT_TIMEOUT, 1);
             $response = @curl_exec($ch);

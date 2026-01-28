@@ -10,7 +10,7 @@ return [
     'services' => 'Servicios',
     'users' => 'Usuarios',
     'security' => 'Seguridad',
-    
+
     // Common actions
     'create' => 'Crear',
     'edit' => 'Editar',
@@ -21,7 +21,7 @@ return [
     'search' => 'Buscar',
     'filter' => 'Filtrar',
     'actions' => 'Acciones',
-    
+
     // Status
     'active' => 'Activo',
     'inactive' => 'Inactivo',
@@ -29,7 +29,7 @@ return [
     'confirmed' => 'Confirmado',
     'cancelled' => 'Cancelado',
     'completed' => 'Completado',
-    
+
     // Fields
     'name' => 'Nombre',
     'email' => 'Correo Electrónico',

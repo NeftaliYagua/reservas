@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Services;
 
-use App\Models\Resource;
 use App\Models\Reservation;
+use App\Models\Resource;
 use App\Models\Schedule;
 use App\Models\Service;
 use App\Services\AvailabilityService;
@@ -22,7 +22,7 @@ class AvailabilityServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->service = new AvailabilityService();
+        $this->service = new AvailabilityService;
     }
 
     public function test_check_availability_returns_true_when_resource_is_available(): void

@@ -15,7 +15,7 @@ class ReservationsCalendar extends CalendarWidget
 {
     protected int|string|array $columnSpan = 'full';
 
-    protected function getEvents(FetchInfo $info): Collection | array | Builder
+    protected function getEvents(FetchInfo $info): Collection|array|Builder
     {
         $user = Auth::user();
         $resourceId = $user?->resource?->id;

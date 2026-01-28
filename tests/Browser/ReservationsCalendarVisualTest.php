@@ -10,7 +10,6 @@ use App\Models\InstallationStatus;
 use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\Resource;
-use App\Models\Schedule;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseMigrations;

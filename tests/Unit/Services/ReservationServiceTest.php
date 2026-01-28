@@ -6,16 +6,14 @@ namespace Tests\Unit\Services;
 
 use App\Enums\ReservationStatus;
 use App\Models\Location;
-use App\Models\RecurringRule;
-use App\Models\Resource;
 use App\Models\Reservation;
+use App\Models\Resource;
 use App\Models\Schedule;
 use App\Models\Service;
 use App\Models\User;
 use App\Services\AvailabilityService;
 use App\Services\ReservationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class ReservationServiceTest extends TestCase
@@ -27,7 +25,7 @@ class ReservationServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $availabilityService = new AvailabilityService();
+        $availabilityService = new AvailabilityService;
         $this->service = new ReservationService($availabilityService);
     }
 

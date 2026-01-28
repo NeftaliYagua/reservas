@@ -67,7 +67,7 @@ class ReservationTest extends TestCase
         ]);
         $start = Carbon::parse('2024-01-15 10:00:00');
         $resource = Resource::factory()->create();
-        $reservation = new Reservation();
+        $reservation = new Reservation;
         $calculatedEnd = $reservation->calculateEnd($start, $service);
         $expectedEnd = $start->copy()->addMinutes(75);
         $this->assertEquals($expectedEnd->format('Y-m-d H:i:s'), $calculatedEnd->format('Y-m-d H:i:s'));

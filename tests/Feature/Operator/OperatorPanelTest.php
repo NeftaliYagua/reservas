@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Operator;
 
-use App\Enums\UserRole;
 use App\Models\User;
 use Database\Seeders\StagingSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;

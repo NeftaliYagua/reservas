@@ -6,7 +6,6 @@ namespace Tests\Unit\Models;
 
 use App\Enums\UserRole;
 use App\Models\User;
-use Filament\Panel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
