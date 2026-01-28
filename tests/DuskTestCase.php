@@ -94,6 +94,16 @@ abstract class DuskTestCase extends BaseTestCase
     }
 
     /**
+     * Determine the application's base URL.
+     *
+     * @return string
+     */
+    protected function baseUrl(): string
+    {
+        return rtrim(env('APP_URL', 'http://127.0.0.1:8000'), '/');
+    }
+
+    /**
      * Load staging data for realistic test scenarios.
      */
     protected function loadStagingData(): void
