@@ -9,22 +9,33 @@ use App\Models\InstallationStatus;
 use App\Models\LegalSetting;
 use App\Models\Location;
 use App\Models\User;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Concerns\InteractsWithForms;
-use Filament\Forms\Contracts\HasForms;
-use Filament\Forms\Form;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Component;
 
-class SetupWizard extends Component implements HasForms
+class SetupWizard extends Component
 {
-    use InteractsWithForms;
+    // Step 1: Superuser
+    public string $name = '';
+    public string $email = '';
+    public string $password = '';
+    public string $password_confirmation = '';
 
-    public ?array $data = [];
+    // Step 2: Legal
+    public string $business_name = '';
+    public ?string $trade_registry = null;
+    public string $legal_address = '';
+    public string $phone = '';
+    public string $contact_email = '';
+    public ?string $tax_id = null;
+
+    // Step 3: Location
+    public ?string $location_name = null;
+    public ?string $location_address = null;
+    public string $timezone = '';
+
     public int $currentStep = 1;
     public const TOTAL_STEPS = 4;
 
@@ -34,88 +45,7 @@ class SetupWizard extends Component implements HasForms
             redirect()->route('login');
         }
 
-        $this->form->fill();
-    }
-
-    public function form(Form $form): Form
-    {
-        $step = $this->currentStep;
-
-        return $form
-            ->schema([
-                ...$this->getStepSchema($step),
-            ])
-            ->statePath('data');
-    }
-
-    protected function getStepSchema(int $step): array
-    {
-        return match ($step) {
-            1 => [
-                TextInput::make('name')
-                    ->label('Nombre completo')
-                    ->required()
-                    ->maxLength(255),
-                TextInput::make('email')
-                    ->label('Correo electrónico')
-                    ->email()
-                    ->required()
-                    ->unique('users', 'email')
-                    ->maxLength(255),
-                TextInput::make('password')
-                    ->label('Contraseña')
-                    ->password()
-                    ->required()
-                    ->minLength(8)
-                    ->confirmed(),
-                TextInput::make('password_confirmation')
-                    ->label('Confirmar contraseña')
-                    ->password()
-                    ->required(),
-            ],
-            2 => [
-                TextInput::make('business_name')
-                    ->label('Nombre comercial')
-                    ->required()
-                    ->maxLength(255),
-                TextInput::make('trade_registry')
-                    ->label('Registro de comercio')
-                    ->maxLength(255),
-                Textarea::make('legal_address')
-                    ->label('Dirección legal')
-                    ->required()
-                    ->rows(3),
-                TextInput::make('phone')
-                    ->label('Teléfono principal')
-                    ->tel()
-                    ->required()
-                    ->maxLength(50),
-                TextInput::make('contact_email')
-                    ->label('Email de contacto')
-                    ->email()
-                    ->required()
-                    ->maxLength(255),
-                TextInput::make('tax_id')
-                    ->label('NIT/RUT')
-                    ->maxLength(50),
-            ],
-            3 => [
-                TextInput::make('location_name')
-                    ->label('Nombre de la ubicación')
-                    ->maxLength(255),
-                Textarea::make('location_address')
-                    ->label('Dirección')
-                    ->rows(3),
-                TextInput::make('timezone')
-                    ->label('Zona horaria')
-                    ->default(config('app.timezone'))
-                    ->maxLength(255),
-            ],
-            4 => [
-                // Summary step - handled in view
-            ],
-            default => [],
-        };
+        $this->timezone = config('app.timezone', 'UTC');
     }
 
     public function nextStep(): void
@@ -137,23 +67,23 @@ class SetupWizard extends Component implements HasForms
     {
         $rules = match ($step) {
             1 => [
-                'data.name' => 'required|string|max:255',
-                'data.email' => 'required|email|unique:users,email|max:255',
-                'data.password' => 'required|string|min:8|confirmed',
-                'data.password_confirmation' => 'required|string',
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|unique:users,email|max:255',
+                'password' => 'required|string|min:8|confirmed',
+                'password_confirmation' => 'required|string',
             ],
             2 => [
-                'data.business_name' => 'required|string|max:255',
-                'data.legal_address' => 'required|string',
-                'data.phone' => 'required|string|max:50',
-                'data.contact_email' => 'required|email|max:255',
-                'data.trade_registry' => 'nullable|string|max:255',
-                'data.tax_id' => 'nullable|string|max:50',
+                'business_name' => 'required|string|max:255',
+                'legal_address' => 'required|string',
+                'phone' => 'required|string|max:50',
+                'contact_email' => 'required|email|max:255',
+                'trade_registry' => 'nullable|string|max:255',
+                'tax_id' => 'nullable|string|max:50',
             ],
             3 => [
-                'data.location_name' => 'nullable|string|max:255',
-                'data.location_address' => 'nullable|string',
-                'data.timezone' => 'nullable|string|max:255',
+                'location_name' => 'nullable|string|max:255',
+                'location_address' => 'nullable|string',
+                'timezone' => 'nullable|string|max:255',
             ],
             default => [],
         };
@@ -164,30 +94,29 @@ class SetupWizard extends Component implements HasForms
     public function save(): void
     {
         $this->validateStep(4);
-        $data = $this->form->getState();
 
-        DB::transaction(function () use ($data) {
+        DB::transaction(function () {
             $superuser = User::create([
-                'name' => $data['name'],
-                'email' => $data['email'],
-                'password' => Hash::make($data['password']),
+                'name' => $this->name,
+                'email' => $this->email,
+                'password' => Hash::make($this->password),
                 'role' => UserRole::SUPERUSER,
             ]);
 
             LegalSetting::getInstance()->updateSettings([
-                'business_name' => $data['business_name'],
-                'trade_registry' => $data['trade_registry'] ?? null,
-                'legal_address' => $data['legal_address'],
-                'phone' => $data['phone'],
-                'email' => $data['contact_email'],
-                'tax_id' => $data['tax_id'] ?? null,
+                'business_name' => $this->business_name,
+                'trade_registry' => $this->trade_registry,
+                'legal_address' => $this->legal_address,
+                'phone' => $this->phone,
+                'email' => $this->contact_email,
+                'tax_id' => $this->tax_id,
             ]);
 
-            if (! empty($data['location_name'])) {
+            if (! empty($this->location_name)) {
                 Location::create([
-                    'name' => $data['location_name'],
-                    'address' => $data['location_address'] ?? null,
-                    'timezone' => $data['timezone'] ?? config('app.timezone'),
+                    'name' => $this->location_name,
+                    'address' => $this->location_address,
+                    'timezone' => $this->timezone ?: config('app.timezone', 'UTC'),
                     'is_active' => true,
                 ]);
             }
