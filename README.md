@@ -7,8 +7,14 @@
 - ✅ Revisar `.cursor/rules/developer.mdc`
 - ✅ Revisar `.cursor/rules/security.mdc`
 - ✅ Revisar `.cursor/rules/solid.mdc`
+- ✅ **Laravel Pint verifica automáticamente** (pre-commit hook instalado)
 
 **Las reglas son LA LEY. No hay excepciones.**
+
+**Git Hooks:**
+- El proyecto incluye un pre-commit hook que ejecuta `vendor/bin/pint --test` antes de cada commit.
+- Si Pint encuentra problemas de formato, el commit será **abortado automáticamente**.
+- Para instalar el hook: `./scripts/install-git-hooks.sh`
 
 ---
 
