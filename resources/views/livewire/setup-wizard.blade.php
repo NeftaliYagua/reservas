@@ -21,7 +21,7 @@
                     ] as $stepInfo)
                         <div class="flex items-center flex-1">
                             <div class="flex flex-col items-center flex-1">
-                                <div class="w-10 h-10 rounded-full flex items-center justify-center {{ $this->currentStep >= $stepInfo['step'] ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-600' }}">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center {{ $this->currentStep >= $stepInfo['step'] ? 'bg-blue-600 text-white dark:bg-blue-500' : 'bg-gray-200 text-gray-600 dark:bg-gray-700 dark:text-gray-400' }}">
                                     @if($this->currentStep > $stepInfo['step'])
                                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
@@ -30,12 +30,12 @@
                                         <span class="font-semibold">{{ $stepInfo['step'] }}</span>
                                     @endif
                                 </div>
-                                <span class="mt-2 text-xs font-medium {{ $this->currentStep >= $stepInfo['step'] ? 'text-primary-600' : 'text-gray-500' }}">
+                                <span class="mt-2 text-xs font-medium {{ $this->currentStep >= $stepInfo['step'] ? 'text-blue-600 dark:text-blue-400' : 'text-gray-500 dark:text-gray-400' }}">
                                     {{ $stepInfo['label'] }}
                                 </span>
                             </div>
                             @if(!$loop->last)
-                                <div class="flex-1 h-0.5 mx-2 {{ $this->currentStep > $stepInfo['step'] ? 'bg-primary-600' : 'bg-gray-200' }}"></div>
+                                <div class="flex-1 h-0.5 mx-2 {{ $this->currentStep > $stepInfo['step'] ? 'bg-blue-600 dark:bg-blue-500' : 'bg-gray-200 dark:bg-gray-700' }}"></div>
                             @endif
                         </div>
                     @endforeach
@@ -43,7 +43,7 @@
             </div>
 
             <!-- Form Card -->
-            <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+            <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg border border-gray-200 dark:border-gray-700">
                 <div class="p-6 sm:p-8">
                     @if($this->currentStep === 4)
                         <!-- Summary Step -->
