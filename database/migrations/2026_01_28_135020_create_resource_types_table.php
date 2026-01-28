@@ -31,7 +31,7 @@ return new class extends Migration
                 $table->dropForeign(['resource_type_id']);
             });
         }
-        
+
         Schema::dropIfExists('resource_types');
     }
 };

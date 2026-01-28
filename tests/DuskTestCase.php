@@ -21,7 +21,7 @@ abstract class DuskTestCase extends BaseTestCase
             // Kill any existing ChromeDriver processes to avoid conflicts
             exec('pkill -f "chromedriver.*9515" 2>/dev/null', $output, $return);
             sleep(1);
-            
+
             // Only start ChromeDriver if it's not already running
             $driverUrl = $_ENV['DUSK_DRIVER_URL'] ?? env('DUSK_DRIVER_URL') ?? 'http://localhost:9515';
             $ch = curl_init($driverUrl.'/status');
@@ -34,13 +34,13 @@ abstract class DuskTestCase extends BaseTestCase
             if ($httpCode !== 200) {
                 static::startChromeDriver(['--port=9515', '--log-level=WARNING']);
             }
-            
+
             // Start Laravel server if not running
             $appUrl = $_ENV['APP_URL'] ?? env('APP_URL', 'http://127.0.0.1:8000');
             $parsedUrl = parse_url($appUrl);
             $host = $parsedUrl['host'] ?? '127.0.0.1';
             $port = $parsedUrl['port'] ?? 8000;
-            
+
             $serverCheck = @fsockopen($host, $port, $errno, $errstr, 1);
             if (! $serverCheck) {
                 // Start server in background
@@ -57,7 +57,6 @@ abstract class DuskTestCase extends BaseTestCase
             }
         }
     }
-    
 
     /**
      * Create the RemoteWebDriver instance.
@@ -95,8 +94,6 @@ abstract class DuskTestCase extends BaseTestCase
 
     /**
      * Determine the application's base URL.
-     *
-     * @return string
      */
     protected function baseUrl(): string
     {

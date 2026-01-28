@@ -28,7 +28,7 @@ return new class extends Migration
     {
         $connection = Schema::getConnection();
         $database = $connection->getDatabaseName();
-        
+
         $result = $connection->selectOne(
             "SELECT 1 FROM information_schema.table_constraints 
              WHERE constraint_schema = 'public' 
@@ -36,7 +36,7 @@ return new class extends Migration
              AND constraint_name = ?",
             [$table, $constraint]
         );
-        
+
         return $result !== null;
     }
 

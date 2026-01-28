@@ -19,8 +19,13 @@ class UserManagementVisualTest extends DuskTestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->markSystemAsInstalled();
-        $this->seed(StagingSeeder::class);
+
+        // DatabaseMigrations trait runs migrations automatically
+        // Mark system as installed after migrations complete
+        $this->afterApplicationCreated(function () {
+            $this->markSystemAsInstalled();
+            $this->seed(StagingSeeder::class);
+        });
     }
 
     protected function markSystemAsInstalled(): void
