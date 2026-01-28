@@ -54,15 +54,23 @@ class InstallationStatus extends Model
     /**
      * Get the singleton instance.
      */
-    public static function getInstance(): self
+    public static function getInstance(): ?self
     {
-        $instance = self::first();
-        if (!$instance) {
-            $instance = self::create([
-                'is_installed' => false,
-            ]);
+        try {
+            $instance = self::first();
+            if (!$instance) {
+                $instance = self::create([
+                    'is_installed' => false,
+                ]);
+            }
+            return $instance;
+        } catch (\Illuminate\Database\QueryException $e) {
+            // If table doesn't exist (e.g., during tests), return null
+            if (str_contains($e->getMessage(), 'no such table')) {
+                return null;
+            }
+            throw $e;
         }
-        return $instance;
     }
 
     /**
@@ -70,7 +78,8 @@ class InstallationStatus extends Model
      */
     public static function isInstalled(): bool
     {
-        return self::getInstance()->is_installed;
+        $instance = self::getInstance();
+        return $instance?->is_installed ?? false;
     }
 
     /**
