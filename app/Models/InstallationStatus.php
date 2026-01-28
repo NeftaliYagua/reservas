@@ -66,11 +66,21 @@ class InstallationStatus extends Model
 
             return $instance;
         } catch (\Illuminate\Database\QueryException $e) {
-            // If table doesn't exist (e.g., during tests), return null
-            if (str_contains($e->getMessage(), 'no such table')) {
+            // If table doesn't exist (MySQL: 42S02, SQLite: no such table, PostgreSQL: does not exist)
+            $message = $e->getMessage();
+            $code = $e->getCode();
+
+            if ($code === '42S02' || // MySQL: Base table or view not found
+                str_contains($message, 'no such table') || // SQLite
+                str_contains($message, "doesn't exist") || // MySQL/SQLite
+                str_contains($message, 'does not exist') || // PostgreSQL
+                str_contains($message, 'Base table or view not found')) { // MySQL
                 return null;
             }
             throw $e;
+        } catch (\Exception $e) {
+            // For any other exception (PDOException, etc.), return null to allow setup
+            return null;
         }
     }
 
@@ -85,20 +95,30 @@ class InstallationStatus extends Model
                 $instance = self::getInstance();
                 if (! $instance) {
                     // In testing, if no instance exists, create one marked as installed
-                    $instance = self::create([
-                        'is_installed' => true,
-                        'installed_at' => now(),
-                    ]);
+                    try {
+                        $instance = self::create([
+                            'is_installed' => true,
+                            'installed_at' => now(),
+                        ]);
 
-                    return true;
+                        return true;
+                    } catch (\Exception $e) {
+                        // If creation fails, assume installed for testing
+                        return true;
+                    }
                 }
 
                 // If instance exists but not installed, mark it as installed in testing
                 if (! $instance->is_installed) {
-                    $instance->update([
-                        'is_installed' => true,
-                        'installed_at' => $instance->installed_at ?? now(),
-                    ]);
+                    try {
+                        $instance->update([
+                            'is_installed' => true,
+                            'installed_at' => $instance->installed_at ?? now(),
+                        ]);
+                    } catch (\Exception $e) {
+                        // If update fails, assume installed for testing
+                        return true;
+                    }
                 }
 
                 return $instance->is_installed;
@@ -108,9 +128,14 @@ class InstallationStatus extends Model
             }
         }
 
-        $instance = self::getInstance();
+        try {
+            $instance = self::getInstance();
 
-        return $instance?->is_installed ?? false;
+            return $instance?->is_installed ?? false;
+        } catch (\Exception $e) {
+            // If any error occurs (table doesn't exist, connection failed, etc.), assume not installed to allow setup
+            return false;
+        }
     }
 
     /**

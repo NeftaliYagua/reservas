@@ -26,6 +26,22 @@ class ProductionSeeder extends Seeder
     {
         $this->command->info('Seeding production database...');
 
+        // Mark system as installed (required for middleware)
+        $installationStatus = \App\Models\InstallationStatus::first();
+        if ($installationStatus) {
+            $installationStatus->update([
+                'is_installed' => true,
+                'installed_at' => $installationStatus->installed_at ?? now(),
+            ]);
+        } else {
+            \App\Models\InstallationStatus::create([
+                'is_installed' => true,
+                'installed_at' => now(),
+            ]);
+        }
+
+        $this->command->info('✓ Marked system as installed');
+
         // Create a default location
         $location = Location::factory()->create([
             'name' => 'Sede Principal',

@@ -18,7 +18,23 @@ class EnsureSystemInstalled
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (! InstallationStatus::isInstalled()) {
+        try {
+            if (! InstallationStatus::isInstalled()) {
+                // Allow access to setup route even if not installed
+                if ($request->routeIs('setup')) {
+                    return $next($request);
+                }
+
+                return redirect()->route('setup');
+            }
+        } catch (\Exception $e) {
+            // If database error (table doesn't exist, connection failed, etc.)
+            // Allow access to setup route to fix the issue
+            if ($request->routeIs('setup')) {
+                return $next($request);
+            }
+
+            // For other routes, redirect to setup
             return redirect()->route('setup');
         }
 
