@@ -35,6 +35,8 @@ abstract class DuskTestCase extends BaseTestCase
                 static::startChromeDriver(['--port=9515', '--log-level=WARNING']);
             }
         }
+        
+        static::startServer();
     }
 
     /**
