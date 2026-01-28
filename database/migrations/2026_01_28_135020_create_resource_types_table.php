@@ -25,6 +25,13 @@ return new class extends Migration
      */
     public function down(): void
     {
+        // Drop foreign key constraint first if it exists
+        if (Schema::hasTable('resources')) {
+            Schema::table('resources', function (Blueprint $table) {
+                $table->dropForeign(['resource_type_id']);
+            });
+        }
+        
         Schema::dropIfExists('resource_types');
     }
 };
