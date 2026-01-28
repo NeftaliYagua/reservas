@@ -2,7 +2,7 @@
   "name": "Reservas",
   "description": "Sistema de reservas PaaS - Plataforma de reservas genérica para múltiples casos de uso",
   "repository": "https://github.com/cortex-ia-com-co/reservas",
-  "logo": "https://laravel.com/img/logomark.min.svg",
+  "logo": "https://github.com/cortex-ia-com-co.png",
   "keywords": [
     "laravel",
     "reservas",
@@ -46,8 +46,8 @@
       "required": true
     },
     "DB_CONNECTION": {
-      "description": "Tipo de base de datos (pgsql para Heroku Postgres)",
-      "value": "pgsql",
+      "description": "Tipo de base de datos (mysql para JawsDB)",
+      "value": "mysql",
       "required": true
     },
     "SESSION_DRIVER": {
@@ -113,8 +113,15 @@
     }
   },
   "addons": [
-    "heroku-postgresql:essential-0",
-    "heroku-redis:mini"
+    {
+      "plan": "jawsdb:kitefin"
+    },
+    {
+      "plan": "upstash-redis:free"
+    },
+    {
+      "plan": "scheduler"
+    }
   ],
   "buildpacks": [
     {
