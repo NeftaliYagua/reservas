@@ -18,11 +18,6 @@ class EnsureSystemNotInstalled
      */
     public function handle(Request $request, Closure $next): Response
     {
-        // Skip installation check in testing environment
-        if (app()->environment('testing')) {
-            return $next($request);
-        }
-
         if (InstallationStatus::isInstalled()) {
             return redirect()->route('login');
         }

@@ -12,6 +12,9 @@ class ExampleTest extends TestCase
      */
     public function test_the_application_returns_a_successful_response(): void
     {
+        // Mark system as installed so middleware doesn't block
+        $this->markSystemAsInstalled();
+
         $response = $this->get('/');
 
         // The root route redirects to login, which is expected behavior
