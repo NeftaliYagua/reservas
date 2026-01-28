@@ -136,7 +136,7 @@
     }
   ],
   "scripts": {
-    "postdeploy": "php artisan migrate --force && php artisan db:seed --class=ProductionSeeder --force"
+    "postdeploy": "./production.sh"
   },
   "success_url": "/setup"
 }
