@@ -1,0 +1,131 @@
+{
+  "name": "Reservas",
+  "description": "Sistema de reservas PaaS - Plataforma de reservas genérica para múltiples casos de uso",
+  "repository": "https://github.com/cortex-ia-com-co/reservas",
+  "logo": "https://laravel.com/img/logomark.min.svg",
+  "keywords": [
+    "laravel",
+    "reservas",
+    "booking",
+    "paas",
+    "filament",
+    "livewire"
+  ],
+  "env": {
+    "APP_NAME": {
+      "description": "Nombre de la aplicación",
+      "value": "Reservas",
+      "required": true
+    },
+    "APP_ENV": {
+      "description": "Entorno de la aplicación",
+      "value": "production",
+      "required": true
+    },
+    "APP_KEY": {
+      "description": "Clave de encriptación de Laravel (se genera automáticamente)",
+      "generator": "secret"
+    },
+    "APP_DEBUG": {
+      "description": "Modo debug (false en producción)",
+      "value": "false",
+      "required": true
+    },
+    "APP_URL": {
+      "description": "URL de la aplicación (se configura automáticamente en Heroku)",
+      "required": false
+    },
+    "LOG_CHANNEL": {
+      "description": "Canal de logs",
+      "value": "errorlog",
+      "required": true
+    },
+    "LOG_LEVEL": {
+      "description": "Nivel de logs",
+      "value": "error",
+      "required": true
+    },
+    "DB_CONNECTION": {
+      "description": "Tipo de base de datos (pgsql para Heroku Postgres)",
+      "value": "pgsql",
+      "required": true
+    },
+    "SESSION_DRIVER": {
+      "description": "Driver de sesiones (redis recomendado)",
+      "value": "redis",
+      "required": true
+    },
+    "CACHE_STORE": {
+      "description": "Store de caché (redis recomendado)",
+      "value": "redis",
+      "required": true
+    },
+    "QUEUE_CONNECTION": {
+      "description": "Conexión de colas (redis recomendado)",
+      "value": "redis",
+      "required": true
+    },
+    "BROADCAST_CONNECTION": {
+      "description": "Conexión de broadcasting",
+      "value": "pusher",
+      "required": true
+    },
+    "PUSHER_APP_ID": {
+      "description": "ID de la aplicación Pusher",
+      "required": true
+    },
+    "PUSHER_APP_KEY": {
+      "description": "Clave de la aplicación Pusher",
+      "required": true
+    },
+    "PUSHER_APP_SECRET": {
+      "description": "Secreto de la aplicación Pusher",
+      "required": true
+    },
+    "PUSHER_APP_CLUSTER": {
+      "description": "Cluster de Pusher",
+      "value": "us2",
+      "required": true
+    },
+    "MAIL_MAILER": {
+      "description": "Mailer para envío de correos (smtp recomendado)",
+      "value": "smtp",
+      "required": false
+    },
+    "MAIL_FROM_ADDRESS": {
+      "description": "Dirección de correo remitente",
+      "required": false
+    },
+    "MAIL_FROM_NAME": {
+      "description": "Nombre del remitente",
+      "value": "Reservas",
+      "required": false
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "standard-1x"
+    },
+    "worker": {
+      "quantity": 1,
+      "size": "standard-1x"
+    }
+  },
+  "addons": [
+    "heroku-postgresql:essential-0",
+    "heroku-redis:mini"
+  ],
+  "buildpacks": [
+    {
+      "url": "heroku/php"
+    },
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "scripts": {
+    "postdeploy": "php artisan migrate --force && php artisan db:seed --class=ProductionSeeder --force"
+  },
+  "success_url": "/setup"
+}
