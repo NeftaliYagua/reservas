@@ -27,17 +27,40 @@ return new class extends Migration
     private function foreignKeyExists(string $table, string $constraint): bool
     {
         $connection = Schema::getConnection();
-        $database = $connection->getDatabaseName();
+        $driver = $connection->getDriverName();
 
-        $result = $connection->selectOne(
-            "SELECT 1 FROM information_schema.table_constraints 
-             WHERE constraint_schema = 'public' 
-             AND table_name = ? 
-             AND constraint_name = ?",
-            [$table, $constraint]
-        );
+        // SQLite doesn't support information_schema, so we'll use a try-catch approach
+        if ($driver === 'sqlite') {
+            try {
+                $connection->selectOne(
+                    "SELECT sql FROM sqlite_master 
+                     WHERE type = 'table' 
+                     AND name = ? 
+                     AND sql LIKE ?",
+                    [$table, "%{$constraint}%"]
+                );
 
-        return $result !== null;
+                return true;
+            } catch (\Exception $e) {
+                return false;
+            }
+        }
+
+        // For PostgreSQL and MySQL, use information_schema
+        try {
+            $schema = $driver === 'pgsql' ? 'public' : $connection->getDatabaseName();
+            $result = $connection->selectOne(
+                'SELECT 1 FROM information_schema.table_constraints 
+                 WHERE constraint_schema = ? 
+                 AND table_name = ? 
+                 AND constraint_name = ?',
+                [$schema, $table, $constraint]
+            );
+
+            return $result !== null;
+        } catch (\Exception $e) {
+            return false;
+        }
     }
 
     /**
