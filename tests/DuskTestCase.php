@@ -28,7 +28,7 @@ abstract class DuskTestCase extends BaseTestCase
     protected function driver(): RemoteWebDriver
     {
         $chromeBinary = env('DUSK_CHROME_BINARY', '/usr/bin/chromium-browser');
-        
+
         $options = (new ChromeOptions)
             ->setBinary($chromeBinary)
             ->addArguments(collect([

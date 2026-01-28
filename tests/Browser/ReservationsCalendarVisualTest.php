@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Tests\Browser;
 
+use App\Enums\UserRole;
 use App\Models\InstallationStatus;
 use App\Models\User;
-use App\Enums\UserRole;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Dusk\Browser;
@@ -26,7 +26,7 @@ class ReservationsCalendarVisualTest extends DuskTestCase
     {
         if (Schema::hasTable('installation_status')) {
             $status = InstallationStatus::first();
-            if (!$status) {
+            if (! $status) {
                 InstallationStatus::create([
                     'is_installed' => true,
                     'installed_at' => now(),
