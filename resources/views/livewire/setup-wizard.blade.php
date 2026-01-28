@@ -1,157 +1,180 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            Configuración Inicial del Sistema
-        </h2>
-    </x-slot>
+<x-layouts.setup>
+    <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl w-full">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">
+                    Configuración Inicial del Sistema
+                </h1>
+                <p class="mt-2 text-sm text-gray-600">
+                    Completa los siguientes pasos para configurar tu sistema de reservas
+                </p>
+            </div>
 
-    <div class="py-12">
-        <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6">
-                    <!-- Progress Steps -->
-                    <div class="mb-8">
-                        <div class="flex items-center justify-between">
-                            @foreach([
-                                ['step' => 1, 'label' => 'Superusuario', 'icon' => 'heroicon-m-user-circle'],
-                                ['step' => 2, 'label' => 'Información Jurídica', 'icon' => 'heroicon-m-document-text'],
-                                ['step' => 3, 'label' => 'Primera Ubicación', 'icon' => 'heroicon-m-map-pin'],
-                                ['step' => 4, 'label' => 'Resumen', 'icon' => 'heroicon-m-check-circle'],
-                            ] as $stepInfo)
-                                <div class="flex items-center flex-1">
-                                    <div class="flex flex-col items-center flex-1">
-                                        <div class="w-10 h-10 rounded-full flex items-center justify-center {{ $this->currentStep >= $stepInfo['step'] ? 'bg-blue-600 text-white' : 'bg-gray-200 text-gray-600' }}">
-                                            @if($this->currentStep > $stepInfo['step'])
-                                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                                </svg>
-                                            @else
-                                                <span class="font-semibold">{{ $stepInfo['step'] }}</span>
-                                            @endif
-                                        </div>
-                                        <span class="mt-2 text-xs font-medium {{ $this->currentStep >= $stepInfo['step'] ? 'text-blue-600' : 'text-gray-500' }}">
-                                            {{ $stepInfo['label'] }}
-                                        </span>
-                                    </div>
-                                    @if(!$loop->last)
-                                        <div class="flex-1 h-0.5 mx-2 {{ $this->currentStep > $stepInfo['step'] ? 'bg-blue-600' : 'bg-gray-200' }}"></div>
+            <!-- Progress Steps -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between">
+                    @foreach([
+                        ['step' => 1, 'label' => 'Superusuario', 'icon' => 'heroicon-m-user-circle'],
+                        ['step' => 2, 'label' => 'Información Jurídica', 'icon' => 'heroicon-m-document-text'],
+                        ['step' => 3, 'label' => 'Primera Ubicación', 'icon' => 'heroicon-m-map-pin'],
+                        ['step' => 4, 'label' => 'Resumen', 'icon' => 'heroicon-m-check-circle'],
+                    ] as $stepInfo)
+                        <div class="flex items-center flex-1">
+                            <div class="flex flex-col items-center flex-1">
+                                <div class="w-10 h-10 rounded-full flex items-center justify-center {{ $this->currentStep >= $stepInfo['step'] ? 'bg-primary-600 text-white' : 'bg-gray-200 text-gray-600' }}">
+                                    @if($this->currentStep > $stepInfo['step'])
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                        </svg>
+                                    @else
+                                        <span class="font-semibold">{{ $stepInfo['step'] }}</span>
                                     @endif
                                 </div>
-                            @endforeach
+                                <span class="mt-2 text-xs font-medium {{ $this->currentStep >= $stepInfo['step'] ? 'text-primary-600' : 'text-gray-500' }}">
+                                    {{ $stepInfo['label'] }}
+                                </span>
+                            </div>
+                            @if(!$loop->last)
+                                <div class="flex-1 h-0.5 mx-2 {{ $this->currentStep > $stepInfo['step'] ? 'bg-primary-600' : 'bg-gray-200' }}"></div>
+                            @endif
                         </div>
-                    </div>
+                    @endforeach
+                </div>
+            </div>
 
+            <!-- Form Card -->
+            <div class="bg-white shadow-sm rounded-lg border border-gray-200">
+                <div class="p-6 sm:p-8">
                     @if($this->currentStep === 4)
                         <!-- Summary Step -->
-                        <div class="space-y-4">
-                            <h3 class="text-lg font-semibold mb-4">Resumen de la configuración</h3>
-                            <div class="space-y-3">
-                                <div>
-                                    <strong>Superusuario:</strong> {{ $this->name }} ({{ $this->email }})
-                                </div>
-                                <div>
-                                    <strong>Negocio:</strong> {{ $this->business_name }}
-                                </div>
-                                @if(!empty($this->location_name))
-                                <div>
-                                    <strong>Ubicación:</strong> {{ $this->location_name }}
-                                </div>
-                                @endif
+                        <div class="space-y-6">
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-900 mb-4">Resumen de la configuración</h3>
+                                <dl class="space-y-4">
+                                    <div>
+                                        <dt class="text-sm font-medium text-gray-500">Superusuario</dt>
+                                        <dd class="mt-1 text-sm text-gray-900">{{ $this->name }} ({{ $this->email }})</dd>
+                                    </div>
+                                    <div>
+                                        <dt class="text-sm font-medium text-gray-500">Negocio</dt>
+                                        <dd class="mt-1 text-sm text-gray-900">{{ $this->business_name }}</dd>
+                                    </div>
+                                    @if(!empty($this->location_name))
+                                    <div>
+                                        <dt class="text-sm font-medium text-gray-500">Ubicación</dt>
+                                        <dd class="mt-1 text-sm text-gray-900">{{ $this->location_name }}</dd>
+                                    </div>
+                                    @endif
+                                </dl>
                             </div>
                         </div>
                     @else
                         <!-- Form Steps -->
                         <form wire:submit.prevent="nextStep">
                             <div class="space-y-6">
-                                <h3 class="text-lg font-semibold">
-                                    @if($this->currentStep === 1)
-                                        Crea la cuenta del administrador principal del sistema
-                                    @elseif($this->currentStep === 2)
-                                        Información legal y de contacto de tu negocio
-                                    @elseif($this->currentStep === 3)
-                                        Configura tu primera ubicación o sucursal (opcional)
-                                    @endif
-                                </h3>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-900 mb-2">
+                                        @if($this->currentStep === 1)
+                                            Crea la cuenta del administrador principal del sistema
+                                        @elseif($this->currentStep === 2)
+                                            Información legal y de contacto de tu negocio
+                                        @elseif($this->currentStep === 3)
+                                            Configura tu primera ubicación o sucursal (opcional)
+                                        @endif
+                                    </h3>
+                                    <p class="text-sm text-gray-600">
+                                        @if($this->currentStep === 1)
+                                            Esta cuenta tendrá acceso completo al sistema
+                                        @elseif($this->currentStep === 2)
+                                            Esta información será utilizada en documentos oficiales
+                                        @elseif($this->currentStep === 3)
+                                            Puedes agregar más ubicaciones después de la instalación
+                                        @endif
+                                    </p>
+                                </div>
 
-                                @if($this->currentStep === 1)
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700">Nombre completo</label>
-                                        <input type="text" wire:model="name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                                        @error('name') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700">Correo electrónico</label>
-                                        <input type="email" wire:model="email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                                        @error('email') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700">Contraseña</label>
-                                        <input type="password" wire:model="password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                                        @error('password') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700">Confirmar contraseña</label>
-                                        <input type="password" wire:model="password_confirmation" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                                        @error('password_confirmation') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    </div>
-                                @elseif($this->currentStep === 2)
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700">Nombre comercial</label>
-                                        <input type="text" wire:model="business_name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                                        @error('business_name') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700">Registro de comercio</label>
-                                        <input type="text" wire:model="trade_registry" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                                        @error('trade_registry') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700">Dirección legal</label>
-                                        <textarea wire:model="legal_address" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></textarea>
-                                        @error('legal_address') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700">Teléfono principal</label>
-                                        <input type="tel" wire:model="phone" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                                        @error('phone') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700">Email de contacto</label>
-                                        <input type="email" wire:model="contact_email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                                        @error('contact_email') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700">NIT/RUT</label>
-                                        <input type="text" wire:model="tax_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                                        @error('tax_id') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    </div>
-                                @elseif($this->currentStep === 3)
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700">Nombre de la ubicación</label>
-                                        <input type="text" wire:model="location_name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                                        @error('location_name') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700">Dirección</label>
-                                        <textarea wire:model="location_address" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm"></textarea>
-                                        @error('location_address') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    </div>
-                                    <div>
-                                        <label class="block text-sm font-medium text-gray-700">Zona horaria</label>
-                                        <input type="text" wire:model="timezone" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
-                                        @error('timezone') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                                    </div>
-                                @endif
+                                <div class="space-y-5">
+                                    @if($this->currentStep === 1)
+                                        <div>
+                                            <label for="name" class="block text-sm font-medium text-gray-700">Nombre completo</label>
+                                            <input type="text" id="name" wire:model.blur="name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
+                                            @error('name') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                                        </div>
+                                        <div>
+                                            <label for="email" class="block text-sm font-medium text-gray-700">Correo electrónico</label>
+                                            <input type="email" id="email" wire:model.blur="email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
+                                            @error('email') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                                        </div>
+                                        <div>
+                                            <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
+                                            <input type="password" id="password" wire:model.blur="password" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
+                                            @error('password') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                                        </div>
+                                        <div>
+                                            <label for="password_confirmation" class="block text-sm font-medium text-gray-700">Confirmar contraseña</label>
+                                            <input type="password" id="password_confirmation" wire:model.blur="password_confirmation" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
+                                            @error('password_confirmation') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                                        </div>
+                                    @elseif($this->currentStep === 2)
+                                        <div>
+                                            <label for="business_name" class="block text-sm font-medium text-gray-700">Nombre comercial</label>
+                                            <input type="text" id="business_name" wire:model.blur="business_name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
+                                            @error('business_name') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                                        </div>
+                                        <div>
+                                            <label for="trade_registry" class="block text-sm font-medium text-gray-700">Registro de comercio</label>
+                                            <input type="text" id="trade_registry" wire:model.blur="trade_registry" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
+                                            @error('trade_registry') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                                        </div>
+                                        <div>
+                                            <label for="legal_address" class="block text-sm font-medium text-gray-700">Dirección legal</label>
+                                            <textarea id="legal_address" wire:model.blur="legal_address" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm"></textarea>
+                                            @error('legal_address') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                                        </div>
+                                        <div>
+                                            <label for="phone" class="block text-sm font-medium text-gray-700">Teléfono principal</label>
+                                            <input type="tel" id="phone" wire:model.blur="phone" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
+                                            @error('phone') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                                        </div>
+                                        <div>
+                                            <label for="contact_email" class="block text-sm font-medium text-gray-700">Email de contacto</label>
+                                            <input type="email" id="contact_email" wire:model.blur="contact_email" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
+                                            @error('contact_email') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                                        </div>
+                                        <div>
+                                            <label for="tax_id" class="block text-sm font-medium text-gray-700">NIT/RUT</label>
+                                            <input type="text" id="tax_id" wire:model.blur="tax_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
+                                            @error('tax_id') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                                        </div>
+                                    @elseif($this->currentStep === 3)
+                                        <div>
+                                            <label for="location_name" class="block text-sm font-medium text-gray-700">Nombre de la ubicación</label>
+                                            <input type="text" id="location_name" wire:model.blur="location_name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
+                                            @error('location_name') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                                        </div>
+                                        <div>
+                                            <label for="location_address" class="block text-sm font-medium text-gray-700">Dirección</label>
+                                            <textarea id="location_address" wire:model.blur="location_address" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm"></textarea>
+                                            @error('location_address') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                                        </div>
+                                        <div>
+                                            <label for="timezone" class="block text-sm font-medium text-gray-700">Zona horaria</label>
+                                            <input type="text" id="timezone" wire:model.blur="timezone" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
+                                            @error('timezone') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
+                                        </div>
+                                    @endif
+                                </div>
                             </div>
                         </form>
                     @endif
 
                     <!-- Navigation Buttons -->
-                    <div class="mt-6 flex justify-between">
+                    <div class="mt-8 flex items-center justify-between border-t border-gray-200 pt-6">
                         <button
                             wire:click="previousStep"
                             type="button"
-                            class="px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 {{ $this->currentStep === 1 ? 'invisible' : '' }}"
+                            class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 {{ $this->currentStep === 1 ? 'invisible' : '' }}"
                             {{ $this->currentStep === 1 ? 'disabled' : '' }}
                         >
                             Anterior
@@ -161,7 +184,7 @@
                             <button
                                 wire:click="nextStep"
                                 type="button"
-                                class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700"
+                                class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
                             >
                                 Siguiente
                             </button>
@@ -169,7 +192,7 @@
                             <button
                                 wire:click="save"
                                 type="button"
-                                class="px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700"
+                                class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-success-600 hover:bg-success-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-success-500"
                             >
                                 Finalizar Instalación
                             </button>
@@ -179,4 +202,4 @@
             </div>
         </div>
     </div>
-</x-app-layout>
+</x-layouts.setup>
