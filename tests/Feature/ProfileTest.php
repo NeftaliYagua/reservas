@@ -33,7 +33,10 @@ class ProfileTest extends TestCase
 
         $response = $this
             ->actingAs($user)
-            ->from('/profile')
+            ->get('/profile');
+
+        $response = $this
+            ->actingAs($user)
             ->patch('/profile', [
                 'name' => 'Test User',
                 'email' => 'test@example.com',
@@ -58,7 +61,10 @@ class ProfileTest extends TestCase
 
         $response = $this
             ->actingAs($user)
-            ->from('/profile')
+            ->get('/profile');
+
+        $response = $this
+            ->actingAs($user)
             ->patch('/profile', [
                 'name' => 'Test User',
                 'email' => $user->email,
@@ -96,7 +102,10 @@ class ProfileTest extends TestCase
 
         $response = $this
             ->actingAs($user)
-            ->from('/profile')
+            ->get('/profile');
+
+        $response = $this
+            ->actingAs($user)
             ->delete('/profile', [
                 'password' => 'wrong-password',
             ]);
