@@ -20,24 +20,35 @@ class SetupWizard extends Component
 {
     // Step 1: Superuser
     public string $name = '';
+
     public string $email = '';
+
     public string $password = '';
+
     public string $password_confirmation = '';
 
     // Step 2: Legal
     public string $business_name = '';
+
     public ?string $trade_registry = null;
+
     public string $legal_address = '';
+
     public string $phone = '';
+
     public string $contact_email = '';
+
     public ?string $tax_id = null;
 
     // Step 3: Location
     public ?string $location_name = null;
+
     public ?string $location_address = null;
 
     public int $currentStep = 1;
+
     public const TOTAL_STEPS = 4;
+
     public bool $isEditMode = false;
 
     public function mount(): void
@@ -46,8 +57,9 @@ class SetupWizard extends Component
         $user = Auth::user();
 
         if ($isInstalled) {
-            if (!$user || !$user->isSuperuser()) {
+            if (! $user || ! $user->isSuperuser()) {
                 redirect()->route('login');
+
                 return;
             }
             $this->isEditMode = true;
@@ -121,7 +133,7 @@ class SetupWizard extends Component
         $this->validateStep(4);
 
         DB::transaction(function () {
-            if (!$this->isEditMode) {
+            if (! $this->isEditMode) {
                 $superuser = User::create([
                     'name' => $this->name,
                     'email' => $this->email,

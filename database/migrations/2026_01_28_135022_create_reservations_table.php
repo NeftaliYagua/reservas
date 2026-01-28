@@ -28,7 +28,7 @@ return new class extends Migration
             $table->text('internal_notes')->nullable();
             $table->json('metadata')->nullable();
             $table->timestamps();
-            
+
             $table->index(['resource_id', 'start', 'end']);
             $table->index(['status']);
         });

@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Enums\UserRole;
-use App\Models\InstallationStatus;
 use App\Models\LegalSetting;
 use App\Models\Location;
 use App\Models\User;

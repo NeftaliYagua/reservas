@@ -70,7 +70,7 @@ class StagingSeeder extends Seeder
 
         // Step 3: Create first location (same as SetupWizard)
         $firstLocation = Location::first();
-        if (!$firstLocation) {
+        if (! $firstLocation) {
             $firstLocation = Location::create([
                 'name' => 'Sede Principal',
                 'address' => 'Calle Principal 123, Bogotá',
