@@ -34,16 +34,30 @@ abstract class DuskTestCase extends BaseTestCase
             if ($httpCode !== 200) {
                 static::startChromeDriver(['--port=9515', '--log-level=WARNING']);
             }
+            
+            // Start Laravel server if not running
+            $appUrl = $_ENV['APP_URL'] ?? env('APP_URL', 'http://127.0.0.1:8000');
+            $parsedUrl = parse_url($appUrl);
+            $host = $parsedUrl['host'] ?? '127.0.0.1';
+            $port = $parsedUrl['port'] ?? 8000;
+            
+            $serverCheck = @fsockopen($host, $port, $errno, $errstr, 1);
+            if (! $serverCheck) {
+                // Start server in background
+                $command = sprintf(
+                    'php %s artisan serve --host=%s --port=%s > /dev/null 2>&1 &',
+                    escapeshellarg(base_path()),
+                    escapeshellarg($host),
+                    escapeshellarg($port)
+                );
+                exec($command);
+                sleep(2); // Wait for server to start
+            } else {
+                fclose($serverCheck);
+            }
         }
     }
     
-    /**
-     * Create the application.
-     */
-    public function createApplication()
-    {
-        return require __DIR__.'/../bootstrap/app.php';
-    }
 
     /**
      * Create the RemoteWebDriver instance.
