@@ -18,6 +18,10 @@ abstract class DuskTestCase extends BaseTestCase
     public static function prepare(): void
     {
         if (! static::runningInSail()) {
+            // Kill any existing ChromeDriver processes to avoid conflicts
+            exec('pkill -f "chromedriver.*9515" 2>/dev/null', $output, $return);
+            sleep(1);
+            
             // Only start ChromeDriver if it's not already running
             $driverUrl = $_ENV['DUSK_DRIVER_URL'] ?? env('DUSK_DRIVER_URL') ?? 'http://localhost:9515';
             $ch = curl_init($driverUrl.'/status');
@@ -28,7 +32,7 @@ abstract class DuskTestCase extends BaseTestCase
             curl_close($ch);
 
             if ($httpCode !== 200) {
-                static::startChromeDriver(['--port=9515']);
+                static::startChromeDriver(['--port=9515', '--log-level=WARNING']);
             }
         }
     }
@@ -46,6 +50,12 @@ abstract class DuskTestCase extends BaseTestCase
                 $this->shouldStartMaximized() ? '--start-maximized' : '--window-size=1920,1080',
                 '--disable-search-engine-choice-screen',
                 '--disable-smooth-scrolling',
+                '--no-sandbox',
+                '--disable-dev-shm-usage',
+                '--disable-extensions',
+                '--disable-plugins',
+                '--disable-images',
+                '--disable-javascript-harmony-shipping',
             ])->unless($this->hasHeadlessDisabled(), function (Collection $items) {
                 return $items->merge([
                     '--disable-gpu',
