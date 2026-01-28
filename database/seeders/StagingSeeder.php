@@ -38,10 +38,10 @@ class StagingSeeder extends Seeder
 
         // Step 1: Create superuser (same as SetupWizard)
         $superuser = User::firstOrCreate(
-            ['email' => 'admin@cortex-ia.com.co'],
+            ['email' => 'sudo@cortex-ia.com.co'],
             [
-                'name' => 'Neftali Yagua',
-                'email' => 'admin@cortex-ia.com.co',
+                'name' => 'Superusuario',
+                'email' => 'sudo@cortex-ia.com.co',
                 'password' => Hash::make('password'),
                 'role' => UserRole::SUPERUSER,
             ]
@@ -51,6 +51,46 @@ class StagingSeeder extends Seeder
             $this->command->info('✓ Created superuser: '.$superuser->email);
         } else {
             $this->command->info('✓ Superuser already exists: '.$superuser->email);
+        }
+
+        // Create one user per role level with @cortex-ia.com.co domain
+        $roleUsers = [
+            [
+                'name' => 'Administrador',
+                'email' => 'admin@cortex-ia.com.co',
+                'role' => UserRole::ADMIN,
+            ],
+            [
+                'name' => 'Operador',
+                'email' => 'operador@cortex-ia.com.co',
+                'role' => UserRole::OPERATOR,
+            ],
+            [
+                'name' => 'Recurso Staff',
+                'email' => 'recurso@cortex-ia.com.co',
+                'role' => UserRole::STAFF,
+            ],
+            [
+                'name' => 'Cliente',
+                'email' => 'cliente@cortex-ia.com.co',
+                'role' => UserRole::CLIENT,
+            ],
+        ];
+
+        foreach ($roleUsers as $userData) {
+            $user = User::firstOrCreate(
+                ['email' => $userData['email']],
+                [
+                    'name' => $userData['name'],
+                    'email' => $userData['email'],
+                    'password' => Hash::make('password'),
+                    'role' => $userData['role'],
+                ]
+            );
+
+            if ($user->wasRecentlyCreated) {
+                $this->command->info('✓ Created '.strtolower($userData['role']->value).': '.$user->email);
+            }
         }
 
         // Mark system as installed (same as SetupWizard)
@@ -68,38 +108,23 @@ class StagingSeeder extends Seeder
         ]);
         $this->command->info('✓ Legal settings configured');
 
-        // Step 3: Create first location (same as SetupWizard)
-        $firstLocation = Location::first();
-        if (! $firstLocation) {
-            $firstLocation = Location::create([
-                'name' => 'Sede Principal',
-                'address' => 'Calle Principal 123, Bogotá',
-                'timezone' => 'America/Bogota',
-                'is_active' => true,
-            ]);
-            $this->command->info('✓ Created first location: '.$firstLocation->name);
-        } else {
-            $firstLocation->update([
-                'name' => 'Sede Principal',
-                'address' => 'Calle Principal 123, Bogotá',
-                'timezone' => 'America/Bogota',
-                'is_active' => true,
-            ]);
-            $this->command->info('✓ Updated first location: '.$firstLocation->name);
-        }
+        // Step 3: Create only 2 locations (same as SetupWizard)
+        // Delete all existing locations first
+        Location::query()->delete();
 
-        // Create additional locations for comprehensive testing
         $locations = [
-            $firstLocation,
-            Location::firstOrCreate(
-                ['name' => 'Sede Norte'],
-                [
-                    'name' => 'Sede Norte',
-                    'address' => 'Avenida Norte 456, Medellín',
-                    'timezone' => 'America/Bogota',
-                    'is_active' => true,
-                ]
-            ),
+            Location::create([
+                'name' => 'Sede Principal',
+                'address' => 'Calle Principal 123, Bogotá',
+                'timezone' => 'America/Bogota',
+                'is_active' => true,
+            ]),
+            Location::create([
+                'name' => 'Sede Norte',
+                'address' => 'Avenida Norte 456, Medellín',
+                'timezone' => 'America/Bogota',
+                'is_active' => true,
+            ]),
         ];
 
         $this->command->info('✓ Created '.count($locations).' locations');
@@ -243,15 +268,16 @@ class StagingSeeder extends Seeder
                 ->addMinutes($service->duration)
                 ->addMinutes($service->buffer_after);
 
-            Reservation::factory()
-                ->for($client)
-                ->forResourceAndService($resource, $service)
-                ->completed()
-                ->create([
-                    'start' => $start,
-                    'end' => $end,
-                    'location_id' => $resource->location_id,
-                ]);
+            Reservation::create([
+                'user_id' => $client->id,
+                'resource_id' => $resource->id,
+                'service_id' => $service->id,
+                'location_id' => $resource->location_id,
+                'status' => ReservationStatus::COMPLETED,
+                'start' => $start,
+                'end' => $end,
+                'client_count' => 1,
+            ]);
             $reservationCount++;
         }
 
@@ -271,15 +297,16 @@ class StagingSeeder extends Seeder
                 ->addMinutes($service->duration)
                 ->addMinutes($service->buffer_after);
 
-            Reservation::factory()
-                ->for($client)
-                ->forResourceAndService($resource, $service)
-                ->confirmed()
-                ->create([
-                    'start' => $start,
-                    'end' => $end,
-                    'location_id' => $resource->location_id,
-                ]);
+            Reservation::create([
+                'user_id' => $client->id,
+                'resource_id' => $resource->id,
+                'service_id' => $service->id,
+                'location_id' => $resource->location_id,
+                'status' => ReservationStatus::CONFIRMED,
+                'start' => $start,
+                'end' => $end,
+                'client_count' => 1,
+            ]);
             $reservationCount++;
         }
 
@@ -299,15 +326,16 @@ class StagingSeeder extends Seeder
                 ->addMinutes($service->duration)
                 ->addMinutes($service->buffer_after);
 
-            Reservation::factory()
-                ->for($client)
-                ->forResourceAndService($resource, $service)
-                ->create([
-                    'start' => $start,
-                    'end' => $end,
-                    'location_id' => $resource->location_id,
-                    'status' => ReservationStatus::PENDING,
-                ]);
+            Reservation::create([
+                'user_id' => $client->id,
+                'resource_id' => $resource->id,
+                'service_id' => $service->id,
+                'location_id' => $resource->location_id,
+                'status' => ReservationStatus::PENDING,
+                'start' => $start,
+                'end' => $end,
+                'client_count' => 1,
+            ]);
             $reservationCount++;
         }
 

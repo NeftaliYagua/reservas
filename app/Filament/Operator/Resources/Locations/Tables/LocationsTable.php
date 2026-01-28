@@ -18,8 +18,6 @@ class LocationsTable
             ->columns([
                 TextColumn::make('name')
                     ->searchable(),
-                TextColumn::make('timezone')
-                    ->searchable(),
                 IconColumn::make('is_active')
                     ->boolean(),
                 TextColumn::make('created_at')
