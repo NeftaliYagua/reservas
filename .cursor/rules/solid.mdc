@@ -1,0 +1,22 @@
+---
+alwaysApply: true
+---
+single-responsibility:
+  description: |
+    Cada clase y función debe tener una única razón clara para cambiar. Nunca mezcles comportamientos no relacionados. Divide clases o funciones complejas en partes más pequeñas y enfocadas, cada una con su responsabilidad específica.
+
+open-closed:
+  description: |
+    Todas las clases, interfaces y funciones deben estar abiertas para su extensión pero cerradas para su modificación. Utiliza siempre la extensión, implementación o composición; no modifiques el código estable al cambiar los requisitos.
+
+liskov-substitution:
+  description: |
+    Todos los tipos derivados o extendidos deben ser perfectamente sustituibles por sus tipos base o padres, sin alterar el correcto funcionamiento de la aplicación. Nunca violes los contratos definidos por interfaces o clases abstractas.
+
+interface-segregation:
+  description: |
+    Nunca fuerces a un cliente o clase a depender de interfaces o funciones que no necesita. Prefiere siempre múltiples interfaces pequeñas y enfocadas en lugar de una sola general y amplia.
+
+dependency-inversion:
+  description: |
+    Los módulos de alto nivel no deben depender de módulos de bajo nivel; ambos deben depender de abstracciones. Las abstracciones no deben depender de los detalles. Siempre depende de interfaces o contratos, no de implementaciones concretas.

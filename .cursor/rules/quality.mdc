@@ -1,0 +1,318 @@
+# Code Quality Standards for AI Development
+
+## General Principles
+
+### ⚠️ CRITICAL: Verification Before Completion
+
+**IMPORTANT: NO DAR POR TERMINADO SIN VERIFICAR ERRORES**
+
+- ✅ **SIEMPRE** ejecutar `read_lints` en los archivos modificados antes de dar por terminado
+- ✅ **SIEMPRE** verificar que no haya errores de PHP
+- ✅ **SIEMPRE** verificar que los imports sean correctos y no haya imports no usados
+- ❌ **NUNCA** dar por terminado sin verificar que no se crearon errores en el proceso
+
+**Proceso Obligatorio:**
+1. Realizar los cambios solicitados
+2. Ejecutar `read_lints` en los archivos modificados
+3. Corregir todos los warnings y errores encontrados
+4. Verificar que no haya imports no usados
+5. Solo entonces dar por terminado
+
+### ⚠️ CRITICAL: No Delays in Code
+
+**IMPORTANT: NO HAY DELAY EN EL CÓDIGO**
+
+- ❌ **NUNCA** usar `sleep()`, `usleep()`, o cualquier método de delay artificial
+- ❌ **NUNCA** deshabilitar botones con estados de carga artificiales
+- ❌ **NUNCA** agregar delays para "mejorar UX" o "dar tiempo a que algo cargue"
+
+**Filosofía:**
+- Si algo va a tardar, tardará naturalmente (por ejemplo, una petición HTTP)
+- Si algo va antes o después, hay que observar al elemento correcto cuando cambie
+- Los ganadores no esperan a que las cosas sucedan, reaccionan cuando suceden
+
+### 1. Code Review Checklist Before Submission
+- ✅ No `dd()`, `dump()`, `var_dump()` statements in production code
+- ✅ `Log::error()` and `Log::warning()` are allowed when truly needed
+- ✅ No TODO or FIXME comments without issue reference
+- ✅ All functions have PHPDoc comments
+- ✅ All types are properly defined (strict types enabled)
+- ✅ Error handling is present for all operations
+- ✅ No hardcoded values or magic numbers
+- ✅ No duplicate code (DRY principle)
+- ✅ Code is modular and testable
+- ✅ Performance considerations addressed
+- ✅ Security best practices followed
+- ✅ **NO delays artificiales (sleep, usleep, loading states para delays)**
+
+### 2. Naming Conventions
+```php
+// Classes: PascalCase
+class UserService { }
+class ReservationController { }
+
+// Functions: camelCase
+function getUserData() { }
+function checkAvailability() { }
+
+// Constants: UPPER_SNAKE_CASE
+const API_BASE_URL = 'https://api.example.com';
+const DEFAULT_PAGE_SIZE = 10;
+
+// Private properties: camelCase
+private string $apiKey;
+private array $internalCache;
+
+// Interfaces: PascalCase (no I prefix needed in PHP)
+interface UserInterface {
+    public function getId(): int;
+    public function getName(): string;
+}
+
+// Enums: PascalCase
+enum ReservationStatus: string {
+    case PENDING = 'pending';
+    case CONFIRMED = 'confirmed';
+}
+```
+
+### 3. Documentation Standards
+```php
+/**
+ * Fetches user data from the API
+ *
+ * @param int $userId The unique user identifier
+ * @param bool $includeMetadata Whether to include metadata (default: false)
+ * @return User
+ * @throws \Exception if user not found or API fails
+ */
+public function getUser(int $userId, bool $includeMetadata = false): User
+{
+    // Implementation
+}
+```
+
+### 4. Error Handling Pattern
+```php
+// ✅ GOOD: Comprehensive error handling with Log::error()
+public function loadData(): array
+{
+    try {
+        $response = $this->http->get('/api/data');
+        return $response->json();
+    } catch (\Exception $e) {
+        Log::error('Failed to load data', ['error' => $e->getMessage()]);
+        
+        if ($e instanceof \Illuminate\Http\Client\RequestException) {
+            if ($e->response->status() === 404) {
+                throw new \Exception('Data not found');
+            } elseif ($e->response->status() >= 500) {
+                throw new \Exception('Server error');
+            }
+        }
+        
+        throw new \Exception('Failed to load data');
+    }
+}
+
+// ❌ BAD: Using dd() or dump() in production code
+public function loadData(): array
+{
+    $response = $this->http->get('/api/data');
+    dd($response); // ❌ Use Log::error() instead
+    return $response->json();
+}
+
+// ❌ BAD: No error handling
+public function loadData(): array
+{
+    $response = $this->http->get('/api/data');
+    return $response->json();
+}
+```
+
+### 5. Testing Requirements
+```php
+// Every feature must include tests
+class UserServiceTest extends TestCase
+{
+    public function test_get_user_successfully(): void
+    {
+        $userId = 1;
+        $mockUser = new User(['id' => 1, 'name' => 'John']);
+
+        Http::fake([
+            "/api/users/{$userId}" => Http::response($mockUser->toArray(), 200)
+        ]);
+
+        $user = $this->userService->getUser($userId);
+
+        $this->assertEquals($mockUser->id, $user->id);
+        $this->assertEquals($mockUser->name, $user->name);
+    }
+
+    public function test_handles_error_on_fetch(): void
+    {
+        Http::fake([
+            '/api/users/1' => Http::response([], 500)
+        ]);
+
+        $this->expectException(\Exception::class);
+        $this->userService->getUser(1);
+    }
+}
+```
+
+### 6. TypeScript Configuration → PHP Configuration
+- `strict: true` → `declare(strict_types=1);` at top of files
+- `noImplicitAny: true` → Always type parameters and return types
+- `strictNullChecks: true` → Use nullable types (`?string`, `?int`)
+- `noUnusedLocals: true` → Remove unused variables
+- `noUnusedParameters: true` → Remove unused parameters
+
+### 7. Security Best Practices
+```php
+// ✅ GOOD: Sanitize user input
+use Illuminate\Support\Str;
+
+public function displayUserContent(string $content): string
+{
+    return Str::limit(strip_tags($content), 100);
+}
+
+// ❌ BAD: No sanitization
+{!! $userProvidedContent !!}
+
+// ✅ GOOD: Use Laravel's built-in validation
+public function store(Request $request): RedirectResponse
+{
+    $validated = $request->validate([
+        'email' => 'required|email|unique:users',
+        'password' => 'required|min:8',
+    ]);
+}
+
+// ❌ BAD: No validation
+public function store(Request $request): RedirectResponse
+{
+    User::create($request->all());
+}
+```
+
+### 8. Git Commit Message Standards
+```
+Format: <type>(<scope>): <subject>
+
+Types:
+- feat: A new feature
+- fix: A bug fix
+- docs: Documentation only changes
+- style: Changes that don't affect code meaning
+- refactor: Code change without feature/fix
+- perf: Performance improvement
+- test: Adding or updating tests
+- chore: Build process, dependencies, etc.
+
+Examples:
+feat(auth): implement login functionality
+fix(reservation): resolve overlap validation bug
+docs(readme): update setup instructions
+refactor(service): simplify availability service logic
+test(reservation-service): add tests for error handling
+```
+
+### 9. Code Organization
+- One class per file
+- Services in separate files
+- Models in dedicated files
+- Constants in a constants file or config
+- Utilities in utils folder
+- Keep files under 500 lines (PHP is more verbose than TypeScript)
+
+### 10. Import Organization
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services;
+
+// 1. Laravel/Framework imports
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Carbon;
+
+// 2. Third-party imports
+use Pusher\Pusher;
+
+// 3. Local imports
+use App\Models\Reservation;
+use App\Enums\ReservationStatus;
+use App\Services\AvailabilityService;
+```
+
+### 11. Observable Pattern → Laravel Patterns
+```php
+// ✅ GOOD: Use Laravel Collections and Eloquent
+public function getReservations(): Collection
+{
+    return Reservation::query()
+        ->where('status', ReservationStatus::CONFIRMED)
+        ->with(['resource', 'service', 'user'])
+        ->get();
+}
+
+// ✅ GOOD: Use Events and Listeners for reactive patterns
+// Event: ReservationCreated
+// Listener: SendNotification, UpdateCalendar
+```
+
+### 12. Environment Management
+```php
+// config/app.php or .env
+APP_NAME=Reservas
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost
+
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=reservas
+```
+
+### 13. PHP Configuration
+```php
+// At top of every PHP file
+<?php
+
+declare(strict_types=1);
+
+namespace App\Namespace;
+```
+
+## Quality Metrics Dashboard
+
+Track these metrics for each project:
+
+| Metric | Target | Current |
+|--------|--------|---------|
+| PHP Errors | 0 | - |
+| Test Coverage | > 80% | - |
+| Code Duplication | < 5% | - |
+| Security Issues | 0 | - |
+| PHPDoc Coverage | 100% | - |
+
+## Pre-Deployment Checklist
+
+- [ ] All PHP errors resolved (`php artisan test`)
+- [ ] All tests passing (`php artisan test`)
+- [ ] No lint warnings (`php artisan lint` or `./vendor/bin/pint --test`)
+- [ ] Security audit passed (`composer audit`)
+- [ ] No `dd()`, `dump()`, or `var_dump()` in production code
+- [ ] Cross-browser testing (if applicable)
+- [ ] Performance profiled
+- [ ] Git history clean (no merge conflicts)
+- [ ] Documentation up to date
+- [ ] Environment variables configured
+- [ ] Database migrations tested

@@ -1,0 +1,27 @@
+---
+alwaysApply: true
+---
+security:
+  description: |
+    Security best practices and required protections for Laravel applications.
+
+  laravel:
+    - Always validate and sanitize all user input using Form Requests or validation rules.
+    - Do not expose API keys, secrets, or sensitive configuration in the frontend or in public repositories.
+    - Use Laravel's built-in authentication and authorization (Gates, Policies).
+    - Apply middleware for authentication and authorization for all secure routes.
+    - Use a strict Content Security Policy (CSP) header in production deployments.
+    - Never trust only client-side validation; always validate on the backend.
+    - Sigue las recomendaciones del estándar OWASP Top 10:
+      - Valida y sanitiza todas las entradas del usuario, tanto del lado cliente como en el servidor.
+      - Protege contra ataques de inyección (SQL, NoSQL, comandos, etc.) usando Eloquent ORM y consultas parametrizadas.
+      - Implementa controles de autenticación y gestión de sesiones robustos.
+      - Usa el principio de mínimo privilegio para usuarios y servicios.
+      - Restringe el acceso directo a objetos basados en referencias (IDOR).
+      - Gestiona correctamente los errores y nunca expongas detalles internos en mensajes de error.
+      - Emplea controles estrictos sobre permisos y roles de acceso.
+      - Usa HTTPS en todas las comunicaciones para proteger datos en tránsito.
+      - Almacena de forma segura credenciales y datos sensibles (usa Hash::make() para passwords).
+      - Realiza actualizaciones y parches frecuentes de dependencias y librerías para evitar vulnerabilidades conocidas.
+      - Protege las APIs implementando autenticación, autorización y límites de uso (rate limiting).
+      - Configura correctamente CORS y encabezados de seguridad como CSP, X-Frame-Options, X-XSS-Protection y Strict-Transport-Security.
