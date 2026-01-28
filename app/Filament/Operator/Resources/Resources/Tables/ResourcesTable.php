@@ -7,6 +7,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class ResourcesTable
@@ -38,7 +39,17 @@ class ResourcesTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('location_id')
+                    ->relationship('location', 'name')
+                    ->label('Location'),
+                SelectFilter::make('resource_type_id')
+                    ->relationship('resourceType', 'name')
+                    ->label('Resource Type'),
+                SelectFilter::make('is_active')
+                    ->options([
+                        1 => 'Active',
+                        0 => 'Inactive',
+                    ]),
             ])
             ->recordActions([
                 EditAction::make(),

@@ -36,6 +36,11 @@ class ReservationService
         $user = User::findOrFail($data['user_id']);
         $start = Carbon::parse($data['start']);
 
+        // Validate that the start time is in the future
+        if ($start->lte(now())) {
+            throw new \Exception('La fecha y hora de la reserva deben ser en el futuro.');
+        }
+
         if (!$this->availabilityService->checkWithBuffers($resource, $service, $start)) {
             throw new \Exception('Resource is not available at the selected time');
         }
@@ -136,7 +141,40 @@ class ReservationService
         $service = $reservation->service;
         $resource = $reservation->resource;
 
-        if (!$this->availabilityService->checkWithBuffers($resource, $service, $newStart)) {
+        $newEnd = $this->calculateEnd($newStart, $service);
+        $bufferStart = $newStart->copy()->subMinutes($service->buffer_before);
+        $totalDuration = $service->getTotalDuration();
+
+        $hasOverlap = \App\Models\Reservation::where('resource_id', $resource->id)
+            ->where('id', '!=', $reservation->id)
+            ->where('status', '!=', \App\Enums\ReservationStatus::CANCELLED)
+            ->where(function ($query) use ($bufferStart, $newEnd) {
+                $query->whereBetween('start', [$bufferStart, $newEnd])
+                    ->orWhereBetween('end', [$bufferStart, $newEnd])
+                    ->orWhere(function ($q) use ($bufferStart, $newEnd) {
+                        $q->where('start', '<=', $bufferStart)
+                            ->where('end', '>=', $newEnd);
+                    });
+            })
+            ->exists();
+
+        if ($hasOverlap) {
+            throw new \Exception('Resource is not available at the new time');
+        }
+
+        $schedule = \App\Models\Schedule::where('resource_id', $resource->id)
+            ->where('day_of_week', $newStart->dayOfWeek)
+            ->where('is_available', true)
+            ->first();
+
+        if (!$schedule) {
+            throw new \Exception('Resource is not available at the new time');
+        }
+
+        $scheduleStart = $newStart->copy()->setTimeFromTimeString($schedule->start_time->format('H:i'));
+        $scheduleEnd = $newStart->copy()->setTimeFromTimeString($schedule->end_time->format('H:i'));
+
+        if ($bufferStart->lt($scheduleStart) || $newEnd->gt($scheduleEnd)) {
             throw new \Exception('Resource is not available at the new time');
         }
 

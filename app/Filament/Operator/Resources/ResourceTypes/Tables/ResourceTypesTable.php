@@ -7,6 +7,7 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class ResourceTypesTable
@@ -29,7 +30,11 @@ class ResourceTypesTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('is_human')
+                    ->options([
+                        1 => 'Human',
+                        0 => 'Physical',
+                    ]),
             ])
             ->recordActions([
                 EditAction::make(),

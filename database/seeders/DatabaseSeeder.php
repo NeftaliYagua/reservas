@@ -1,25 +1,37 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+/**
+ * Database Seeder
+ * 
+ * Main seeder that delegates to environment-specific seeders.
+ * Automatically detects the environment and uses the appropriate seeder:
+ * - Production: ProductionSeeder (minimal data)
+ * - Staging/Local/Development/Testing: StagingSeeder (comprehensive test data)
+ * 
+ * Note: StagingSeeder is used for both staging and testing environments
+ * to provide comprehensive data for QA and automated testing.
+ */
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
      * Seed the application's database.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $environment = config('app.env', 'production');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        if ($environment === 'production') {
+            $this->call(ProductionSeeder::class);
+        } else {
+            // staging, local, development, testing
+            // StagingSeeder proporciona datos completos para QA y testing
+            $this->call(StagingSeeder::class);
+        }
     }
 }

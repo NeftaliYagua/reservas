@@ -39,6 +39,7 @@ class OperatorPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Operator/Widgets'), for: 'App\Filament\Operator\Widgets')
             ->widgets([
                 AccountWidget::class,
+                \App\Filament\Operator\Widgets\ReservationsCalendar::class,
             ])
             ->middleware([
                 EncryptCookies::class,

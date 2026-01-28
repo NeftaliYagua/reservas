@@ -25,8 +25,9 @@ class UserForm
                     ->password()
                     ->required(),
                 Select::make('role')
+                    ->enum(UserRole::class)
                     ->options(UserRole::class)
-                    ->default('client')
+                    ->default(UserRole::CLIENT)
                     ->required(),
             ]);
     }

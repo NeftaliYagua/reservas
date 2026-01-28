@@ -17,6 +17,8 @@ use Filament\Forms\Components\Wizard\Step;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Form;
+use Illuminate\Contracts\View\Factory;
+use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Component;
@@ -168,7 +170,7 @@ class SetupWizard extends Component implements HasForms
         redirect()->route('login');
     }
 
-    public function render()
+    public function render(): View|Factory
     {
         return view('livewire.setup-wizard');
     }

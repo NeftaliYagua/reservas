@@ -39,6 +39,7 @@ class ResourcePanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Resource/Widgets'), for: 'App\Filament\Resource\Widgets')
             ->widgets([
                 AccountWidget::class,
+                \App\Filament\Resource\Widgets\ReservationsCalendar::class,
             ])
             ->middleware([
                 EncryptCookies::class,

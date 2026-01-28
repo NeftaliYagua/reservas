@@ -2,10 +2,12 @@
 
 namespace App\Filament\Operator\Resources\Reservations\Tables;
 
+use App\Enums\ReservationStatus;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class ReservationsTable
@@ -50,7 +52,17 @@ class ReservationsTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('status')
+                    ->options(ReservationStatus::class),
+                SelectFilter::make('location_id')
+                    ->relationship('location', 'name')
+                    ->label('Location'),
+                SelectFilter::make('resource_id')
+                    ->relationship('resource', 'name')
+                    ->label('Resource'),
+                SelectFilter::make('service_id')
+                    ->relationship('service', 'name')
+                    ->label('Service'),
             ])
             ->recordActions([
                 EditAction::make(),

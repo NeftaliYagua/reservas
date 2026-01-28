@@ -2,6 +2,22 @@
 
 **ESTAS REGLAS SON LA LEY. DEBEN SEGUIRSE ESTRICTAMENTE EN TODO EL CÓDIGO.**
 
+## ⚠️ CRITICAL: Documentación Fuera del Código
+
+**IMPORTANT: NO CREAR ARCHIVOS .md DENTRO DE LA FUENTE**
+
+- ❌ **NUNCA** crear archivos `.md` dentro del código fuente (excepto `README.md` que es estándar)
+- ❌ **NUNCA** crear archivos como `VERIFICATION.md`, `PLAN.md`, `CHANGELOG.md`, etc. dentro de `/home/neftaliyagua/dev/reservas/`
+- ✅ **SIEMPRE** usar GitHub Discussions para documentación, reportes, planes y verificaciones
+- ✅ **SIEMPRE** usar GitHub Issues para tareas y seguimiento
+- ✅ **SIEMPRE** usar GitHub Projects para planificación
+
+**Razón:** La documentación no es parte del código ejecutable. Debe estar en GitHub Discussions, Issues o Projects, no en el repositorio.
+
+**Excepciones:**
+- `README.md` en la raíz (estándar de GitHub)
+- `README.md` en `.cursor/rules/` (documentación de reglas)
+
 # Code Quality Standards for AI Development
 
 ## General Principles

@@ -27,5 +27,13 @@ Route::middleware(EnsureSystemInstalled::class)->group(function () {
         Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     });
 
+    Route::prefix('client')->middleware(['auth', 'verified'])->name('client.')->group(function () {
+        Route::get('/dashboard', \App\Livewire\Client\Dashboard::class)->name('dashboard');
+        Route::get('/reservations', \App\Livewire\Client\Reservations\Index::class)->name('reservations.index');
+        Route::get('/reservations/create', \App\Livewire\Client\Reservations\Create::class)->name('reservations.create');
+        Route::get('/reservations/{id}', \App\Livewire\Client\Reservations\Show::class)->name('reservations.show');
+        Route::get('/availability', \App\Livewire\Client\Availability\Calendar::class)->name('availability.calendar');
+    });
+
     require __DIR__.'/auth.php';
 });
