@@ -42,26 +42,7 @@ abstract class DuskTestCase extends BaseTestCase
      */
     protected function driver(): RemoteWebDriver
     {
-        // Try Google Chrome first, fallback to Chromium
-        $chromeBinary = env('DUSK_CHROME_BINARY', null);
-        if (! $chromeBinary) {
-            // Try to find Google Chrome (Flatpak)
-            $flatpakChrome = '/var/lib/flatpak/app/com.google.Chrome/current/active/files/extra/chrome';
-            if (file_exists($flatpakChrome)) {
-                $chromeBinary = $flatpakChrome;
-            } elseif (file_exists('/usr/bin/google-chrome-stable')) {
-                $chromeBinary = '/usr/bin/google-chrome-stable';
-            } elseif (file_exists('/usr/bin/google-chrome')) {
-                $chromeBinary = '/usr/bin/google-chrome';
-            } elseif (file_exists('/usr/bin/chromium-browser')) {
-                $chromeBinary = '/usr/bin/chromium-browser';
-            } elseif (file_exists('/usr/bin/chromium')) {
-                $chromeBinary = '/usr/bin/chromium';
-            } else {
-                // Fallback to chromium-browser
-                $chromeBinary = '/usr/bin/chromium-browser';
-            }
-        }
+        $chromeBinary = env('DUSK_CHROME_BINARY', '/usr/bin/chromium-browser');
 
         $options = (new ChromeOptions)
             ->setBinary($chromeBinary)
