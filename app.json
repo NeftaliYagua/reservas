@@ -110,6 +110,10 @@
     "worker": {
       "quantity": 1,
       "size": "standard-1x"
+    },
+    "clock": {
+      "quantity": 1,
+      "size": "standard-1x"
     }
   },
   "addons": [
