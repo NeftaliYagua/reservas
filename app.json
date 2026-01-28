@@ -105,15 +105,15 @@
   "formation": {
     "web": {
       "quantity": 1,
-      "size": "standard-1x"
+      "size": "basic"
     },
     "worker": {
       "quantity": 1,
-      "size": "standard-1x"
+      "size": "basic"
     },
     "clock": {
       "quantity": 1,
-      "size": "standard-1x"
+      "size": "basic"
     }
   },
   "addons": [
