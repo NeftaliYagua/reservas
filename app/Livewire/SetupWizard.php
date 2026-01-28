@@ -129,6 +129,7 @@ class SetupWizard extends Component
 
     public function render(): View|Factory
     {
-        return view('livewire.setup-wizard');
+        return view('livewire.setup-wizard')
+            ->layout('components.layouts.setup');
     }
 }
