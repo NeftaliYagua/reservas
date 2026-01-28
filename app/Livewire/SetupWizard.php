@@ -9,14 +9,11 @@ use App\Models\InstallationStatus;
 use App\Models\LegalSetting;
 use App\Models\Location;
 use App\Models\User;
-use Filament\Forms\Components\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Wizard;
-use Filament\Forms\Components\Wizard\Step;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\DB;
@@ -28,6 +25,8 @@ class SetupWizard extends Component implements HasForms
     use InteractsWithForms;
 
     public ?array $data = [];
+    public int $currentStep = 1;
+    public const TOTAL_STEPS = 4;
 
     public function mount(): void
     {
@@ -38,104 +37,133 @@ class SetupWizard extends Component implements HasForms
         $this->form->fill();
     }
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Wizard::make([
-                    Step::make('superuser')
-                        ->label('Superusuario')
-                        ->description('Crea la cuenta del administrador principal del sistema')
-                        ->icon('heroicon-m-user-circle')
-                        ->schema([
-                            TextInput::make('name')
-                                ->label('Nombre completo')
-                                ->required()
-                                ->maxLength(255),
-                            TextInput::make('email')
-                                ->label('Correo electrónico')
-                                ->email()
-                                ->required()
-                                ->unique('users', 'email')
-                                ->maxLength(255),
-                            TextInput::make('password')
-                                ->label('Contraseña')
-                                ->password()
-                                ->required()
-                                ->minLength(8)
-                                ->confirmed(),
-                            TextInput::make('password_confirmation')
-                                ->label('Confirmar contraseña')
-                                ->password()
-                                ->required(),
-                        ]),
-                    Step::make('legal')
-                        ->label('Información Jurídica')
-                        ->description('Información legal y de contacto de tu negocio')
-                        ->icon('heroicon-m-document-text')
-                        ->schema([
-                            TextInput::make('business_name')
-                                ->label('Nombre comercial')
-                                ->required()
-                                ->maxLength(255),
-                            TextInput::make('trade_registry')
-                                ->label('Registro de comercio')
-                                ->maxLength(255),
-                            Textarea::make('legal_address')
-                                ->label('Dirección legal')
-                                ->required()
-                                ->rows(3),
-                            TextInput::make('phone')
-                                ->label('Teléfono principal')
-                                ->tel()
-                                ->required()
-                                ->maxLength(50),
-                            TextInput::make('contact_email')
-                                ->label('Email de contacto')
-                                ->email()
-                                ->required()
-                                ->maxLength(255),
-                            TextInput::make('tax_id')
-                                ->label('NIT/RUT')
-                                ->maxLength(50),
-                        ]),
-                    Step::make('location')
-                        ->label('Primera Ubicación')
-                        ->description('Configura tu primera ubicación o sucursal (opcional)')
-                        ->icon('heroicon-m-map-pin')
-                        ->schema([
-                            TextInput::make('location_name')
-                                ->label('Nombre de la ubicación')
-                                ->maxLength(255),
-                            Textarea::make('location_address')
-                                ->label('Dirección')
-                                ->rows(3),
-                            TextInput::make('timezone')
-                                ->label('Zona horaria')
-                                ->default(config('app.timezone'))
-                                ->maxLength(255),
-                        ]),
-                    Step::make('summary')
-                        ->label('Resumen')
-                        ->description('Revisa la información y finaliza la instalación')
-                        ->icon('heroicon-m-check-circle')
-                        ->schema([
-                            \Filament\Forms\Components\Placeholder::make('summary')
-                                ->label('Resumen de la configuración')
-                                ->content(fn ($get) => view('livewire.setup-wizard-summary', ['data' => $get])),
-                        ]),
-                ])
-                    ->submitAction(
-                        Action::make('submit')
-                            ->label('Finalizar Instalación')
-                            ->submit('save')
-                    ),
+        $step = $this->currentStep;
+
+        return $schema
+            ->components([
+                ...$this->getStepSchema($step),
             ])
             ->statePath('data');
     }
 
+    protected function getStepSchema(int $step): array
+    {
+        return match ($step) {
+            1 => [
+                TextInput::make('name')
+                    ->label('Nombre completo')
+                    ->required()
+                    ->maxLength(255),
+                TextInput::make('email')
+                    ->label('Correo electrónico')
+                    ->email()
+                    ->required()
+                    ->unique('users', 'email')
+                    ->maxLength(255),
+                TextInput::make('password')
+                    ->label('Contraseña')
+                    ->password()
+                    ->required()
+                    ->minLength(8)
+                    ->confirmed(),
+                TextInput::make('password_confirmation')
+                    ->label('Confirmar contraseña')
+                    ->password()
+                    ->required(),
+            ],
+            2 => [
+                TextInput::make('business_name')
+                    ->label('Nombre comercial')
+                    ->required()
+                    ->maxLength(255),
+                TextInput::make('trade_registry')
+                    ->label('Registro de comercio')
+                    ->maxLength(255),
+                Textarea::make('legal_address')
+                    ->label('Dirección legal')
+                    ->required()
+                    ->rows(3),
+                TextInput::make('phone')
+                    ->label('Teléfono principal')
+                    ->tel()
+                    ->required()
+                    ->maxLength(50),
+                TextInput::make('contact_email')
+                    ->label('Email de contacto')
+                    ->email()
+                    ->required()
+                    ->maxLength(255),
+                TextInput::make('tax_id')
+                    ->label('NIT/RUT')
+                    ->maxLength(50),
+            ],
+            3 => [
+                TextInput::make('location_name')
+                    ->label('Nombre de la ubicación')
+                    ->maxLength(255),
+                Textarea::make('location_address')
+                    ->label('Dirección')
+                    ->rows(3),
+                TextInput::make('timezone')
+                    ->label('Zona horaria')
+                    ->default(config('app.timezone'))
+                    ->maxLength(255),
+            ],
+            4 => [
+                // Summary step - handled in view
+            ],
+            default => [],
+        };
+    }
+
+    public function nextStep(): void
+    {
+        if ($this->currentStep < self::TOTAL_STEPS) {
+            $this->validateStep($this->currentStep);
+            $this->currentStep++;
+        }
+    }
+
+    public function previousStep(): void
+    {
+        if ($this->currentStep > 1) {
+            $this->currentStep--;
+        }
+    }
+
+    protected function validateStep(int $step): void
+    {
+        $rules = match ($step) {
+            1 => [
+                'data.name' => 'required|string|max:255',
+                'data.email' => 'required|email|unique:users,email|max:255',
+                'data.password' => 'required|string|min:8|confirmed',
+                'data.password_confirmation' => 'required|string',
+            ],
+            2 => [
+                'data.business_name' => 'required|string|max:255',
+                'data.legal_address' => 'required|string',
+                'data.phone' => 'required|string|max:50',
+                'data.contact_email' => 'required|email|max:255',
+                'data.trade_registry' => 'nullable|string|max:255',
+                'data.tax_id' => 'nullable|string|max:50',
+            ],
+            3 => [
+                'data.location_name' => 'nullable|string|max:255',
+                'data.location_address' => 'nullable|string',
+                'data.timezone' => 'nullable|string|max:255',
+            ],
+            default => [],
+        };
+
+        $this->validate($rules);
+    }
+
     public function save(): void
     {
+        $this->validateStep(4);
         $data = $this->form->getState();
 
         DB::transaction(function () use ($data) {
