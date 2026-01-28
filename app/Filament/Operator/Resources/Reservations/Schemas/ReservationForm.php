@@ -41,8 +41,7 @@ class ReservationForm
                     ->default(1),
                 Select::make('recurring_rule_id')
                     ->relationship('recurringRule', 'id'),
-                Select::make('parent_reservation_id')
-                    ->relationship('parentReservation', 'id'),
+
                 TextInput::make('timezone')
                     ->required()
                     ->default('UTC'),

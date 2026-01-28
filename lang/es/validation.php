@@ -165,5 +165,13 @@ return [
         'notes' => 'notas',
         'internal_notes' => 'notas internas',
         'metadata' => 'metadatos',
+        'business_name' => 'nombre comercial',
+        'legal_address' => 'dirección legal',
+        'phone' => 'teléfono',
+        'contact_email' => 'correo de contacto',
+        'trade_registry' => 'registro de comercio',
+        'tax_id' => 'NIT/RUT',
+        'location_name' => 'nombre de la ubicación',
+        'location_address' => 'dirección de la ubicación',
     ],
 ];

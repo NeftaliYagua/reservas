@@ -90,6 +90,16 @@ class InstallationStatus extends Model
      */
     public static function isInstalled(): bool
     {
+        // Allow tests to opt-out of the automatic "installed" behavior.
+        if (app()->environment('testing') && config('testing.allow_uninstalled', false)) {
+            try {
+                $instance = self::getInstance();
+
+                return $instance?->is_installed ?? false;
+            } catch (\Exception $e) {
+                return false;
+            }
+        }
         if (app()->environment('testing')) {
             try {
                 $instance = self::getInstance();

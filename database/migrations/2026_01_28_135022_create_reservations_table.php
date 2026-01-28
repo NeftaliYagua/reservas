@@ -22,7 +22,6 @@ return new class extends Migration
             $table->timestamp('end');
             $table->integer('client_count')->default(1);
             $table->foreignId('recurring_rule_id')->nullable()->constrained()->nullOnDelete();
-            $table->foreignId('parent_reservation_id')->nullable()->constrained('reservations')->nullOnDelete();
             $table->string('timezone')->default('UTC');
             $table->text('notes')->nullable();
             $table->text('internal_notes')->nullable();

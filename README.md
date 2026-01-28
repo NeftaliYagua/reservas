@@ -1,3 +1,18 @@
+# 📖 Sistema de Reservas
+
+## 🚀 Guía de Usuario
+
+**¿Es tu primera vez usando la aplicación?** Consulta la **[Guía de Usuario Completa](GUIA_USUARIO.md)** para aprender paso a paso cómo usar el sistema.
+
+La guía incluye:
+- ✅ Instalación inicial paso a paso
+- ✅ Explicación de roles y paneles
+- ✅ Cómo crear tu primera reserva
+- ✅ Configuración recomendada post-instalación
+- ✅ Solución de problemas comunes
+
+---
+
 # ⚠️ REGLAS DE DESARROLLO - LA LEY ⚠️
 
 **IMPORTANTE**: Este proyecto tiene reglas de desarrollo estrictas que **DEBEN SEGUIRSE** en todo el código. Las reglas están en `.cursor/rules/` y son **OBLIGATORIAS**.

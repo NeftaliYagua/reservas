@@ -45,6 +45,9 @@ class SetupWizard extends Component
 
     public ?string $location_address = null;
 
+    // Timezone (not used in form, but may be set by Livewire from session)
+    public ?string $timezone = null;
+
     public int $currentStep = 1;
 
     public const TOTAL_STEPS = 4;
@@ -101,6 +104,42 @@ class SetupWizard extends Component
         }
     }
 
+    public function rules(): array
+    {
+        $step = $this->currentStep ?? 1;
+
+        return match ($step) {
+            1 => $this->isEditMode ? [] : [
+                'name' => 'required|string|max:255',
+                'email' => 'required|email|unique:users,email|max:255',
+                'password' => 'required|string|min:8|confirmed',
+                'password_confirmation' => 'required|string',
+            ],
+            2 => [
+                'business_name' => 'required|string|max:255',
+                'legal_address' => 'required|string',
+                'phone' => 'required|string|max:50',
+                'contact_email' => 'required|email|max:255',
+                'trade_registry' => 'nullable|string|max:255',
+                'tax_id' => 'nullable|string|max:50',
+            ],
+            3 => [
+                'location_name' => 'nullable|string|max:255',
+                'location_address' => 'nullable|string',
+            ],
+            4 => [
+                'name' => $this->isEditMode ? 'nullable' : 'required|string|max:255',
+                'email' => $this->isEditMode ? 'nullable' : 'required|email|unique:users,email|max:255',
+                'password' => $this->isEditMode ? 'nullable' : 'required|string|min:8|confirmed',
+                'business_name' => 'required|string|max:255',
+                'legal_address' => 'required|string',
+                'phone' => 'required|string|max:50',
+                'contact_email' => 'required|email|max:255',
+            ],
+            default => [],
+        };
+    }
+
     protected function validateStep(int $step): void
     {
         $rules = match ($step) {
@@ -121,6 +160,15 @@ class SetupWizard extends Component
             3 => [
                 'location_name' => 'nullable|string|max:255',
                 'location_address' => 'nullable|string',
+            ],
+            4 => [
+                'name' => $this->isEditMode ? 'nullable' : 'required|string|max:255',
+                'email' => $this->isEditMode ? 'nullable' : 'required|email|unique:users,email|max:255',
+                'password' => $this->isEditMode ? 'nullable' : 'required|string|min:8|confirmed',
+                'business_name' => 'required|string|max:255',
+                'legal_address' => 'required|string',
+                'phone' => 'required|string|max:50',
+                'contact_email' => 'required|email|max:255',
             ],
             default => [],
         };
@@ -174,9 +222,9 @@ class SetupWizard extends Component
 
         if ($this->isEditMode) {
             session()->flash('message', 'Configuración actualizada correctamente.');
-            redirect()->route('sudo.pages.dashboard');
+            redirect()->route('filament.sudo.pages.dashboard');
         } else {
-            redirect()->route('login');
+            redirect()->route('filament.sudo.auth.login');
         }
     }
 

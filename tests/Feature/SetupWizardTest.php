@@ -87,4 +87,78 @@ class SetupWizardTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('Original Business');
     }
+
+    public function test_setup_wizard_has_rules_method(): void
+    {
+        $component = new \App\Livewire\SetupWizard;
+
+        $this->assertTrue(
+            method_exists($component, 'rules'),
+            'SetupWizard debe tener el método rules() para la validación de Livewire'
+        );
+
+        $rules = $component->rules();
+        $this->assertIsArray($rules, 'El método rules() debe devolver un array');
+    }
+
+    public function test_setup_wizard_validation_works_for_step_1(): void
+    {
+        $component = new \App\Livewire\SetupWizard;
+        $component->currentStep = 1;
+        $component->isEditMode = false;
+
+        $rules = $component->rules();
+
+        $this->assertArrayHasKey('name', $rules, 'Las reglas del paso 1 deben incluir "name"');
+        $this->assertArrayHasKey('email', $rules, 'Las reglas del paso 1 deben incluir "email"');
+        $this->assertArrayHasKey('password', $rules, 'Las reglas del paso 1 deben incluir "password"');
+    }
+
+    public function test_setup_wizard_validation_works_for_step_2(): void
+    {
+        $component = new \App\Livewire\SetupWizard;
+        $component->currentStep = 2;
+
+        $rules = $component->rules();
+
+        $this->assertArrayHasKey('business_name', $rules, 'Las reglas del paso 2 deben incluir "business_name"');
+        $this->assertArrayHasKey('legal_address', $rules, 'Las reglas del paso 2 deben incluir "legal_address"');
+        $this->assertArrayHasKey('phone', $rules, 'Las reglas del paso 2 deben incluir "phone"');
+        $this->assertArrayHasKey('contact_email', $rules, 'Las reglas del paso 2 deben incluir "contact_email"');
+    }
+
+    public function test_setup_wizard_can_be_rendered_without_errors_when_system_not_installed(): void
+    {
+        // Asegurar que el sistema NO está instalado - eliminar el registro si existe
+        // Allow InstallationStatus to respect the actual is_installed flag in tests
+        config(['testing.allow_uninstalled' => true]);
+
+        $instance = \App\Models\InstallationStatus::getInstance();
+        if ($instance) {
+            $instance->update(['is_installed' => false]);
+        }
+
+        $response = $this->get('/setup');
+
+        $response->assertStatus(200);
+        $response->assertSee('Configuración Inicial del Sistema', false);
+    }
+
+    public function test_setup_wizard_rules_method_works_with_livewire_validation(): void
+    {
+        $component = new \App\Livewire\SetupWizard;
+        $component->mount();
+
+        // Simular lo que Livewire hace cuando valida
+        $rules = $component->rules();
+
+        $this->assertIsArray($rules, 'rules() debe devolver un array');
+        $this->assertNotEmpty($rules, 'rules() no debe devolver un array vacío cuando currentStep=1 y isEditMode=false');
+
+        // Verificar que Livewire puede acceder al método
+        $reflection = new \ReflectionClass($component);
+        $method = $reflection->getMethod('rules');
+        $this->assertTrue($method->isPublic(), 'El método rules() debe ser público');
+        $this->assertEquals('array', $method->getReturnType()->getName(), 'El método rules() debe devolver un array');
+    }
 }

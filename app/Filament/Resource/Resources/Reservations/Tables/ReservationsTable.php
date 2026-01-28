@@ -38,8 +38,6 @@ class ReservationsTable
                     ->sortable(),
                 TextColumn::make('recurringRule.id')
                     ->searchable(),
-                TextColumn::make('parentReservation.id')
-                    ->searchable(),
                 TextColumn::make('timezone')
                     ->searchable(),
                 TextColumn::make('created_at')

@@ -17,7 +17,6 @@ class ServiceApiTest extends TestCase
     {
         parent::setUp();
         $this->markSystemAsInstalled();
-        $this->loadStagingData();
     }
 
     public function test_can_list_services(): void
@@ -37,51 +36,55 @@ class ServiceApiTest extends TestCase
 
     public function test_can_filter_services_by_location(): void
     {
-        $location = Location::first();
-        if ($location) {
-            $response = $this->getJson("/api/v1/services?location_id={$location->id}");
+        $location = Location::factory()->create();
+        // create services for this location and another one
+        Service::factory()->for($location)->create();
+        Service::factory()->create();
 
-            $response->assertStatus(200);
-            $data = $response->json();
-            if (count($data) > 0) {
-                $this->assertEquals($location->id, $data[0]['location_id']);
-            }
+        $response = $this->getJson("/api/v1/services?location_id={$location->id}");
+
+        $response->assertStatus(200);
+        $data = $response->json();
+        $this->assertNotEmpty($data);
+        foreach ($data as $service) {
+            $this->assertEquals($location->id, $service['location_id']);
         }
     }
 
     public function test_can_filter_services_by_resource_type(): void
     {
-        $service = Service::first();
-        if ($service && $service->resource_type_id) {
-            $response = $this->getJson("/api/v1/services?resource_type_id={$service->resource_type_id}");
+        $resourceType = \App\Models\ResourceType::factory()->create();
+        Service::factory()->create(['resource_type_id' => $resourceType->id]);
+        Service::factory()->create(['resource_type_id' => null]);
 
-            $response->assertStatus(200);
-            $data = $response->json();
-            if (count($data) > 0) {
-                $this->assertEquals($service->resource_type_id, $data[0]['resource_type_id']);
-            }
+        $response = $this->getJson("/api/v1/services?resource_type_id={$resourceType->id}");
+
+        $response->assertStatus(200);
+        $data = $response->json();
+        $this->assertNotEmpty($data);
+        foreach ($data as $service) {
+            $this->assertEquals($resourceType->id, $service['resource_type_id']);
         }
     }
 
     public function test_can_show_specific_service(): void
     {
-        $service = Service::first();
-        if ($service) {
-            $response = $this->getJson("/api/v1/services/{$service->id}");
+        $service = Service::factory()->create();
 
-            $response->assertStatus(200);
-            $response->assertJson([
-                'id' => $service->id,
-            ]);
-            $response->assertJsonStructure([
-                'id',
-                'name',
-                'location_id',
-                'is_active',
-                'resource_type',
-                'location',
-            ]);
-        }
+        $response = $this->getJson("/api/v1/services/{$service->id}");
+
+        $response->assertStatus(200);
+        $response->assertJson([
+            'id' => $service->id,
+        ]);
+        $response->assertJsonStructure([
+            'id',
+            'name',
+            'location_id',
+            'is_active',
+            'resource_type',
+            'location',
+        ]);
     }
 
     public function test_show_returns_404_for_nonexistent_service(): void

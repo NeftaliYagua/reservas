@@ -189,7 +189,6 @@ class ReservationService
                 'start' => $newStart,
                 'end' => $newEnd,
                 'client_count' => $reservation->client_count,
-                'parent_reservation_id' => $reservation->id,
                 'timezone' => $reservation->timezone,
                 'notes' => $reservation->notes,
                 'internal_notes' => $reservation->internal_notes,

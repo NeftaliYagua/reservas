@@ -44,7 +44,6 @@ class ReservationFactory extends Factory
             'end' => $end,
             'client_count' => 1,
             'recurring_rule_id' => null,
-            'parent_reservation_id' => null,
             'timezone' => 'UTC',
             'notes' => fake()->optional()->sentence(),
             'internal_notes' => null,

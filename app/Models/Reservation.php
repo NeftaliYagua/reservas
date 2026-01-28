@@ -10,7 +10,6 @@ use Guava\Calendar\ValueObjects\CalendarEvent;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
 class Reservation extends Model implements Eventable
@@ -32,7 +31,6 @@ class Reservation extends Model implements Eventable
         'end',
         'client_count',
         'recurring_rule_id',
-        'parent_reservation_id',
         'timezone',
         'notes',
         'internal_notes',
@@ -98,18 +96,7 @@ class Reservation extends Model implements Eventable
     /**
      * Get the parent reservation (if rescheduled).
      */
-    public function parentReservation(): BelongsTo
-    {
-        return $this->belongsTo(Reservation::class, 'parent_reservation_id');
-    }
-
-    /**
-     * Get child reservations (reschedules).
-     */
-    public function childReservations(): HasMany
-    {
-        return $this->hasMany(Reservation::class, 'parent_reservation_id');
-    }
+    // parent/child reservation relations removed: reservations no longer reference a parent reservation
 
     /**
      * Calculate end time based on start and service.
