@@ -18,6 +18,17 @@
 
 Haz clic en el botón para desplegar la aplicación directamente a Heroku desde GitHub.
 
+**Dynos por entorno:** En `app.json` el tamaño por defecto es **basic** (production). Para **staging** conviene usar **eco** y ahorrar costos. Tras crear la app de staging, ejecuta:
+
+```bash
+heroku ps:resize web=eco worker=eco clock=eco -a TU-APP-STAGING
+```
+
+| Entorno   | Dyno  |
+|----------|--------|
+| Staging  | eco    |
+| Production | basic |
+
 ---
 
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>

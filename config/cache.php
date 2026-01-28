@@ -15,7 +15,9 @@ return [
     |
     */
 
-    'default' => env('CACHE_STORE', 'database'),
+    'default' => (env('CACHE_STORE', 'database') === 'redis' && ! env('REDIS_URL') && ! env('UPSTASH_REDIS_URL'))
+        ? 'file'
+        : env('CACHE_STORE', 'database'),
 
     /*
     |--------------------------------------------------------------------------

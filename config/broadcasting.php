@@ -15,7 +15,9 @@ return [
     |
     */
 
-    'default' => env('BROADCAST_CONNECTION', 'pusher'),
+    'default' => (env('BROADCAST_CONNECTION', 'pusher') === 'pusher' && ! env('PUSHER_APP_KEY'))
+        ? 'log'
+        : env('BROADCAST_CONNECTION', 'pusher'),
 
     /*
     |--------------------------------------------------------------------------

@@ -18,7 +18,9 @@ return [
     |
     */
 
-    'driver' => env('SESSION_DRIVER', 'database'),
+    'driver' => (env('SESSION_DRIVER', 'database') === 'redis' && ! env('REDIS_URL') && ! env('UPSTASH_REDIS_URL'))
+        ? 'file'
+        : env('SESSION_DRIVER', 'database'),
 
     /*
     |--------------------------------------------------------------------------

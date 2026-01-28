@@ -13,7 +13,9 @@ return [
     |
     */
 
-    'default' => env('QUEUE_CONNECTION', 'database'),
+    'default' => (env('QUEUE_CONNECTION', 'database') === 'redis' && ! env('REDIS_URL') && ! env('UPSTASH_REDIS_URL'))
+        ? 'sync'
+        : env('QUEUE_CONNECTION', 'database'),
 
     /*
     |--------------------------------------------------------------------------
