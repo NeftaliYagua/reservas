@@ -16,10 +16,6 @@ if [ -z "$APP_KEY" ]; then
     php artisan key:generate --ansi --force
 fi
 
-# Build frontend assets
-echo "🏗️  Building frontend assets..."
-npm run build
-
 # Put application in maintenance mode during deployment
 echo "🔒 Putting application in maintenance mode..."
 php artisan down || true
