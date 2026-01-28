@@ -11,6 +11,7 @@ use App\Models\Location;
 use App\Models\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Livewire\Component;
@@ -38,14 +39,43 @@ class SetupWizard extends Component
 
     public int $currentStep = 1;
     public const TOTAL_STEPS = 4;
+    public bool $isEditMode = false;
 
     public function mount(): void
     {
-        if (InstallationStatus::isInstalled()) {
-            redirect()->route('login');
+        $isInstalled = InstallationStatus::isInstalled();
+        $user = Auth::user();
+
+        if ($isInstalled) {
+            if (!$user || !$user->isSuperuser()) {
+                redirect()->route('login');
+                return;
+            }
+            $this->isEditMode = true;
+            $this->loadExistingData();
         }
 
-        $this->timezone = config('app.timezone', 'UTC');
+        if (empty($this->timezone)) {
+            $this->timezone = config('app.timezone', 'UTC');
+        }
+    }
+
+    protected function loadExistingData(): void
+    {
+        $legal = LegalSetting::getInstance();
+        $this->business_name = $legal->business_name ?? '';
+        $this->trade_registry = $legal->trade_registry;
+        $this->legal_address = $legal->legal_address ?? '';
+        $this->phone = $legal->phone ?? '';
+        $this->contact_email = $legal->email ?? '';
+        $this->tax_id = $legal->tax_id;
+
+        $firstLocation = Location::first();
+        if ($firstLocation) {
+            $this->location_name = $firstLocation->name;
+            $this->location_address = $firstLocation->address;
+            $this->timezone = $firstLocation->timezone ?? config('app.timezone', 'UTC');
+        }
     }
 
     public function nextStep(): void
@@ -66,7 +96,7 @@ class SetupWizard extends Component
     protected function validateStep(int $step): void
     {
         $rules = match ($step) {
-            1 => [
+            1 => $this->isEditMode ? [] : [
                 'name' => 'required|string|max:255',
                 'email' => 'required|email|unique:users,email|max:255',
                 'password' => 'required|string|min:8|confirmed',
@@ -96,12 +126,16 @@ class SetupWizard extends Component
         $this->validateStep(4);
 
         DB::transaction(function () {
-            $superuser = User::create([
-                'name' => $this->name,
-                'email' => $this->email,
-                'password' => Hash::make($this->password),
-                'role' => UserRole::SUPERUSER,
-            ]);
+            if (!$this->isEditMode) {
+                $superuser = User::create([
+                    'name' => $this->name,
+                    'email' => $this->email,
+                    'password' => Hash::make($this->password),
+                    'role' => UserRole::SUPERUSER,
+                ]);
+
+                InstallationStatus::getInstance()->markAsInstalled($superuser);
+            }
 
             LegalSetting::getInstance()->updateSettings([
                 'business_name' => $this->business_name,
@@ -112,19 +146,31 @@ class SetupWizard extends Component
                 'tax_id' => $this->tax_id,
             ]);
 
+            $firstLocation = Location::first();
             if (! empty($this->location_name)) {
-                Location::create([
-                    'name' => $this->location_name,
-                    'address' => $this->location_address,
-                    'timezone' => $this->timezone ?: config('app.timezone', 'UTC'),
-                    'is_active' => true,
-                ]);
+                if ($firstLocation) {
+                    $firstLocation->update([
+                        'name' => $this->location_name,
+                        'address' => $this->location_address,
+                        'timezone' => $this->timezone ?: config('app.timezone', 'UTC'),
+                    ]);
+                } else {
+                    Location::create([
+                        'name' => $this->location_name,
+                        'address' => $this->location_address,
+                        'timezone' => $this->timezone ?: config('app.timezone', 'UTC'),
+                        'is_active' => true,
+                    ]);
+                }
             }
-
-            InstallationStatus::getInstance()->markAsInstalled($superuser);
         });
 
-        redirect()->route('login');
+        if ($this->isEditMode) {
+            session()->flash('message', 'Configuración actualizada correctamente.');
+            redirect()->route('sudo.pages.dashboard');
+        } else {
+            redirect()->route('login');
+        }
     }
 
     public function render(): View|Factory

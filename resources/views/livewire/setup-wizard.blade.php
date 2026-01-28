@@ -75,7 +75,11 @@
                                 <div>
                                     <h3 class="text-lg font-semibold text-gray-900 mb-2">
                                         @if($this->currentStep === 1)
-                                            Crea la cuenta del administrador principal del sistema
+                                            @if($this->isEditMode)
+                                                Información del Superusuario
+                                            @else
+                                                Crea la cuenta del administrador principal del sistema
+                                            @endif
                                         @elseif($this->currentStep === 2)
                                             Información legal y de contacto de tu negocio
                                         @elseif($this->currentStep === 3)
@@ -84,7 +88,11 @@
                                     </h3>
                                     <p class="text-sm text-gray-600">
                                         @if($this->currentStep === 1)
-                                            Esta cuenta tendrá acceso completo al sistema
+                                            @if($this->isEditMode)
+                                                La información del superusuario no puede modificarse desde aquí. Usa el panel de usuarios para gestionar cuentas.
+                                            @else
+                                                Esta cuenta tendrá acceso completo al sistema
+                                            @endif
                                         @elseif($this->currentStep === 2)
                                             Esta información será utilizada en documentos oficiales
                                         @elseif($this->currentStep === 3)
@@ -94,7 +102,23 @@
                                 </div>
 
                                 <div class="space-y-5">
-                                    @if($this->currentStep === 1)
+                                @if($this->currentStep === 1)
+                                    @if($this->isEditMode)
+                                        <div class="rounded-md bg-blue-50 p-4">
+                                            <div class="flex">
+                                                <div class="flex-shrink-0">
+                                                    <svg class="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
+                                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                                                    </svg>
+                                                </div>
+                                                <div class="ml-3">
+                                                    <p class="text-sm text-blue-700">
+                                                        En modo edición, el paso de superusuario está deshabilitado. Puedes editar la información legal y de ubicación.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @else
                                         <div>
                                             <label for="name" class="block text-sm font-medium text-gray-700">Nombre completo</label>
                                             <input type="text" id="name" wire:model.blur="name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
@@ -115,6 +139,7 @@
                                             <input type="password" id="password_confirmation" wire:model.blur="password_confirmation" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
                                             @error('password_confirmation') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                                         </div>
+                                    @endif
                                     @elseif($this->currentStep === 2)
                                         <div>
                                             <label for="business_name" class="block text-sm font-medium text-gray-700">Nombre comercial</label>
@@ -193,7 +218,7 @@
                                 type="button"
                                 class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-success-600 hover:bg-success-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-success-500"
                             >
-                                Finalizar Instalación
+                                {{ $this->isEditMode ? 'Guardar Cambios' : 'Finalizar Instalación' }}
                             </button>
                         @endif
                     </div>

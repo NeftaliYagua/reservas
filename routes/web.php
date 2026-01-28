@@ -9,8 +9,12 @@ use App\Livewire\SetupWizard;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/setup', SetupWizard::class)
-    ->middleware(EnsureSystemNotInstalled::class)
+    ->middleware([EnsureSystemNotInstalled::class])
     ->name('setup');
+
+Route::get('/sudo/setup', SetupWizard::class)
+    ->middleware(['auth', \App\Http\Middleware\EnsureSuperuserRole::class])
+    ->name('sudo.setup');
 
 Route::middleware(EnsureSystemInstalled::class)->group(function () {
     Route::get('/', function () {
