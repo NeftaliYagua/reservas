@@ -13,6 +13,13 @@ class InstallationStatus extends Model
     use HasFactory;
 
     /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'installation_status';
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
@@ -50,12 +57,11 @@ class InstallationStatus extends Model
     public static function getInstance(): self
     {
         $instance = self::first();
-        if (! $instance) {
+        if (!$instance) {
             $instance = self::create([
                 'is_installed' => false,
             ]);
         }
-
         return $instance;
     }
 

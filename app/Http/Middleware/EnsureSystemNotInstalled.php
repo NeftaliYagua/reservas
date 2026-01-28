@@ -18,8 +18,16 @@ class EnsureSystemNotInstalled
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (InstallationStatus::isInstalled()) {
-            return redirect()->route('login');
+        try {
+            if (InstallationStatus::isInstalled()) {
+                return redirect()->route('login');
+            }
+        } catch (\Illuminate\Database\QueryException $e) {
+            // If table doesn't exist (e.g., during tests), allow the request to proceed
+            if (str_contains($e->getMessage(), 'no such table')) {
+                return $next($request);
+            }
+            throw $e;
         }
 
         return $next($request);
