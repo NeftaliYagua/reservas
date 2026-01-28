@@ -7,10 +7,9 @@
         "npm": "10.x"
     },
     "scripts": {
-        "pre-build": "node -e \"const fs = require('fs'); if (!fs.existsSync('vendor')) { console.error('ERROR: vendor/ directory missing. Run composer install first.'); process.exit(1); }\"",
-        "build": "npm run pre-build && vite build",
+        "build": "vite build",
         "dev": "vite",
-        "postinstall": "npm run build"
+        "heroku-postbuild": "npm run build"
     },
     "devDependencies": {
         "@tailwindcss/forms": "^0.5.2",
