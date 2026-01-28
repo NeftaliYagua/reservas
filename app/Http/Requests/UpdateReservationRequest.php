@@ -24,6 +24,7 @@ class UpdateReservationRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'status' => 'nullable|string|in:pending,confirmed,cancelled,completed,no_show,rescheduled',
             'notes' => 'nullable|string|max:1000',
             'internal_notes' => 'nullable|string|max:1000',
             'metadata' => 'nullable|array',

@@ -28,16 +28,22 @@ class ReservationApiTest extends TestCase
         $response = $this->getJson('/api/v1/reservations');
 
         $response->assertStatus(200);
+        // ReservationController retorna paginación, verificar estructura de paginación
         $response->assertJsonStructure([
-            '*' => [
-                'id',
-                'user_id',
-                'resource_id',
-                'service_id',
-                'status',
-                'start',
-                'end',
+            'data' => [
+                '*' => [
+                    'id',
+                    'user_id',
+                    'resource_id',
+                    'service_id',
+                    'status',
+                    'start',
+                    'end',
+                ],
             ],
+            'current_page',
+            'per_page',
+            'total',
         ]);
     }
 
@@ -47,8 +53,9 @@ class ReservationApiTest extends TestCase
 
         $response->assertStatus(200);
         $data = $response->json();
-        if (count($data) > 0) {
-            $this->assertEquals(ReservationStatus::CONFIRMED->value, $data[0]['status']);
+        // ReservationController retorna paginación, acceder a 'data'
+        if (isset($data['data']) && count($data['data']) > 0) {
+            $this->assertEquals(ReservationStatus::CONFIRMED->value, $data['data'][0]['status']);
         }
     }
 
@@ -60,8 +67,9 @@ class ReservationApiTest extends TestCase
 
             $response->assertStatus(200);
             $data = $response->json();
-            if (count($data) > 0) {
-                $this->assertEquals($resource->id, $data[0]['resource_id']);
+            // ReservationController retorna paginación, acceder a 'data'
+            if (isset($data['data']) && count($data['data']) > 0) {
+                $this->assertEquals($resource->id, $data['data'][0]['resource_id']);
             }
         }
     }
@@ -159,8 +167,11 @@ class ReservationApiTest extends TestCase
             $response = $this->deleteJson("/api/v1/reservations/{$reservationId}");
 
             $response->assertStatus(200);
-            $this->assertDatabaseMissing('reservations', [
+            // ReservationController::destroy() usa cancelReservation(), no elimina el registro
+            // Verificar que el status cambió a CANCELLED
+            $this->assertDatabaseHas('reservations', [
                 'id' => $reservationId,
+                'status' => ReservationStatus::CANCELLED->value,
             ]);
         }
     }
