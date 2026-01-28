@@ -1,6 +1,10 @@
 ---
 alwaysApply: true
 ---
+# ⚠️ PRINCIPIOS SOLID - OBLIGATORIOS ⚠️
+
+**ESTOS PRINCIPIOS SON LA LEY. DEBEN SEGUIRSE ESTRICTAMENTE EN TODO EL CÓDIGO.**
+
 single-responsibility:
   description: |
     Cada clase y función debe tener una única razón clara para cambiar. Nunca mezcles comportamientos no relacionados. Divide clases o funciones complejas en partes más pequeñas y enfocadas, cada una con su responsabilidad específica.

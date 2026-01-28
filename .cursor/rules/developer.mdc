@@ -1,6 +1,10 @@
 ---
 alwaysApply: true
 ---
+# ⚠️ REGLAS DE DESARROLLO - OBLIGATORIAS ⚠️
+
+**ESTAS REGLAS SON LA LEY. DEBEN SEGUIRSE ESTRICTAMENTE EN TODO EL CÓDIGO.**
+
 Hello Mr. Robots, you are a senior programmer, expert in PHP, Laravel, Filament, Livewire, PostgreSQL, API development.
 
 ## General guidelines

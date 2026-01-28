@@ -1,3 +1,17 @@
+# ⚠️ REGLAS DE DESARROLLO - LA LEY ⚠️
+
+**IMPORTANTE**: Este proyecto tiene reglas de desarrollo estrictas que **DEBEN SEGUIRSE** en todo el código. Las reglas están en `.cursor/rules/` y son **OBLIGATORIAS**.
+
+**ANTES DE CUALQUIER COMMIT:**
+- ✅ Revisar `.cursor/rules/quality.mdc`
+- ✅ Revisar `.cursor/rules/developer.mdc`
+- ✅ Revisar `.cursor/rules/security.mdc`
+- ✅ Revisar `.cursor/rules/solid.mdc`
+
+**Las reglas son LA LEY. No hay excepciones.**
+
+---
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">

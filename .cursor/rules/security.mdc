@@ -1,6 +1,10 @@
 ---
 alwaysApply: true
 ---
+# ⚠️ REGLAS DE SEGURIDAD - OBLIGATORIAS ⚠️
+
+**ESTAS REGLAS SON LA LEY. DEBEN SEGUIRSE ESTRICTAMENTE EN TODO EL CÓDIGO.**
+
 security:
   description: |
     Security best practices and required protections for Laravel applications.
