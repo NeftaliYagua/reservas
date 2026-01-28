@@ -138,5 +138,6 @@
   "scripts": {
     "postdeploy": "./production.sh"
   },
+  "stack": "heroku-24",
   "success_url": "/setup"
 }
