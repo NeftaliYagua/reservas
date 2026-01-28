@@ -13,6 +13,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Trust all proxies (Heroku uses proxies)
+        $middleware->trustProxies(at: '*');
+        
         $middleware->alias([
             'ensure.system.not.installed' => \App\Http\Middleware\EnsureSystemNotInstalled::class,
             'ensure.system.installed' => \App\Http\Middleware\EnsureSystemInstalled::class,
