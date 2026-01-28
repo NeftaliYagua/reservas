@@ -12,11 +12,32 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('reservations', function (Blueprint $table) {
-            $table->foreign('recurring_rule_id')
-                ->references('id')
-                ->on('recurring_rules')
-                ->nullOnDelete();
+            if (! $this->foreignKeyExists('reservations', 'reservations_recurring_rule_id_foreign')) {
+                $table->foreign('recurring_rule_id')
+                    ->references('id')
+                    ->on('recurring_rules')
+                    ->nullOnDelete();
+            }
         });
+    }
+
+    /**
+     * Check if a foreign key constraint exists.
+     */
+    private function foreignKeyExists(string $table, string $constraint): bool
+    {
+        $connection = Schema::getConnection();
+        $database = $connection->getDatabaseName();
+        
+        $result = $connection->selectOne(
+            "SELECT 1 FROM information_schema.table_constraints 
+             WHERE constraint_schema = 'public' 
+             AND table_name = ? 
+             AND constraint_name = ?",
+            [$table, $constraint]
+        );
+        
+        return $result !== null;
     }
 
     /**
