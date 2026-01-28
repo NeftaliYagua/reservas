@@ -3,7 +3,8 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
+        "pre-build": "node -e \"const fs = require('fs'); if (!fs.existsSync('vendor')) { console.error('ERROR: vendor/ directory missing. Run composer install first.'); process.exit(1); }\"",
+        "build": "npm run pre-build && vite build",
         "dev": "vite"
     },
     "devDependencies": {
