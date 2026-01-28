@@ -6,7 +6,7 @@
     "keywords": ["laravel", "framework"],
     "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "andreiio/blade-remix-icon": "^3.9",
         "codeat3/blade-carbon-icons": "^2.38",
         "codeat3/blade-fontisto-icons": "^1.5",
