@@ -1,41 +1,54 @@
 #!/bin/bash
 
-# Script para instalar git hooks desde GitHub Gist
-# Descarga el pre-commit hook que ejecuta Laravel Pint automáticamente
+# Script para instalar git hooks del proyecto
 
-GIST_URL="https://gist.githubusercontent.com/NeftaliYagua/73e151e2dd4ca37e1a32be895241b7c3/raw/pre-commit"
 HOOKS_DIR=".git/hooks"
 PRE_COMMIT_HOOK="$HOOKS_DIR/pre-commit"
 
-echo "📦 Instalando git hooks desde GitHub Gist..."
-
-# Verificar que estamos en un repositorio git
-if [ ! -d ".git" ]; then
-    echo "❌ ERROR: No se encontró el directorio .git. Asegúrate de estar en la raíz del repositorio."
-    exit 1
-fi
+echo "📦 Instalando git hooks..."
 
 # Crear directorio de hooks si no existe
 mkdir -p "$HOOKS_DIR"
 
-# Descargar el hook desde el gist
-echo "⬇️  Descargando pre-commit hook..."
-if command -v curl &> /dev/null; then
-    curl -sSL "$GIST_URL" -o "$PRE_COMMIT_HOOK"
-elif command -v wget &> /dev/null; then
-    wget -qO "$PRE_COMMIT_HOOK" "$GIST_URL"
+# Instalar pre-commit hook
+cat > "$PRE_COMMIT_HOOK" << 'EOF'
+#!/bin/bash
+
+# Pre-commit hook: Corregir y verificar código con Laravel Pint antes de commit
+# Si pint encuentra problemas, los corrige automáticamente y añade los cambios
+
+echo "🔧 Ejecutando Laravel Pint (corrección automática)..."
+
+if [ ! -f "vendor/bin/pint" ]; then
+    echo "⚠️  WARNING: vendor/bin/pint no encontrado. Ejecuta 'composer install' primero."
+    exit 0  # No bloquear si pint no está instalado
+fi
+
+# Ejecutar pint para corregir automáticamente
+vendor/bin/pint
+
+# Verificar si pint hizo cambios
+if [ $? -eq 0 ]; then
+    # Verificar si hay cambios en el staging area
+    if ! git diff --cached --quiet; then
+        echo "✅ Laravel Pint: Correcciones aplicadas automáticamente"
+        echo "📝 Los archivos corregidos han sido añadidos al staging area"
+        
+        # Añadir los archivos corregidos al staging area
+        git add -u
+        
+        echo "✅ Archivos corregidos añadidos. Continuando con el commit..."
+    else
+        echo "✅ Laravel Pint: Sin correcciones necesarias"
+    fi
+    exit 0
 else
-    echo "❌ ERROR: Se requiere curl o wget para descargar el hook."
+    echo ""
+    echo "❌ ERROR: Laravel Pint falló al ejecutarse."
     exit 1
 fi
+EOF
 
-# Verificar que se descargó correctamente
-if [ ! -f "$PRE_COMMIT_HOOK" ] || [ ! -s "$PRE_COMMIT_HOOK" ]; then
-    echo "❌ ERROR: No se pudo descargar el hook. Verifica la URL del gist."
-    exit 1
-fi
-
-# Hacer el hook ejecutable
 chmod +x "$PRE_COMMIT_HOOK"
 
 echo "✅ Pre-commit hook instalado en $PRE_COMMIT_HOOK"

@@ -16,7 +16,6 @@
 - Si Pint encuentra problemas de formato, los **corrige automáticamente** y añade los cambios al staging.
 - El commit continúa con el código ya corregido.
 - Para instalar el hook: `./scripts/install-git-hooks.sh`
-- El hook se descarga desde [GitHub Gist](https://gist.github.com/NeftaliYagua/73e151e2dd4ca37e1a32be895241b7c3)
 
 ---
 
