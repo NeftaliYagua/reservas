@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Enums\ReservationStatus;
-use App\Enums\UserRole;
 use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\Resource;
@@ -14,11 +13,10 @@ use App\Models\Schedule;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Carbon;
 
 /**
  * Staging Seeder
- * 
+ *
  * Seeds comprehensive test data for staging/development environment.
  * This seeder creates a full dataset with multiple locations, resources,
  * services, users, schedules, and reservations for testing purposes.
@@ -46,7 +44,7 @@ class StagingSeeder extends Seeder
             ]),
         ];
 
-        $this->command->info('✓ Created ' . count($locations) . ' locations');
+        $this->command->info('✓ Created '.count($locations).' locations');
 
         // Create diverse resource types
         $resourceTypes = [
@@ -76,7 +74,7 @@ class StagingSeeder extends Seeder
             ]),
         ];
 
-        $this->command->info('✓ Created ' . count($resourceTypes) . ' resource types');
+        $this->command->info('✓ Created '.count($resourceTypes).' resource types');
 
         // Create resources for each location and type
         $resources = [];
@@ -90,13 +88,13 @@ class StagingSeeder extends Seeder
                         ->create([
                             'name' => $type->is_human
                                 ? fake()->name()
-                                : $type->name . ' ' . ($i + 1),
+                                : $type->name.' '.($i + 1),
                         ]);
 
                     if ($type->is_human) {
                         $user = User::factory()->staff()->create([
                             'name' => $resource->name,
-                            'email' => strtolower(str_replace(' ', '.', $resource->name)) . '@example.com',
+                            'email' => strtolower(str_replace(' ', '.', $resource->name)).'@example.com',
                         ]);
                         $resource->update(['user_id' => $user->id]);
                     }
@@ -118,7 +116,7 @@ class StagingSeeder extends Seeder
             }
         }
 
-        $this->command->info('✓ Created ' . count($resources) . ' resources with schedules');
+        $this->command->info('✓ Created '.count($resources).' resources with schedules');
 
         // Create diverse services
         $services = [];
@@ -159,7 +157,7 @@ class StagingSeeder extends Seeder
             $services = array_merge($services, $locationServices);
         }
 
-        $this->command->info('✓ Created ' . count($services) . ' services');
+        $this->command->info('✓ Created '.count($services).' services');
 
         // Create users
         $clients = User::factory(20)->client()->create();
@@ -170,13 +168,13 @@ class StagingSeeder extends Seeder
 
         // Create reservations (past, present, and future)
         $reservationCount = 0;
-        
+
         // Past reservations (completed)
         for ($i = 0; $i < 15; $i++) {
             $resource = fake()->randomElement($resources);
             $service = fake()->randomElement($services);
             $client = fake()->randomElement($clients);
-            
+
             $start = now()->subDays(fake()->numberBetween(1, 30))->setTime(
                 fake()->numberBetween(9, 17),
                 fake()->randomElement([0, 15, 30, 45])
@@ -204,7 +202,7 @@ class StagingSeeder extends Seeder
             $resource = fake()->randomElement($resources);
             $service = fake()->randomElement($services);
             $client = fake()->randomElement($clients);
-            
+
             $start = now()->addDays(fake()->numberBetween(1, 30))->setTime(
                 fake()->numberBetween(9, 17),
                 fake()->randomElement([0, 15, 30, 45])
@@ -232,7 +230,7 @@ class StagingSeeder extends Seeder
             $resource = fake()->randomElement($resources);
             $service = fake()->randomElement($services);
             $client = fake()->randomElement($clients);
-            
+
             $start = now()->addDays(fake()->numberBetween(1, 14))->setTime(
                 fake()->numberBetween(9, 17),
                 fake()->randomElement([0, 15, 30, 45])
@@ -255,7 +253,7 @@ class StagingSeeder extends Seeder
             $reservationCount++;
         }
 
-        $this->command->info('✓ Created ' . $reservationCount . ' reservations (past, current, and pending)');
+        $this->command->info('✓ Created '.$reservationCount.' reservations (past, current, and pending)');
         $this->command->info('Staging seeding completed successfully!');
     }
 }

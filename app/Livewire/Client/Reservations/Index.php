@@ -17,11 +17,12 @@ class Index extends Component
     use WithPagination;
 
     public string $statusFilter = '';
+
     public string $search = '';
 
     public function mount(): void
     {
-        if (!Auth::check() || !Auth::user()->isClient()) {
+        if (! Auth::check() || ! Auth::user()->isClient()) {
             abort(403, 'Unauthorized');
         }
     }
@@ -47,14 +48,15 @@ class Index extends Component
         if ($this->search) {
             $query->where(function ($q) {
                 $q->whereHas('resource', function ($q) {
-                    $q->where('name', 'like', '%' . $this->search . '%');
+                    $q->where('name', 'like', '%'.$this->search.'%');
                 })
-                ->orWhereHas('service', function ($q) {
-                    $q->where('name', 'like', '%' . $this->search . '%');
-                });
+                    ->orWhereHas('service', function ($q) {
+                        $q->where('name', 'like', '%'.$this->search.'%');
+                    });
             });
         }
         $reservations = $query->orderBy('start', 'desc')->paginate(15);
+
         return view('livewire.client.reservations.index', [
             'reservations' => $reservations,
             'statuses' => ReservationStatus::cases(),

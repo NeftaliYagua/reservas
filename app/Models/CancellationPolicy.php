@@ -7,7 +7,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 class CancellationPolicy extends Model
 {
@@ -54,11 +53,12 @@ class CancellationPolicy extends Model
      */
     public function canCancel(Reservation $reservation): bool
     {
-        if (!$this->is_active) {
+        if (! $this->is_active) {
             return false;
         }
 
         $hoursUntilStart = now()->diffInHours($reservation->start, false);
+
         return $hoursUntilStart >= $this->notice;
     }
 
@@ -68,6 +68,7 @@ class CancellationPolicy extends Model
     public function calculateRefund(Reservation $reservation): float
     {
         $servicePrice = $reservation->service->price;
+
         return ($servicePrice * $this->refund_percentage) / 100;
     }
 

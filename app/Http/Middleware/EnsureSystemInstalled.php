@@ -18,7 +18,7 @@ class EnsureSystemInstalled
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!InstallationStatus::isInstalled()) {
+        if (! InstallationStatus::isInstalled()) {
             return redirect()->route('setup');
         }
 

@@ -9,7 +9,6 @@ use App\Models\Resource;
 use App\Models\Schedule;
 use App\Models\Service;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class AvailabilityApiTest extends TestCase

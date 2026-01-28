@@ -11,23 +11,32 @@ use App\Services\AvailabilityService;
 use App\Services\ReservationService;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class Create extends Component
 {
     public ?int $locationId = null;
+
     public ?int $resourceId = null;
+
     public ?int $serviceId = null;
+
     public string $selectedDate = '';
+
     public string $selectedTime = '';
+
     public ?int $clientCount = 1;
+
     public ?string $notes = null;
+
     public array $availableSlots = [];
+
     public bool $loadingSlots = false;
 
     protected ReservationService $reservationService;
+
     protected AvailabilityService $availabilityService;
 
     public function boot(ReservationService $reservationService, AvailabilityService $availabilityService): void
@@ -38,7 +47,7 @@ class Create extends Component
 
     public function mount(): void
     {
-        if (!Auth::check() || !Auth::user()->isClient()) {
+        if (! Auth::check() || ! Auth::user()->isClient()) {
             abort(403, 'Unauthorized');
         }
         $this->selectedDate = now()->addDay()->format('Y-m-d');
@@ -69,8 +78,9 @@ class Create extends Component
 
     public function loadAvailableSlots(): void
     {
-        if (!$this->resourceId || !$this->serviceId || !$this->selectedDate) {
+        if (! $this->resourceId || ! $this->serviceId || ! $this->selectedDate) {
             $this->availableSlots = [];
+
             return;
         }
         $this->loadingSlots = true;
@@ -81,7 +91,7 @@ class Create extends Component
             $slots = $this->availabilityService->getAvailableSlots($resource, $date, $service);
             $this->availableSlots = $slots->map(fn ($slot) => $slot->format('H:i'))->toArray();
         } catch (\Exception $e) {
-            $this->addError('slots', 'Error loading available slots: ' . $e->getMessage());
+            $this->addError('slots', 'Error loading available slots: '.$e->getMessage());
             $this->availableSlots = [];
         } finally {
             $this->loadingSlots = false;
@@ -103,12 +113,13 @@ class Create extends Component
         try {
             $resource = Resource::findOrFail($this->resourceId);
             $service = Service::findOrFail($this->serviceId);
-            $start = Carbon::parse($this->selectedDate . ' ' . $this->selectedTime);
+            $start = Carbon::parse($this->selectedDate.' '.$this->selectedTime);
 
             // Validate that the combined date and time is in the future
             if ($start->lte(now())) {
                 $this->addError('selectedDate', 'La fecha y hora de la reserva deben ser en el futuro.');
                 $this->addError('selectedTime', 'La fecha y hora de la reserva deben ser en el futuro.');
+
                 return;
             }
 
@@ -125,7 +136,7 @@ class Create extends Component
             session()->flash('message', 'Reservation created successfully!');
             $this->redirect(route('client.reservations.show', $reservation->id), navigate: true);
         } catch (\Exception $e) {
-            $this->addError('reservation', 'Failed to create reservation: ' . $e->getMessage());
+            $this->addError('reservation', 'Failed to create reservation: '.$e->getMessage());
         }
     }
 
@@ -145,6 +156,7 @@ class Create extends Component
                 ->orderBy('name')
                 ->get()
             : collect();
+
         return view('livewire.client.reservations.create', [
             'locations' => $locations,
             'resources' => $resources,

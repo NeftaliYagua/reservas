@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Models\Location;
-use App\Models\Resource;
 use App\Models\Reservation;
+use App\Models\Resource;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
@@ -15,10 +15,10 @@ class AgendaService
     /**
      * Get agenda for a resource in a date range.
      *
-     * @param Resource $resource The resource
-     * @param Carbon $startDate Start date
-     * @param Carbon $endDate End date
-     * @param Location|null $location Optional location filter
+     * @param  resource  $resource  The resource
+     * @param  Carbon  $startDate  Start date
+     * @param  Carbon  $endDate  End date
+     * @param  Location|null  $location  Optional location filter
      * @return Collection Agenda items with available and occupied slots
      */
     public function getAgenda(
@@ -47,9 +47,9 @@ class AgendaService
     /**
      * Get reservations for a specific date.
      *
-     * @param Resource $resource The resource
-     * @param Carbon $date The date
-     * @param Location|null $location Optional location filter
+     * @param  resource  $resource  The resource
+     * @param  Carbon  $date  The date
+     * @param  Location|null  $location  Optional location filter
      * @return Collection Reservations
      */
     protected function getReservationsForDate(
@@ -72,8 +72,8 @@ class AgendaService
     /**
      * Get available slots for a date.
      *
-     * @param Resource $resource The resource
-     * @param Carbon $date The date
+     * @param  resource  $resource  The resource
+     * @param  Carbon  $date  The date
      * @return Collection Available time slots
      */
     protected function getAvailableSlotsForDate(Resource $resource, Carbon $date): Collection
@@ -84,7 +84,7 @@ class AgendaService
             ->where('is_available', true)
             ->first();
 
-        if (!$schedule) {
+        if (! $schedule) {
             return $slots;
         }
 

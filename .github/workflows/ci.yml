@@ -17,8 +17,6 @@ jobs:
           - '8.2'
           - '8.3'
 
-    name: PHP ${{ matrix.php-version }}
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -57,7 +55,7 @@ jobs:
         env:
           DB_CONNECTION: sqlite
           DB_DATABASE: database/database.sqlite
-        run: php artisan test --parallel
+        run: php artisan test
 
   lint:
     name: Code Style (Laravel Pint)

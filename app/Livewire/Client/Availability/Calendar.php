@@ -17,11 +17,17 @@ use Livewire\Component;
 class Calendar extends Component
 {
     public ?int $locationId = null;
+
     public ?int $resourceId = null;
+
     public ?int $serviceId = null;
+
     public string $currentDate = '';
+
     public array $calendarDays = [];
+
     public array $timeSlots = [];
+
     public bool $loading = false;
 
     protected AvailabilityService $availabilityService;
@@ -33,7 +39,7 @@ class Calendar extends Component
 
     public function mount(): void
     {
-        if (!Auth::check() || !Auth::user()->isClient()) {
+        if (! Auth::check() || ! Auth::user()->isClient()) {
             abort(403, 'Unauthorized');
         }
         $this->currentDate = now()->format('Y-m-d');
@@ -96,8 +102,9 @@ class Calendar extends Component
 
     public function loadTimeSlots(): void
     {
-        if (!$this->resourceId || !$this->serviceId) {
+        if (! $this->resourceId || ! $this->serviceId) {
             $this->timeSlots = [];
+
             return;
         }
         $this->loading = true;
@@ -111,7 +118,7 @@ class Calendar extends Component
                 $this->timeSlots[$day['date']] = $slots->map(fn ($slot) => $slot->format('H:i'))->toArray();
             }
         } catch (\Exception $e) {
-            $this->addError('calendar', 'Error loading calendar: ' . $e->getMessage());
+            $this->addError('calendar', 'Error loading calendar: '.$e->getMessage());
             $this->timeSlots = [];
         } finally {
             $this->loading = false;
@@ -134,6 +141,7 @@ class Calendar extends Component
                 ->orderBy('name')
                 ->get()
             : collect();
+
         return view('livewire.client.availability.calendar', [
             'locations' => $locations,
             'resources' => $resources,

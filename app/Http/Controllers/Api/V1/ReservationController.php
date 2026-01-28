@@ -19,8 +19,7 @@ class ReservationController extends Controller
 {
     public function __construct(
         protected ReservationService $reservationService
-    ) {
-    }
+    ) {}
 
     #[OA\Get(
         path: '/api/v1/reservations',
@@ -103,9 +102,11 @@ class ReservationController extends Controller
         try {
             $validated = $request->validated();
             $reservation = $this->reservationService->createReservation($validated);
+
             return response()->json($reservation->load(['user', 'resource', 'service', 'location']), 201);
         } catch (\Exception $e) {
             Log::error('Failed to create reservation', ['error' => $e->getMessage(), 'request' => $request->all()]);
+
             return response()->json(['error' => $e->getMessage()], 400);
         }
     }
@@ -128,6 +129,7 @@ class ReservationController extends Controller
     public function show(string $id): JsonResponse
     {
         $reservation = Reservation::with(['user', 'resource', 'service', 'location'])->findOrFail($id);
+
         return response()->json($reservation);
     }
 
@@ -140,9 +142,11 @@ class ReservationController extends Controller
             $reservation = Reservation::findOrFail($id);
             $validated = $request->validated();
             $reservation->update($validated);
+
             return response()->json($reservation->fresh()->load(['user', 'resource', 'service', 'location']));
         } catch (\Exception $e) {
             Log::error('Failed to update reservation', ['error' => $e->getMessage(), 'id' => $id]);
+
             return response()->json(['error' => $e->getMessage()], 400);
         }
     }
@@ -159,6 +163,7 @@ class ReservationController extends Controller
             return response()->json(['message' => 'Reservation cancelled successfully']);
         } catch (\Exception $e) {
             Log::error('Failed to cancel reservation', ['error' => $e->getMessage(), 'id' => $id]);
+
             return response()->json(['error' => $e->getMessage()], 400);
         }
     }

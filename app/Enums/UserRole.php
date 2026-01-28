@@ -8,7 +8,7 @@ use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
 
-enum UserRole: string implements HasLabel, HasIcon, HasColor
+enum UserRole: string implements HasColor, HasIcon, HasLabel
 {
     case CLIENT = 'client';
     case STAFF = 'staff';
@@ -38,7 +38,7 @@ enum UserRole: string implements HasLabel, HasIcon, HasColor
         };
     }
 
-    public function getColor(): string | array | null
+    public function getColor(): string|array|null
     {
         return match ($this) {
             self::CLIENT => 'gray',
@@ -66,6 +66,7 @@ enum UserRole: string implements HasLabel, HasIcon, HasColor
         foreach (self::cases() as $role) {
             $colors[] = $role->getRgbColor();
         }
+
         return $colors;
     }
 
@@ -75,6 +76,7 @@ enum UserRole: string implements HasLabel, HasIcon, HasColor
         foreach (self::cases() as $role) {
             $labels[] = $role->getLabel();
         }
+
         return $labels;
     }
 

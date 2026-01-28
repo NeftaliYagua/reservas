@@ -8,7 +8,7 @@ use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
 
-enum RecurringFrequency: string implements HasLabel, HasIcon, HasColor
+enum RecurringFrequency: string implements HasColor, HasIcon, HasLabel
 {
     case DAILY = 'daily';
     case WEEKLY = 'weekly';
@@ -35,7 +35,7 @@ enum RecurringFrequency: string implements HasLabel, HasIcon, HasColor
         };
     }
 
-    public function getColor(): string | array | null
+    public function getColor(): string|array|null
     {
         return match ($this) {
             self::DAILY => 'primary',
@@ -61,6 +61,7 @@ enum RecurringFrequency: string implements HasLabel, HasIcon, HasColor
         foreach (self::cases() as $frequency) {
             $colors[] = $frequency->getRgbColor();
         }
+
         return $colors;
     }
 
@@ -70,6 +71,7 @@ enum RecurringFrequency: string implements HasLabel, HasIcon, HasColor
         foreach (self::cases() as $frequency) {
             $labels[] = $frequency->getLabel();
         }
+
         return $labels;
     }
 

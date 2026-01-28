@@ -30,6 +30,4 @@ use OpenApi\Attributes as OA;
     bearerFormat: 'JWT',
     description: 'Laravel Sanctum authentication'
 )]
-class OpenApi
-{
-}
+class OpenApi {}

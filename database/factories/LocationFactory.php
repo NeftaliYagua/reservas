@@ -22,7 +22,7 @@ class LocationFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->company() . ' ' . fake()->randomElement(['Sede', 'Sucursal', 'Oficina']),
+            'name' => fake()->company().' '.fake()->randomElement(['Sede', 'Sucursal', 'Oficina']),
             'address' => fake()->address(),
             'timezone' => fake()->randomElement(['America/Bogota', 'America/Mexico_City', 'America/New_York', 'UTC']),
             'is_active' => true,

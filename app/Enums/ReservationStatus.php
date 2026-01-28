@@ -8,7 +8,7 @@ use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
 
-enum ReservationStatus: string implements HasLabel, HasIcon, HasColor
+enum ReservationStatus: string implements HasColor, HasIcon, HasLabel
 {
     case PENDING = 'pending';
     case CONFIRMED = 'confirmed';
@@ -41,7 +41,7 @@ enum ReservationStatus: string implements HasLabel, HasIcon, HasColor
         };
     }
 
-    public function getColor(): string | array | null
+    public function getColor(): string|array|null
     {
         return match ($this) {
             self::PENDING => 'gray',
@@ -71,6 +71,7 @@ enum ReservationStatus: string implements HasLabel, HasIcon, HasColor
         foreach (self::cases() as $status) {
             $colors[] = $status->getRgbColor();
         }
+
         return $colors;
     }
 
@@ -80,6 +81,7 @@ enum ReservationStatus: string implements HasLabel, HasIcon, HasColor
         foreach (self::cases() as $status) {
             $labels[] = $status->getLabel();
         }
+
         return $labels;
     }
 

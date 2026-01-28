@@ -50,11 +50,12 @@ class InstallationStatus extends Model
     public static function getInstance(): self
     {
         $instance = self::first();
-        if (!$instance) {
+        if (! $instance) {
             $instance = self::create([
                 'is_installed' => false,
             ]);
         }
+
         return $instance;
     }
 

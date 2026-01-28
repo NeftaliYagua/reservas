@@ -26,7 +26,7 @@ class Show extends Component
     {
         $this->reservation = Reservation::with(['resource', 'service', 'location', 'user'])
             ->findOrFail($id);
-        if (!Auth::check() || Auth::id() !== $this->reservation->user_id) {
+        if (! Auth::check() || Auth::id() !== $this->reservation->user_id) {
             abort(403, 'Unauthorized');
         }
     }
@@ -38,7 +38,7 @@ class Show extends Component
             session()->flash('message', 'Reservation cancelled successfully.');
             $this->redirect(route('client.reservations.index'), navigate: true);
         } catch (\Exception $e) {
-            $this->addError('cancel', 'Failed to cancel reservation: ' . $e->getMessage());
+            $this->addError('cancel', 'Failed to cancel reservation: '.$e->getMessage());
         }
     }
 

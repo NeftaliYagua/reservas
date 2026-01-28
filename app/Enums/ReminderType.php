@@ -8,7 +8,7 @@ use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
 
-enum ReminderType: string implements HasLabel, HasIcon, HasColor
+enum ReminderType: string implements HasColor, HasIcon, HasLabel
 {
     case EMAIL = 'email';
     case SMS = 'sms';
@@ -32,7 +32,7 @@ enum ReminderType: string implements HasLabel, HasIcon, HasColor
         };
     }
 
-    public function getColor(): string | array | null
+    public function getColor(): string|array|null
     {
         return match ($this) {
             self::EMAIL => 'primary',
@@ -56,6 +56,7 @@ enum ReminderType: string implements HasLabel, HasIcon, HasColor
         foreach (self::cases() as $type) {
             $colors[] = $type->getRgbColor();
         }
+
         return $colors;
     }
 
@@ -65,6 +66,7 @@ enum ReminderType: string implements HasLabel, HasIcon, HasColor
         foreach (self::cases() as $type) {
             $labels[] = $type->getLabel();
         }
+
         return $labels;
     }
 

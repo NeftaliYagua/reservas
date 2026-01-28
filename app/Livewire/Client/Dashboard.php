@@ -15,7 +15,7 @@ class Dashboard extends Component
 {
     public function mount(): void
     {
-        if (!Auth::check() || !Auth::user()->isClient()) {
+        if (! Auth::check() || ! Auth::user()->isClient()) {
             abort(403, 'Unauthorized');
         }
     }
@@ -39,6 +39,7 @@ class Dashboard extends Component
         $pendingReservations = Reservation::where('user_id', $user->id)
             ->where('status', ReservationStatus::PENDING)
             ->count();
+
         return view('livewire.client.dashboard', [
             'upcomingReservations' => $upcomingReservations,
             'recentReservations' => $recentReservations,

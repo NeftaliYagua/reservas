@@ -129,7 +129,7 @@ class SetupWizard extends Component implements HasForms
                         Action::make('submit')
                             ->label('Finalizar Instalación')
                             ->submit('save')
-                    )
+                    ),
             ])
             ->statePath('data');
     }
@@ -155,7 +155,7 @@ class SetupWizard extends Component implements HasForms
                 'tax_id' => $data['tax_id'] ?? null,
             ]);
 
-            if (!empty($data['location_name'])) {
+            if (! empty($data['location_name'])) {
                 Location::create([
                     'name' => $data['location_name'],
                     'address' => $data['location_address'] ?? null,

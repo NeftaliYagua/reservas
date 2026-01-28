@@ -4,14 +4,13 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Enums\ReservationStatus;
 use App\Models\CancellationPolicy;
 use App\Models\RecurringRule;
 use App\Models\Reservation;
+use App\Models\Resource;
 use App\Models\Service;
 use App\Models\User;
-use App\Models\Resource;
-use App\Enums\ReservationStatus;
-use App\Enums\RecurringFrequency;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -19,14 +18,14 @@ class ReservationService
 {
     public function __construct(
         protected AvailabilityService $availabilityService
-    ) {
-    }
+    ) {}
 
     /**
      * Create a new reservation.
      *
-     * @param array $data Reservation data
+     * @param  array  $data  Reservation data
      * @return Reservation The created reservation
+     *
      * @throws \Exception If reservation cannot be created
      */
     public function createReservation(array $data): Reservation
@@ -41,7 +40,7 @@ class ReservationService
             throw new \Exception('La fecha y hora de la reserva deben ser en el futuro.');
         }
 
-        if (!$this->availabilityService->checkWithBuffers($resource, $service, $start)) {
+        if (! $this->availabilityService->checkWithBuffers($resource, $service, $start)) {
             throw new \Exception('Resource is not available at the selected time');
         }
 
@@ -68,8 +67,8 @@ class ReservationService
     /**
      * Create recurring reservations.
      *
-     * @param RecurringRule $rule The recurring rule
-     * @param array $data Reservation template data
+     * @param  RecurringRule  $rule  The recurring rule
+     * @param  array  $data  Reservation template data
      * @return Collection Created reservations
      */
     public function createRecurring(RecurringRule $rule, array $data): \Illuminate\Support\Collection
@@ -90,8 +89,8 @@ class ReservationService
     /**
      * Calculate end time based on start and service.
      *
-     * @param Carbon $start Start time
-     * @param Service $service The service
+     * @param  Carbon  $start  Start time
+     * @param  Service  $service  The service
      * @return Carbon End time
      */
     public function calculateEnd(Carbon $start, Service $service): Carbon
@@ -105,21 +104,21 @@ class ReservationService
     /**
      * Cancel a reservation.
      *
-     * @param Reservation $reservation The reservation to cancel
-     * @param string|null $reason Cancellation reason
+     * @param  Reservation  $reservation  The reservation to cancel
+     * @param  string|null  $reason  Cancellation reason
      * @return Reservation The cancelled reservation
      */
     public function cancelReservation(Reservation $reservation, ?string $reason = null): Reservation
     {
         $policy = $this->getCancellationPolicy($reservation);
 
-        if ($policy && !$policy->canCancel($reservation)) {
+        if ($policy && ! $policy->canCancel($reservation)) {
             throw new \Exception('Reservation cannot be cancelled according to policy');
         }
 
         $reservation->update([
             'status' => ReservationStatus::CANCELLED,
-            'notes' => $reservation->notes . ($reason ? "\nCancelled: {$reason}" : ''),
+            'notes' => $reservation->notes.($reason ? "\nCancelled: {$reason}" : ''),
         ]);
 
         return $reservation->fresh();
@@ -128,13 +127,13 @@ class ReservationService
     /**
      * Reschedule a reservation.
      *
-     * @param Reservation $reservation The reservation to reschedule
-     * @param Carbon $newStart New start time
+     * @param  Reservation  $reservation  The reservation to reschedule
+     * @param  Carbon  $newStart  New start time
      * @return Reservation The rescheduled reservation
      */
     public function rescheduleReservation(Reservation $reservation, Carbon $newStart): Reservation
     {
-        if (!$reservation->canReschedule()) {
+        if (! $reservation->canReschedule()) {
             throw new \Exception('Reservation cannot be rescheduled');
         }
 
@@ -167,7 +166,7 @@ class ReservationService
             ->where('is_available', true)
             ->first();
 
-        if (!$schedule) {
+        if (! $schedule) {
             throw new \Exception('Resource is not available at the new time');
         }
 
@@ -208,7 +207,7 @@ class ReservationService
     /**
      * Check cancellation policy for a reservation.
      *
-     * @param Reservation $reservation The reservation
+     * @param  Reservation  $reservation  The reservation
      * @return CancellationPolicy|null The policy or null
      */
     public function checkCancellationPolicy(Reservation $reservation): ?CancellationPolicy
@@ -221,7 +220,7 @@ class ReservationService
     /**
      * Get cancellation policy.
      *
-     * @param Reservation $reservation The reservation
+     * @param  Reservation  $reservation  The reservation
      * @return CancellationPolicy|null The policy or null
      */
     protected function getCancellationPolicy(Reservation $reservation): ?CancellationPolicy
@@ -232,7 +231,7 @@ class ReservationService
     /**
      * Add to waitlist.
      *
-     * @param array $data Waitlist data
+     * @param  array  $data  Waitlist data
      * @return \App\Models\Waitlist The waitlist entry
      */
     public function addToWaitlist(array $data): \App\Models\Waitlist

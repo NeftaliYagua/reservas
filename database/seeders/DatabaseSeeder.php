@@ -8,12 +8,12 @@ use Illuminate\Database\Seeder;
 
 /**
  * Database Seeder
- * 
+ *
  * Main seeder that delegates to environment-specific seeders.
  * Automatically detects the environment and uses the appropriate seeder:
  * - Production: ProductionSeeder (minimal data)
  * - Staging/Local/Development/Testing: StagingSeeder (comprehensive test data)
- * 
+ *
  * Note: StagingSeeder is used for both staging and testing environments
  * to provide comprehensive data for QA and automated testing.
  */

@@ -9,11 +9,9 @@ use App\Http\Requests\AddToWaitlistRequest;
 use App\Http\Requests\CreateAIReservationRequest;
 use App\Http\Requests\CreateRecurringReservationRequest;
 use App\Http\Requests\QueryAvailabilityRequest;
-use App\Models\RecurringRule;
 use App\Services\AvailabilityService;
 use App\Services\ReservationService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Log;
 use OpenApi\Attributes as OA;
@@ -24,8 +22,7 @@ class AIController extends Controller
     public function __construct(
         protected ReservationService $reservationService,
         protected AvailabilityService $availabilityService
-    ) {
-    }
+    ) {}
 
     #[OA\Post(
         path: '/api/v1/ai/reservations/create',
@@ -70,6 +67,7 @@ class AIController extends Controller
             ], 201);
         } catch (\Exception $e) {
             Log::error('IA reservation creation failed', ['error' => $e->getMessage(), 'request' => $request->all()]);
+
             return response()->json([
                 'success' => false,
                 'error' => $e->getMessage(),
@@ -137,6 +135,7 @@ class AIController extends Controller
             ], 201);
         } catch (\Exception $e) {
             Log::error('IA recurring reservation creation failed', ['error' => $e->getMessage()]);
+
             return response()->json([
                 'success' => false,
                 'error' => $e->getMessage(),
@@ -160,6 +159,7 @@ class AIController extends Controller
             ], 201);
         } catch (\Exception $e) {
             Log::error('IA waitlist addition failed', ['error' => $e->getMessage()]);
+
             return response()->json([
                 'success' => false,
                 'error' => $e->getMessage(),

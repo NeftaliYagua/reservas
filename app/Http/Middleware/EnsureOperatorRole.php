@@ -17,7 +17,7 @@ class EnsureOperatorRole
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (!$request->user() || !$request->user()->canManageOperations()) {
+        if (! $request->user() || ! $request->user()->canManageOperations()) {
             abort(403, 'Access denied. Operator or Admin role required.');
         }
 

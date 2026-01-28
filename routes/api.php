@@ -13,11 +13,11 @@ Route::prefix('v1')->middleware(['api'])->group(function () {
     Route::apiResource('reservations', ReservationController::class);
     Route::apiResource('resources', ResourceController::class);
     Route::apiResource('services', ServiceController::class);
-    
+
     Route::get('availability/resource/{id}', [AvailabilityController::class, 'checkResource']);
     Route::get('availability/resource/{id}/slots', [AvailabilityController::class, 'getSlots']);
     Route::get('availability/location/{id}', [AvailabilityController::class, 'checkLocation']);
-    
+
     Route::prefix('ai')->middleware(['auth:sanctum'])->group(function () {
         Route::post('reservations/create', [AIController::class, 'createReservation']);
         Route::get('availability/query', [AIController::class, 'queryAvailability']);

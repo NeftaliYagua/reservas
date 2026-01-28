@@ -6,20 +6,19 @@ namespace App\Filament\Resource\Widgets;
 
 use App\Models\Reservation;
 use Filament\Widgets\Widget;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 
 class ReservationsCalendar extends Widget
 {
     protected string $view = 'filament.resource.widgets.reservations-calendar';
 
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public function getViewData(): array
     {
         $user = Auth::user();
         $resourceId = $user?->resource?->id;
-        if (!$resourceId) {
+        if (! $resourceId) {
             return ['calendar' => [], 'month' => now()->format('F Y')];
         }
         $start = now()->startOfMonth();
@@ -41,6 +40,7 @@ class ReservationsCalendar extends Widget
             ];
             $current->addDay();
         }
+
         return [
             'calendar' => $calendar,
             'month' => now()->format('F Y'),

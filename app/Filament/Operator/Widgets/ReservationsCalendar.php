@@ -6,13 +6,12 @@ namespace App\Filament\Operator\Widgets;
 
 use App\Models\Reservation;
 use Filament\Widgets\Widget;
-use Illuminate\Support\Carbon;
 
 class ReservationsCalendar extends Widget
 {
     protected string $view = 'filament.operator.widgets.reservations-calendar';
 
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public function getViewData(): array
     {
@@ -34,6 +33,7 @@ class ReservationsCalendar extends Widget
             ];
             $current->addDay();
         }
+
         return [
             'calendar' => $calendar,
             'month' => now()->format('F Y'),

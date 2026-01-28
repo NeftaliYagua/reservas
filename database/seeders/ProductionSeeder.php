@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Enums\UserRole;
 use App\Models\Location;
 use App\Models\Resource;
 use App\Models\ResourceType;
@@ -14,7 +13,7 @@ use Illuminate\Database\Seeder;
 
 /**
  * Production Seeder
- * 
+ *
  * Seeds minimal data required for production environment.
  * This seeder creates only essential data without test/demo content.
  */

@@ -8,7 +8,7 @@ use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
 
-enum PaymentType: string implements HasLabel, HasIcon, HasColor
+enum PaymentType: string implements HasColor, HasIcon, HasLabel
 {
     case CASH = 'cash';
     case CARD = 'card';
@@ -35,7 +35,7 @@ enum PaymentType: string implements HasLabel, HasIcon, HasColor
         };
     }
 
-    public function getColor(): string | array | null
+    public function getColor(): string|array|null
     {
         return match ($this) {
             self::CASH => 'success',
@@ -61,6 +61,7 @@ enum PaymentType: string implements HasLabel, HasIcon, HasColor
         foreach (self::cases() as $type) {
             $colors[] = $type->getRgbColor();
         }
+
         return $colors;
     }
 
@@ -70,6 +71,7 @@ enum PaymentType: string implements HasLabel, HasIcon, HasColor
         foreach (self::cases() as $type) {
             $labels[] = $type->getLabel();
         }
+
         return $labels;
     }
 

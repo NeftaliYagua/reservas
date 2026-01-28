@@ -44,7 +44,7 @@ class LegalSetting extends Model
     public static function getInstance(): self
     {
         $instance = self::first();
-        if (!$instance) {
+        if (! $instance) {
             $instance = self::create([
                 'business_name' => '',
                 'legal_address' => '',
@@ -52,6 +52,7 @@ class LegalSetting extends Model
                 'email' => '',
             ]);
         }
+
         return $instance;
     }
 
