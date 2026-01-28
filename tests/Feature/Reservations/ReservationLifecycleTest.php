@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Reservations;
 
 use App\Enums\ReservationStatus;
+use App\Enums\UserRole;
 use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\Resource;
@@ -12,6 +13,7 @@ use App\Models\Schedule;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 class ReservationLifecycleTest extends TestCase
@@ -67,7 +69,7 @@ class ReservationLifecycleTest extends TestCase
     public function test_user_can_list_their_reservations(): void
     {
         Reservation::factory()->count(3)->for($this->user)->create();
-        $response = $this->actingAs($this->user)->getJson('/api/v1/reservations?user_id='.$this->user->id);
+        $response = $this->actingAs($this->user)->getJson('/api/v1/reservations?user_id=' . $this->user->id);
         $response->assertStatus(200);
         $data = $response->json();
         $this->assertGreaterThanOrEqual(3, count($data['data']));

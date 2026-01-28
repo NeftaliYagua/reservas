@@ -41,6 +41,20 @@ Las reglas de desarrollo en este directorio son **LA LEY** del proyecto. No son 
    - Interface Segregation
    - Dependency Inversion
 
+5. **`tdd.mdc`** - Test-Driven Development (TDD)
+   - Ciclo Red-Green-Refactor obligatorio
+   - Pruebas como requisito previo al código
+   - Coherencia de pruebas con requerimientos funcionales
+   - Pruebas unitarias, funcionales y visuales
+   - Verificación antes de declarar completado
+
+6. **`workflow.mdc`** - Workflow y gestión de tareas
+   - Creación de incidencias en GitHub
+   - Gestión de tareas en consola del agente
+   - Documentación en GitHub Discussions/Issues
+   - Comunicación clara con el usuario
+   - Seguimiento de progreso por fases
+
 ## Cumplimiento
 
 **ANTES DE CUALQUIER COMMIT O PUSH:**

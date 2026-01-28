@@ -112,6 +112,6 @@ class Resource extends Model
      */
     public function isPhysical(): bool
     {
-        return ! $this->isHuman();
+        return !$this->isHuman();
     }
 }

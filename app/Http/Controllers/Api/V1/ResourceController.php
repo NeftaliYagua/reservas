@@ -37,7 +37,6 @@ class ResourceController extends Controller
     public function show(string $id): JsonResponse
     {
         $resource = Resource::with(['resourceType', 'location', 'user', 'schedules'])->findOrFail($id);
-
         return response()->json($resource);
     }
 }

@@ -24,7 +24,7 @@ class CheckAvailabilityRequest extends FormRequest
     public function rules(): array
     {
         $route = $this->route()?->getName();
-
+        
         // Rules for checkResource endpoint
         if ($route && str_contains($route, 'checkResource')) {
             return [
@@ -33,7 +33,7 @@ class CheckAvailabilityRequest extends FormRequest
                 'capacity' => 'nullable|integer|min:1',
             ];
         }
-
+        
         // Rules for getSlots endpoint
         if ($route && str_contains($route, 'getSlots')) {
             return [
@@ -41,7 +41,7 @@ class CheckAvailabilityRequest extends FormRequest
                 'date' => 'required|date',
             ];
         }
-
+        
         // Rules for checkLocation endpoint
         if ($route && str_contains($route, 'checkLocation')) {
             return [
@@ -49,7 +49,7 @@ class CheckAvailabilityRequest extends FormRequest
                 'date' => 'required|date',
             ];
         }
-
+        
         // Default rules (all fields optional for flexibility)
         return [
             'start' => 'nullable|date',

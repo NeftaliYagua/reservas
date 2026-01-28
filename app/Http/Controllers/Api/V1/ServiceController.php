@@ -37,7 +37,6 @@ class ServiceController extends Controller
     public function show(string $id): JsonResponse
     {
         $service = Service::with(['resourceType', 'location'])->findOrFail($id);
-
         return response()->json($service);
     }
 }

@@ -41,4 +41,13 @@ abstract class TestCase extends BaseTestCase
             }
         }
     }
+
+    /**
+     * Load staging data for functional tests.
+     * This ensures tests have realistic data to work with.
+     */
+    protected function loadStagingData(): void
+    {
+        $this->seed(\Database\Seeders\StagingSeeder::class);
+    }
 }

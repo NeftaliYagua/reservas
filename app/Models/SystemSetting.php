@@ -28,7 +28,6 @@ class SystemSetting extends Model
     public static function get(string $key, mixed $default = null): mixed
     {
         $setting = self::where('key', $key)->first();
-
         return $setting?->value ?? $default;
     }
 

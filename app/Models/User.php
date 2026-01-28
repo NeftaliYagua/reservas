@@ -5,13 +5,15 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\UserRole;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
@@ -52,6 +54,20 @@ class User extends Authenticatable
             'role' => UserRole::class,
             'status' => 'boolean',
         ];
+    }
+
+    /**
+     * Boot the model.
+     */
+    protected static function boot(): void
+    {
+        parent::boot();
+
+        static::saving(function (User $user): void {
+            if ($user->status === null) {
+                $user->status = true;
+            }
+        });
     }
 
     /**
@@ -124,5 +140,18 @@ class User extends Authenticatable
     public function canManageOperations(): bool
     {
         return $this->isOperator() || $this->isAdmin() || $this->isSuperuser();
+    }
+
+    /**
+     * Check if user can access a Filament panel.
+     */
+    public function canAccessPanel(Panel $panel): bool
+    {
+        return match ($panel->getId()) {
+            'operator' => $this->canManageOperations() && ($this->status ?? true),
+            'resource' => $this->isStaff() && ($this->status ?? true),
+            'sudo' => $this->isSuperuser() && ($this->status ?? true),
+            default => false,
+        };
     }
 }

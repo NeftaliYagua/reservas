@@ -5,38 +5,20 @@ declare(strict_types=1);
 namespace App\Filament\Operator\Widgets;
 
 use App\Models\Reservation;
-use Filament\Widgets\Widget;
+use Guava\Calendar\Filament\CalendarWidget;
+use Guava\Calendar\ValueObjects\FetchInfo;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Collection;
 
-class ReservationsCalendar extends Widget
+class ReservationsCalendar extends CalendarWidget
 {
-    protected string $view = 'filament.operator.widgets.reservations-calendar';
+    protected int | string | array $columnSpan = 'full';
 
-    protected int|string|array $columnSpan = 'full';
-
-    public function getViewData(): array
+    protected function getEvents(FetchInfo $info): Collection | array | Builder
     {
-        $start = now()->startOfMonth();
-        $end = now()->endOfMonth();
-        $reservations = Reservation::whereBetween('start', [$start, $end])
-            ->with(['resource', 'service', 'user'])
-            ->get()
-            ->groupBy(fn ($reservation) => $reservation->start->format('Y-m-d'));
-        $calendar = [];
-        $current = $start->copy();
-        while ($current->lte($end)) {
-            $dateKey = $current->format('Y-m-d');
-            $calendar[] = [
-                'date' => $current->copy(),
-                'day' => $current->day,
-                'isToday' => $current->isToday(),
-                'reservations' => $reservations->get($dateKey, collect()),
-            ];
-            $current->addDay();
-        }
-
-        return [
-            'calendar' => $calendar,
-            'month' => now()->format('F Y'),
-        ];
+        return Reservation::query()
+            ->where('start', '>=', $info->start)
+            ->where('end', '<=', $info->end)
+            ->with(['user', 'resource', 'service', 'location']);
     }
 }

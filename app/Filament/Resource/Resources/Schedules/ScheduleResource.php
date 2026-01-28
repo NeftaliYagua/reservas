@@ -55,7 +55,6 @@ class ScheduleResource extends Resource
         if ($user && $user->resource) {
             $query->where('resource_id', $user->resource->id);
         }
-
         return $query;
     }
 }

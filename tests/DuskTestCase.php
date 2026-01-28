@@ -18,7 +18,18 @@ abstract class DuskTestCase extends BaseTestCase
     public static function prepare(): void
     {
         if (! static::runningInSail()) {
-            static::startChromeDriver(['--port=9515']);
+            // Only start ChromeDriver if it's not already running
+            $driverUrl = $_ENV['DUSK_DRIVER_URL'] ?? env('DUSK_DRIVER_URL') ?? 'http://localhost:9515';
+            $ch = curl_init($driverUrl . '/status');
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            curl_setopt($ch, CURLOPT_TIMEOUT, 1);
+            $response = @curl_exec($ch);
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+
+            if ($httpCode !== 200) {
+                static::startChromeDriver(['--port=9515']);
+            }
         }
     }
 
@@ -48,5 +59,13 @@ abstract class DuskTestCase extends BaseTestCase
                 ChromeOptions::CAPABILITY, $options
             )
         );
+    }
+
+    /**
+     * Load staging data for realistic test scenarios.
+     */
+    protected function loadStagingData(): void
+    {
+        $this->seed(\Database\Seeders\StagingSeeder::class);
     }
 }

@@ -80,9 +80,8 @@ class RecurringRule extends Model
             }
 
             if ($this->frequency === RecurringFrequency::WEEKLY && $this->days_of_week) {
-                if (! in_array($current->dayOfWeek, $this->days_of_week)) {
+                if (!in_array($current->dayOfWeek, $this->days_of_week)) {
                     $current->addDay();
-
                     continue;
                 }
             }
@@ -107,7 +106,6 @@ class RecurringRule extends Model
     public function getNextDate(Carbon $fromDate): ?Carbon
     {
         $occurrences = $this->generateOccurrences($fromDate);
-
         return $occurrences[0] ?? null;
     }
 }

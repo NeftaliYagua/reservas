@@ -1,0 +1,8 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+/* Guava Calendar Plugin */
+@source '../../../../vendor/guava/calendar/resources/**/*.blade.php';
+@import '../../../../vendor/guava/calendar/resources/css/theme.css';
+
+@source '../../../../app/Filament/Operator/**/*';
+@source '../../../../resources/views/filament/operator/**/*';

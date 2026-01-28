@@ -6,10 +6,10 @@ namespace App\Filament\Operator\Resources\Users\Tables;
 
 use App\Enums\UserRole;
 use Filament\Actions\BulkActionGroup;
+use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
-use Filament\Tables\Actions\DeleteAction;
-use Filament\Tables\Actions\EditAction;
-use Filament\Tables\Actions\ViewAction;
+use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -23,6 +23,7 @@ class UsersTable
         $canManage = fn () => Auth::user()?->isAdmin() || Auth::user()?->isSuperuser();
 
         return $table
+            ->defaultSort('id', 'desc')
             ->columns([
                 TextColumn::make('name')
                     ->label('Nombre')

@@ -8,6 +8,7 @@ use App\Enums\ReminderType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 class Reminder extends Model
 {
@@ -53,7 +54,7 @@ class Reminder extends Model
      */
     public function shouldSend(Reservation $reservation): bool
     {
-        if (! $this->is_active) {
+        if (!$this->is_active) {
             return false;
         }
 

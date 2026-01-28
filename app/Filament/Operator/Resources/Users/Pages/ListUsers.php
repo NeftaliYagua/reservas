@@ -8,8 +8,8 @@ use App\Enums\UserRole;
 use App\Filament\Operator\Resources\Users\UserResource;
 use App\Models\User;
 use Filament\Actions\CreateAction;
-use Filament\Resources\Components\Tab;
 use Filament\Resources\Pages\ListRecords;
+use Filament\Schemas\Components\Tabs\Tab;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 

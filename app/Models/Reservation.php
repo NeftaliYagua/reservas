@@ -5,13 +5,15 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\ReservationStatus;
+use Guava\Calendar\Contracts\Eventable;
+use Guava\Calendar\ValueObjects\CalendarEvent;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 
-class Reservation extends Model
+class Reservation extends Model implements Eventable
 {
     use HasFactory;
 
@@ -146,5 +148,37 @@ class Reservation extends Model
     {
         return $this->status !== ReservationStatus::CANCELLED
             && $this->status !== ReservationStatus::COMPLETED;
+    }
+
+    /**
+     * Convert the reservation to a calendar event.
+     */
+    public function toCalendarEvent(): CalendarEvent
+    {
+        return CalendarEvent::make($this)
+            ->title($this->service?->name ?? 'Reservación')
+            ->start($this->start)
+            ->end($this->end)
+            ->backgroundColor($this->getStatusColor())
+            ->textColor('#ffffff')
+            ->extendedProps([
+                'user' => $this->user?->name,
+                'resource' => $this->resource?->name,
+                'status' => $this->status->value,
+            ]);
+    }
+
+    /**
+     * Get the color for the reservation status.
+     */
+    protected function getStatusColor(): string
+    {
+        return match ($this->status) {
+            ReservationStatus::CONFIRMED => '#10b981', // green
+            ReservationStatus::PENDING => '#f59e0b', // amber
+            ReservationStatus::CANCELLED => '#ef4444', // red
+            ReservationStatus::COMPLETED => '#6b7280', // gray
+            default => '#3b82f6', // blue
+        };
     }
 }

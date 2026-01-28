@@ -3,6 +3,7 @@
 namespace App\Filament\Resource\Resources\Schedules\Schemas;
 
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\TimePicker;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
@@ -17,7 +18,6 @@ class ScheduleForm
         if ($user && $user->resource) {
             $resourceOptions = [$user->resource->id => $user->resource->name];
         }
-
         return $schema
             ->components([
                 Select::make('resource_id')
