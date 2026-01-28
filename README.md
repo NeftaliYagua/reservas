@@ -1,6 +1,6 @@
 # Sistema de Reservas Genérico PaaS
 
-Sistema de reservas genérico construido con Laravel 11, Filament 5 y Livewire. Diseñado como PaaS (Platform as a Service) para múltiples casos de uso: peluquerías, consultorios médicos, veterinarios, entrenadores, canchas deportivas y cualquier negocio basado en reservas de tiempo.
+Sistema de reservas genérico construido con Laravel 12, Filament 5 y Livewire. Diseñado como PaaS (Platform as a Service) para múltiples casos de uso: peluquerías, consultorios médicos, veterinarios, entrenadores, canchas deportivas y cualquier negocio basado en reservas de tiempo.
 
 ## 🚀 Características Principales
 
@@ -19,7 +19,7 @@ Sistema de reservas genérico construido con Laravel 11, Filament 5 y Livewire. 
 
 ### Tecnologías
 
-- **Backend**: Laravel 11+
+- **Backend**: Laravel 12
 - **Admin Panels**: Filament 5.x
 - **Frontend Cliente**: Livewire
 - **Base de Datos**: PostgreSQL

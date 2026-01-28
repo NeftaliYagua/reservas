@@ -391,7 +391,7 @@ app/
 
 1. **Crear proyecto Laravel**
 
-   - Instalar Laravel 11+ con PHP 8.2+
+   - Instalar Laravel 12 con PHP 8.2+
    - Configurar PostgreSQL como base de datos
    - Configurar entorno de desarrollo
    - Preparar para despliegue en Heroku (configurar variables de entorno)
