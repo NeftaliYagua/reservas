@@ -12,8 +12,9 @@
 **Las reglas son LA LEY. No hay excepciones.**
 
 **Git Hooks:**
-- El proyecto incluye un pre-commit hook que ejecuta `vendor/bin/pint --test` antes de cada commit.
-- Si Pint encuentra problemas de formato, el commit será **abortado automáticamente**.
+- El proyecto incluye un pre-commit hook que ejecuta `vendor/bin/pint` antes de cada commit.
+- Si Pint encuentra problemas de formato, los **corrige automáticamente** y añade los cambios al staging.
+- El commit continúa con el código ya corregido.
 - Para instalar el hook: `./scripts/install-git-hooks.sh`
 
 ---

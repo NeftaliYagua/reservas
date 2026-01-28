@@ -14,30 +14,39 @@ mkdir -p "$HOOKS_DIR"
 cat > "$PRE_COMMIT_HOOK" << 'EOF'
 #!/bin/bash
 
-# Pre-commit hook: Verificar código con Laravel Pint antes de commit
-# Si pint --test falla, el commit se aborta
+# Pre-commit hook: Corregir y verificar código con Laravel Pint antes de commit
+# Si pint encuentra problemas, los corrige automáticamente y añade los cambios
 
-echo "🔍 Ejecutando Laravel Pint (--test)..."
+echo "🔧 Ejecutando Laravel Pint (corrección automática)..."
 
 if [ ! -f "vendor/bin/pint" ]; then
     echo "⚠️  WARNING: vendor/bin/pint no encontrado. Ejecuta 'composer install' primero."
     exit 0  # No bloquear si pint no está instalado
 fi
 
-# Ejecutar pint --test
-vendor/bin/pint --test
+# Ejecutar pint para corregir automáticamente
+vendor/bin/pint
 
-# Si pint retorna código de error, abortar commit
-if [ $? -ne 0 ]; then
+# Verificar si pint hizo cambios
+if [ $? -eq 0 ]; then
+    # Verificar si hay cambios en el staging area
+    if ! git diff --cached --quiet; then
+        echo "✅ Laravel Pint: Correcciones aplicadas automáticamente"
+        echo "📝 Los archivos corregidos han sido añadidos al staging area"
+        
+        # Añadir los archivos corregidos al staging area
+        git add -u
+        
+        echo "✅ Archivos corregidos añadidos. Continuando con el commit..."
+    else
+        echo "✅ Laravel Pint: Sin correcciones necesarias"
+    fi
+    exit 0
+else
     echo ""
-    echo "❌ ERROR: Laravel Pint encontró problemas de formato."
-    echo "   Ejecuta 'vendor/bin/pint' para corregir automáticamente."
-    echo "   Luego intenta el commit nuevamente."
+    echo "❌ ERROR: Laravel Pint falló al ejecutarse."
     exit 1
 fi
-
-echo "✅ Laravel Pint: OK"
-exit 0
 EOF
 
 chmod +x "$PRE_COMMIT_HOOK"
