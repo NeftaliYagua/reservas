@@ -16,7 +16,7 @@ use Filament\Forms\Components\Wizard;
 use Filament\Forms\Components\Wizard\Step;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\DB;
@@ -38,10 +38,10 @@ class SetupWizard extends Component implements HasForms
         $this->form->fill();
     }
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Wizard::make([
                     Step::make('superuser')
                         ->label('Superusuario')
@@ -130,8 +130,7 @@ class SetupWizard extends Component implements HasForms
                             ->label('Finalizar Instalación')
                             ->submit('save')
                     ),
-            ])
-            ->statePath('data');
+            ]);
     }
 
     public function save(): void
