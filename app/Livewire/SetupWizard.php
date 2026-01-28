@@ -9,11 +9,11 @@ use App\Models\InstallationStatus;
 use App\Models\LegalSetting;
 use App\Models\Location;
 use App\Models\User;
-use Filament\Forms\Components\Actions\Action;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Wizard;
-use Filament\Forms\Components\Wizard\Step;
+use Filament\Schemas\Components\Actions\Action;
+use Filament\Schemas\Components\Textarea;
+use Filament\Schemas\Components\TextInput;
+use Filament\Schemas\Components\Wizard;
+use Filament\Schemas\Components\Wizard\Step;
 use Filament\Forms\Concerns\InteractsWithForms;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Schemas\Schema;
@@ -120,7 +120,7 @@ class SetupWizard extends Component implements HasForms
                         ->description('Revisa la información y finaliza la instalación')
                         ->icon('heroicon-m-check-circle')
                         ->schema([
-                            \Filament\Forms\Components\Placeholder::make('summary')
+                            \Filament\Schemas\Components\Placeholder::make('summary')
                                 ->label('Resumen de la configuración')
                                 ->content(fn ($get) => view('livewire.setup-wizard-summary', ['data' => $get])),
                         ]),
