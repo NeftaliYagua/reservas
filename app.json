@@ -45,6 +45,11 @@
       "value": "error",
       "required": true
     },
+    "NPM_CONFIG_PRODUCTION": {
+      "description": "Instalar devDependencies en build (necesario para vite build)",
+      "value": "false",
+      "required": false
+    },
     "DB_CONNECTION": {
       "description": "Tipo de base de datos (mysql para JawsDB)",
       "value": "mysql",
