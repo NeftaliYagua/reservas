@@ -76,23 +76,26 @@ class InstallationStatus extends Model
 
     /**
      * Check if system is installed.
-     * In testing environment, if table doesn't exist, assume installed.
+     * In testing environment, automatically create and mark as installed if needed.
      */
     public static function isInstalled(): bool
     {
-        if (app()->environment('testing')) {
-            try {
-                $instance = self::getInstance();
+        $instance = self::getInstance();
 
-                return $instance?->is_installed ?? true;
+        if (app()->environment('testing') && ! $instance) {
+            // In testing, if no instance exists, create one marked as installed
+            try {
+                $instance = self::create([
+                    'is_installed' => true,
+                    'installed_at' => now(),
+                ]);
+
+                return true;
             } catch (\Exception $e) {
-                // In testing, if we can't check, assume installed
-                // This allows tests to run without the table being created first
+                // If table doesn't exist yet, assume installed for testing
                 return true;
             }
         }
-
-        $instance = self::getInstance();
 
         return $instance?->is_installed ?? false;
     }
