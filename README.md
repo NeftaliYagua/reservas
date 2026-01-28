@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sistema de Reservas Genérico PaaS
 
 Sistema de reservas genérico construido con Laravel 11, Filament 5 y Livewire. Diseñado como PaaS (Platform as a Service) para múltiples casos de uso: peluquerías, consultorios médicos, veterinarios, entrenadores, canchas deportivas y cualquier negocio basado en reservas de tiempo.
@@ -153,3 +154,7 @@ Para soporte, contacta a: soporte@cortex-ia.com.co
 ---
 
 Desarrollado con ❤️ por Cortex IA
+=======
+# reservas
+Sistema de Reservas Genérico PaaS - Laravel 11 + Filament 5 + Livewire
+>>>>>>> d983dae7419854a0e133f9abd87e5ae2403c7732
