@@ -40,7 +40,7 @@ abstract class DuskTestCase extends BaseTestCase
     /**
      * Create the application.
      */
-    protected function createApplication()
+    public function createApplication()
     {
         return require __DIR__.'/../bootstrap/app.php';
     }
