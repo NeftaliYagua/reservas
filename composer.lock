@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5c2ba4fe385b2ab361bc97e66ad5a51e",
+    "content-hash": "37d415a28d88b564c20279d34395e943",
     "packages": [
         {
             "name": "andreiio/blade-remix-icon",
@@ -11814,7 +11814,8 @@
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
-        "php": "^8.3"
+        "php": "^8.3",
+        "ext-redis": "*"
     },
     "platform-dev": {},
     "plugin-api-version": "2.9.0"
