@@ -4,13 +4,16 @@ namespace App\Filament\Admin\Resources\Reservations\Schemas;
 
 use App\Enums\ReservationStatus;
 use App\Enums\UserRole;
-use Filament\Forms\Components\DateTimePicker;
+use App\Filament\Admin\Resources\Users\Schemas\UserForm;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TimePicker;
 use Filament\Forms\Components\ToggleButtons;
 use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Schema;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 
 class ReservationForm
 {
@@ -51,37 +54,52 @@ class ReservationForm
                             ->searchable()
                             ->placeholder(__('filament.Select Client'))
                             ->helperText(__('filament.Select the client for this reservation'))
+                            ->createOptionForm(UserForm::clientForm())
+                            ->createOptionUsing(function (array $data): int {
+                                $data['role'] = UserRole::CLIENT->value;
+                                $data['status'] = $data['status'] ?? true;
+
+                                return \App\Models\User::create($data)->id;
+                            })
                             ->columnSpanFull(),
                     ]),
 
                 Fieldset::make(__('filament.Timing'))
                     ->schema([
-                        DateTimePicker::make('start')
-                            ->label(__('filament.Start'))
+                        DatePicker::make('reservation_date')
+                            ->label(__('filament.Date'))
                             ->required()
                             ->native(false)
-                            ->displayFormat('d/m/Y H:i')
-                            ->seconds(false)
-                            ->minutesStep(15)
-                            ->helperText(__('filament.Select the start date and time'))
+                            ->displayFormat('d/m/Y')
+                            ->default(now())
+                            ->helperText(__('filament.Select the reservation date'))
                             ->columnSpan(1),
-                        DateTimePicker::make('end')
-                            ->label(__('filament.End'))
+                        TimePicker::make('start_time')
+                            ->label(__('filament.Start Time'))
                             ->required()
                             ->native(false)
-                            ->displayFormat('d/m/Y H:i')
                             ->seconds(false)
                             ->minutesStep(15)
-                            ->helperText(__('filament.Select the end date and time'))
+                            ->helperText(__('filament.Select the start time'))
+                            ->columnSpan(1),
+                        TimePicker::make('end_time')
+                            ->label(__('filament.End Time'))
+                            ->required()
+                            ->native(false)
+                            ->seconds(false)
+                            ->minutesStep(15)
+                            ->helperText(__('filament.Select the end time'))
                             ->afterStateUpdated(function ($state, callable $set, $get) {
-                                $start = $get('start');
-                                if ($start && ! $state) {
-                                    $set('end', \Illuminate\Support\Carbon::parse($start)->addHour()->format('Y-m-d H:i:s'));
+                                $date = $get('reservation_date');
+                                $startTime = $get('start_time');
+                                if ($date && $startTime && ! $state) {
+                                    $start = Carbon::parse($date.' '.$startTime);
+                                    $set('end_time', $start->addHour()->format('H:i'));
                                 }
                             })
                             ->columnSpan(1),
                     ])
-                    ->columns(2),
+                    ->columns(3),
 
                 Fieldset::make(__('filament.Status'))
                     ->schema([

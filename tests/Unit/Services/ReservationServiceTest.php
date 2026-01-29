@@ -70,6 +70,35 @@ class ReservationServiceTest extends TestCase
         $this->service->createReservation($data);
     }
 
+    public function test_create_reservation_accepts_separated_date_time_fields(): void
+    {
+        $resource = Resource::factory()->create();
+        $service = Service::factory()->create(['duration' => 60]);
+        $user = User::factory()->create();
+        Schedule::factory()->for($resource)->forDay(now()->addDay()->dayOfWeek)->create([
+            'start_time' => '09:00',
+            'end_time' => '17:00',
+            'is_available' => true,
+        ]);
+        $date = now()->addDay();
+        $data = [
+            'user_id' => $user->id,
+            'resource_id' => $resource->id,
+            'service_id' => $service->id,
+            'reservation_date' => $date->format('Y-m-d'),
+            'start_time' => '10:00',
+            'end_time' => '11:00',
+        ];
+        $reservation = $this->service->createReservation($data);
+        $this->assertInstanceOf(Reservation::class, $reservation);
+        $this->assertEquals($user->id, $reservation->user_id);
+        $this->assertEquals($resource->id, $reservation->resource_id);
+        $this->assertEquals($service->id, $reservation->service_id);
+        $this->assertEquals(ReservationStatus::PENDING, $reservation->status);
+        $this->assertEquals($date->format('Y-m-d'), $reservation->start->format('Y-m-d'));
+        $this->assertEquals('10:00', $reservation->start->format('H:i'));
+    }
+
     public function test_cancel_reservation_successfully(): void
     {
         $reservation = Reservation::factory()->confirmed()->create();

@@ -85,4 +85,38 @@ class UserForm
                     ->columns(1),
             ]);
     }
+
+    public static function clientForm(): array
+    {
+        return [
+            Fieldset::make(__('filament.Account'))
+                ->schema([
+                    TextInput::make('name')
+                        ->label(__('filament.name'))
+                        ->required()
+                        ->maxLength(255),
+                    TextInput::make('email')
+                        ->label(__('filament.email_address'))
+                        ->email()
+                        ->unique(ignoreRecord: true)
+                        ->required()
+                        ->maxLength(255),
+                    TextInput::make('password')
+                        ->label(__('filament.password'))
+                        ->password()
+                        ->autocomplete(false)
+                        ->dehydrateStateUsing(fn ($state) => filled($state) ? Hash::make($state) : null)
+                        ->dehydrated(fn ($state) => filled($state))
+                        ->required()
+                        ->minLength(8)
+                        ->maxLength(200),
+                    Toggle::make('status')
+                        ->label(__('filament.status'))
+                        ->default(true)
+                        ->inline(false)
+                        ->live(),
+                ])
+                ->columns(1),
+        ];
+    }
 }

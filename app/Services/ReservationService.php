@@ -22,13 +22,14 @@ class ReservationService
     /**
      * Create a new reservation.
      *
-     * @param  array  $data  Reservation data
+     * @param  array  $data  Reservation data (accepts both datetime format or separated date/time fields)
      * @return Reservation The created reservation
      *
      * @throws \Exception If reservation cannot be created
      */
     public function createReservation(array $data): Reservation
     {
+        $data = $this->normalizeReservationData($data);
         $resource = Resource::findOrFail($data['resource_id']);
         $service = Service::findOrFail($data['service_id']);
         $user = User::findOrFail($data['user_id']);
@@ -193,6 +194,37 @@ class ReservationService
     protected function getCancellationPolicy(Reservation $reservation): ?CancellationPolicy
     {
         return $this->checkCancellationPolicy($reservation);
+    }
+
+    /**
+     * Normalize reservation data to ensure consistent format.
+     * Accepts both formats:
+     * - Datetime format: ['start' => '2026-01-30 14:00:00', 'end' => '2026-01-30 15:00:00']
+     * - Separated format: ['reservation_date' => '2026-01-30', 'start_time' => '14:00', 'end_time' => '15:00']
+     *
+     * @param  array  $data  Reservation data in any format
+     * @return array Normalized data with 'start' and optionally 'end' as datetime strings
+     */
+    protected function normalizeReservationData(array $data): array
+    {
+        // If data comes with separated fields (from Filament forms), combine them
+        if (isset($data['reservation_date']) && isset($data['start_time'])) {
+            $data['start'] = Carbon::parse($data['reservation_date'].' '.$data['start_time'])
+                ->format('Y-m-d H:i:s');
+            unset($data['reservation_date'], $data['start_time']);
+        }
+
+        // Handle end_time if provided separately
+        if (isset($data['reservation_date']) && isset($data['end_time'])) {
+            $data['end'] = Carbon::parse($data['reservation_date'].' '.$data['end_time'])
+                ->format('Y-m-d H:i:s');
+            unset($data['reservation_date'], $data['end_time']);
+        }
+
+        // Clean up any remaining reservation_date if it wasn't used
+        unset($data['reservation_date']);
+
+        return $data;
     }
 
     /**
