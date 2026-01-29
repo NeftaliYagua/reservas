@@ -17,8 +17,10 @@ class ResourceTypesTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label(__('filament.name'))
                     ->searchable(),
                 IconColumn::make('is_human')
+                    ->label(__('filament.is_human'))
                     ->boolean(),
                 TextColumn::make('created_at')
                     ->dateTime()
@@ -32,8 +34,8 @@ class ResourceTypesTable
             ->filters([
                 SelectFilter::make('is_human')
                     ->options([
-                        1 => 'Human',
-                        0 => 'Physical',
+                        1 => __('filament.human'),
+                        0 => __('filament.physical'),
                     ]),
             ])
             ->recordActions([

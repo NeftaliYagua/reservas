@@ -26,12 +26,12 @@ class Dashboard extends Component
         $upcomingReservations = Reservation::where('user_id', $user->id)
             ->where('start', '>=', now())
             ->where('status', '!=', ReservationStatus::CANCELLED)
-            ->with(['resource', 'service', 'location'])
+            ->with(['resource', 'service'])
             ->orderBy('start', 'asc')
             ->limit(5)
             ->get();
         $recentReservations = Reservation::where('user_id', $user->id)
-            ->with(['resource', 'service', 'location'])
+            ->with(['resource', 'service'])
             ->orderBy('created_at', 'desc')
             ->limit(5)
             ->get();

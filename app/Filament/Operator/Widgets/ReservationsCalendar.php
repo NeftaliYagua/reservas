@@ -19,6 +19,6 @@ class ReservationsCalendar extends CalendarWidget
         return Reservation::query()
             ->where('start', '>=', $info->start)
             ->where('end', '<=', $info->end)
-            ->with(['user', 'resource', 'service', 'location']);
+            ->with(['user', 'resource', 'service']);
     }
 }

@@ -48,7 +48,7 @@ class ReservationService
 
         return DB::transaction(function () use ($data, $resource, $service, $user, $start, $end) {
             return Reservation::create([
-                'location_id' => $data['location_id'] ?? $resource->location_id,
+                // location removed: reservations inherit location implicitly from resources
                 'user_id' => $user->id,
                 'resource_id' => $resource->id,
                 'service_id' => $service->id,

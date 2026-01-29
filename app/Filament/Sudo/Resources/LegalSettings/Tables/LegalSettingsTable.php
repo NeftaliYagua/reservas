@@ -21,7 +21,7 @@ class LegalSettingsTable
                 TextColumn::make('phone')
                     ->searchable(),
                 TextColumn::make('email')
-                    ->label('Email address')
+                    ->label(__('filament.email_address'))
                     ->searchable(),
                 TextColumn::make('tax_id')
                     ->searchable(),

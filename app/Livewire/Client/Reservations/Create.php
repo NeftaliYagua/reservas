@@ -17,8 +17,6 @@ use Livewire\Component;
 
 class Create extends Component
 {
-    public ?int $locationId = null;
-
     public ?int $resourceId = null;
 
     public ?int $serviceId = null;
@@ -101,7 +99,6 @@ class Create extends Component
     public function save(): void
     {
         $this->validate([
-            'locationId' => 'nullable|exists:locations,id',
             'resourceId' => 'required|exists:resources,id',
             'serviceId' => 'required|exists:services,id',
             'selectedDate' => 'required|date|after_or_equal:today',
@@ -124,7 +121,6 @@ class Create extends Component
             }
 
             $reservation = $this->reservationService->createReservation([
-                'location_id' => $this->locationId ?? $resource->location_id,
                 'user_id' => Auth::id(),
                 'resource_id' => $this->resourceId,
                 'service_id' => $this->serviceId,

@@ -19,7 +19,6 @@ class Resource extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'location_id',
         'resource_type_id',
         'name',
         'description',
@@ -46,10 +45,6 @@ class Resource extends Model
     /**
      * Get the location that owns this resource.
      */
-    public function location(): BelongsTo
-    {
-        return $this->belongsTo(Location::class);
-    }
 
     /**
      * Get the resource type.

@@ -24,7 +24,7 @@ class Show extends Component
 
     public function mount(int $id): void
     {
-        $this->reservation = Reservation::with(['resource', 'service', 'location', 'user'])
+        $this->reservation = Reservation::with(['resource', 'service', 'user'])
             ->findOrFail($id);
         if (! Auth::check() || Auth::id() !== $this->reservation->user_id) {
             abort(403, 'Unauthorized');

@@ -41,7 +41,7 @@ class Index extends Component
     {
         $user = Auth::user();
         $query = Reservation::where('user_id', $user->id)
-            ->with(['resource', 'service', 'location']);
+            ->with(['resource', 'service']);
         if ($this->statusFilter) {
             $query->where('status', ReservationStatus::from($this->statusFilter));
         }

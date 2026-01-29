@@ -7,7 +7,7 @@ namespace App\Livewire;
 use App\Enums\UserRole;
 use App\Models\InstallationStatus;
 use App\Models\LegalSetting;
-use App\Models\Location;
+// locations removed
 use App\Models\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -82,7 +82,8 @@ class SetupWizard extends Component
         $this->contact_email = $legal->email ?? '';
         $this->tax_id = $legal->tax_id;
 
-        $firstLocation = Location::first();
+        // locations removed; skip location setup
+        $firstLocation = null;
         if ($firstLocation) {
             $this->location_name = $firstLocation->name;
             $this->location_address = $firstLocation->address;
@@ -201,23 +202,7 @@ class SetupWizard extends Component
                 'tax_id' => $this->tax_id,
             ]);
 
-            $firstLocation = Location::first();
-            if (! empty($this->location_name)) {
-                if ($firstLocation) {
-                    $firstLocation->update([
-                        'name' => $this->location_name,
-                        'address' => $this->location_address,
-                        'timezone' => config('app.timezone', 'America/Bogota'),
-                    ]);
-                } else {
-                    Location::create([
-                        'name' => $this->location_name,
-                        'address' => $this->location_address,
-                        'timezone' => config('app.timezone', 'America/Bogota'),
-                        'is_active' => true,
-                    ]);
-                }
-            }
+            // locations removed; do nothing
         });
 
         if ($this->isEditMode) {

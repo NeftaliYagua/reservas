@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Livewire\Client\Availability;
 
-use App\Models\Location;
 use App\Models\Resource;
 use App\Models\Service;
 use App\Services\AvailabilityService;
@@ -127,20 +126,9 @@ class Calendar extends Component
 
     public function render(): View|Factory
     {
-        $locations = Location::where('is_active', true)->orderBy('name')->get();
-        $resources = $this->locationId
-            ? Resource::where('location_id', $this->locationId)
-                ->where('is_active', true)
-                ->with('resourceType')
-                ->orderBy('name')
-                ->get()
-            : collect();
-        $services = $this->locationId
-            ? Service::where('location_id', $this->locationId)
-                ->where('is_active', true)
-                ->orderBy('name')
-                ->get()
-            : collect();
+        $locations = collect();
+        $resources = collect();
+        $services = collect();
 
         return view('livewire.client.availability.calendar', [
             'locations' => $locations,

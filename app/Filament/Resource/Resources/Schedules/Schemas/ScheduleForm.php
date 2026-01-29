@@ -5,6 +5,7 @@ namespace App\Filament\Resource\Resources\Schedules\Schemas;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TimePicker;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Facades\Auth;
 
@@ -20,33 +21,47 @@ class ScheduleForm
 
         return $schema
             ->components([
-                Select::make('resource_id')
-                    ->options($resourceOptions)
-                    ->required()
-                    ->disabled(fn () => $user && $user->resource)
-                    ->default(fn () => $user?->resource?->id),
-                Select::make('user_id')
-                    ->relationship('user', 'name')
-                    ->default(fn () => $user?->id)
-                    ->disabled(fn () => $user !== null),
-                Select::make('day_of_week')
-                    ->options([
-                        0 => 'Sunday',
-                        1 => 'Monday',
-                        2 => 'Tuesday',
-                        3 => 'Wednesday',
-                        4 => 'Thursday',
-                        5 => 'Friday',
-                        6 => 'Saturday',
+                Fieldset::make(__('filament.Details'))
+                    ->schema([
+                        Select::make('resource_id')
+                            ->options($resourceOptions)
+                            ->required()
+                            ->disabled(fn () => $user && $user->resource)
+                            ->default(fn () => $user?->resource?->id),
+                        Select::make('user_id')
+                            ->relationship('user', 'name')
+                            ->default(fn () => $user?->id)
+                            ->disabled(fn () => $user !== null),
+                        Select::make('day_of_week')
+                            ->options([
+                                0 => 'Sunday',
+                                1 => 'Monday',
+                                2 => 'Tuesday',
+                                3 => 'Wednesday',
+                                4 => 'Thursday',
+                                5 => 'Friday',
+                                6 => 'Saturday',
+                            ])
+                            ->required(),
                     ])
-                    ->required(),
-                TimePicker::make('start_time')
-                    ->required(),
-                TimePicker::make('end_time')
-                    ->required(),
-                Toggle::make('is_available')
-                    ->required()
-                    ->default(true),
+                    ->columns(1),
+
+                Fieldset::make(__('filament.Timing'))
+                    ->schema([
+                        TimePicker::make('start_time')
+                            ->required(),
+                        TimePicker::make('end_time')
+                            ->required(),
+                    ])
+                    ->columns(2),
+
+                Fieldset::make(__('filament.Availability'))
+                    ->schema([
+                        Toggle::make('is_available')
+                            ->required()
+                            ->default(true),
+                    ])
+                    ->columns(1),
             ]);
     }
 }

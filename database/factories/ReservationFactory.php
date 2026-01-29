@@ -35,7 +35,7 @@ class ReservationFactory extends Factory
             ->addMinutes($service->buffer_after);
 
         return [
-            'location_id' => Location::factory(),
+            // location removed
             'user_id' => User::factory(),
             'resource_id' => Resource::factory(),
             'service_id' => $service->id,
@@ -107,7 +107,7 @@ class ReservationFactory extends Factory
             return [
                 'resource_id' => $resource->id,
                 'service_id' => $service->id,
-                'location_id' => $resource->location_id,
+                // location removed
                 'start' => $start,
                 'end' => $end,
             ];

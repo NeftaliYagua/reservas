@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use App\Models\Location;
+// locations removed
 use App\Models\Reservation;
 use App\Models\Resource;
 use Illuminate\Support\Carbon;
@@ -25,7 +25,7 @@ class AgendaService
         Resource $resource,
         Carbon $startDate,
         Carbon $endDate,
-        ?Location $location = null
+        $location = null
     ): Collection {
         $agenda = collect();
         $current = $startDate->copy();
@@ -55,7 +55,7 @@ class AgendaService
     protected function getReservationsForDate(
         Resource $resource,
         Carbon $date,
-        ?Location $location = null
+        $location = null
     ): Collection {
         $query = Reservation::where('resource_id', $resource->id)
             ->whereDate('start', $date->toDateString());

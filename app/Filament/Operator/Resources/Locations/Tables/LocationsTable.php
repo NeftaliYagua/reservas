@@ -17,8 +17,10 @@ class LocationsTable
         return $table
             ->columns([
                 TextColumn::make('name')
+                    ->label(__('filament.name'))
                     ->searchable(),
                 IconColumn::make('is_active')
+                    ->label(__('filament.is_active'))
                     ->boolean(),
                 TextColumn::make('created_at')
                     ->dateTime()
@@ -32,8 +34,8 @@ class LocationsTable
             ->filters([
                 SelectFilter::make('is_active')
                     ->options([
-                        1 => 'Active',
-                        0 => 'Inactive',
+                        1 => __('filament.active'),
+                        0 => __('filament.inactive'),
                     ]),
             ])
             ->recordActions([

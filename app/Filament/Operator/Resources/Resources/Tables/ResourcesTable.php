@@ -16,18 +16,22 @@ class ResourcesTable
     {
         return $table
             ->columns([
-                TextColumn::make('location.name')
-                    ->searchable(),
+
                 TextColumn::make('resourceType.name')
+                    ->label(__('filament.Resource Type'))
                     ->searchable(),
                 TextColumn::make('name')
+                    ->label(__('filament.name'))
                     ->searchable(),
                 TextColumn::make('user.name')
+                    ->label(__('filament.User'))
                     ->searchable(),
                 TextColumn::make('capacity')
+                    ->label(__('filament.capacity'))
                     ->numeric()
                     ->sortable(),
                 IconColumn::make('is_active')
+                    ->label(__('filament.is_active'))
                     ->boolean(),
                 TextColumn::make('created_at')
                     ->dateTime()
@@ -39,16 +43,14 @@ class ResourcesTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                SelectFilter::make('location_id')
-                    ->relationship('location', 'name')
-                    ->label('Location'),
+
                 SelectFilter::make('resource_type_id')
                     ->relationship('resourceType', 'name')
-                    ->label('Resource Type'),
+                    ->label(__('filament.Resource Type')),
                 SelectFilter::make('is_active')
                     ->options([
-                        1 => 'Active',
-                        0 => 'Inactive',
+                        1 => __('filament.active'),
+                        0 => __('filament.inactive'),
                     ]),
             ])
             ->recordActions([

@@ -22,7 +22,6 @@ class Reservation extends Model implements Eventable
      * @var list<string>
      */
     protected $fillable = [
-        'location_id',
         'user_id',
         'resource_id',
         'service_id',
@@ -56,10 +55,6 @@ class Reservation extends Model implements Eventable
     /**
      * Get the location.
      */
-    public function location(): BelongsTo
-    {
-        return $this->belongsTo(Location::class);
-    }
 
     /**
      * Get the user who made the reservation.

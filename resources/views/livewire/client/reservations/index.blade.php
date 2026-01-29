@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('My Reservations') }}
+                {{ __('filament.My Reservations') }}
             </h2>
-            <a href="{{ route('client.reservations.create') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                New Reservation
+                <a href="{{ route('client.reservations.create') }}" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                {{ __('filament.New Reservation') }}
             </a>
         </div>
     </x-slot>
@@ -25,7 +25,7 @@
                     </div>
 
                     @if($reservations->isEmpty())
-                        <p class="text-gray-500 text-center py-8">No reservations found.</p>
+                        <p class="text-gray-500 text-center py-8">{{ __('filament.No slots') }}</p>
                     @else
                         <div class="space-y-4">
                             @foreach($reservations as $reservation)
@@ -42,9 +42,7 @@
                                             <p class="text-sm text-gray-500">
                                                 {{ $reservation->start->format('M d, Y H:i') }} - {{ $reservation->end->format('H:i') }}
                                             </p>
-                                            @if($reservation->location)
-                                                <p class="text-sm text-gray-500">{{ $reservation->location->name }}</p>
-                                            @endif
+                                            
                                         </div>
                                         <a href="{{ route('client.reservations.show', $reservation->id) }}" class="text-blue-500 hover:text-blue-700">
                                             View

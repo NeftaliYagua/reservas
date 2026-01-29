@@ -16,29 +16,34 @@ class ReservationsTable
     {
         return $table
             ->columns([
-                TextColumn::make('location.name')
-                    ->searchable(),
+
                 TextColumn::make('user.name')
+                    ->label(__('filament.User'))
                     ->searchable(),
                 TextColumn::make('resource.name')
+                    ->label(__('filament.Resource'))
                     ->searchable(),
                 TextColumn::make('service.name')
+                    ->label(__('filament.Service'))
                     ->searchable(),
                 TextColumn::make('status')
+                    ->label(__('filament.Status'))
                     ->badge()
                     ->searchable(),
                 TextColumn::make('start')
+                    ->label(__('filament.Start'))
                     ->dateTime()
                     ->sortable(),
                 TextColumn::make('end')
+                    ->label(__('filament.End'))
                     ->dateTime()
                     ->sortable(),
                 TextColumn::make('client_count')
+                    ->label(__('filament.Client count'))
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('recurringRule.id')
-                    ->searchable(),
-                TextColumn::make('timezone')
+                    ->label(__('filament.Recurring rule'))
                     ->searchable(),
                 TextColumn::make('created_at')
                     ->dateTime()
@@ -52,15 +57,12 @@ class ReservationsTable
             ->filters([
                 SelectFilter::make('status')
                     ->options(ReservationStatus::class),
-                SelectFilter::make('location_id')
-                    ->relationship('location', 'name')
-                    ->label('Location'),
                 SelectFilter::make('resource_id')
                     ->relationship('resource', 'name')
-                    ->label('Resource'),
+                    ->label(__('filament.Resource')),
                 SelectFilter::make('service_id')
                     ->relationship('service', 'name')
-                    ->label('Service'),
+                    ->label(__('filament.Service')),
             ])
             ->recordActions([
                 EditAction::make(),

@@ -4,6 +4,7 @@ namespace App\Filament\Sudo\Resources\SystemSettings\Schemas;
 
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Schema;
 
 class SystemSettingForm
@@ -12,12 +13,16 @@ class SystemSettingForm
     {
         return $schema
             ->components([
-                TextInput::make('key')
-                    ->required(),
-                Textarea::make('value')
-                    ->columnSpanFull(),
-                Textarea::make('description')
-                    ->columnSpanFull(),
+                Fieldset::make(__('filament.Details'))
+                    ->schema([
+                        TextInput::make('key')
+                            ->required(),
+                        Textarea::make('value')
+                            ->columnSpanFull(),
+                        Textarea::make('description')
+                            ->columnSpanFull(),
+                    ])
+                    ->columns(1),
             ]);
     }
 }

@@ -19,7 +19,6 @@ class Service extends Model
      * @var list<string>
      */
     protected $fillable = [
-        'location_id',
         'name',
         'description',
         'duration',
@@ -57,10 +56,6 @@ class Service extends Model
     /**
      * Get the location that owns this service.
      */
-    public function location(): BelongsTo
-    {
-        return $this->belongsTo(Location::class);
-    }
 
     /**
      * Get the resource type required for this service.

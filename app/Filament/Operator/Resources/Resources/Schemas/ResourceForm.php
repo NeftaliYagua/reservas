@@ -7,6 +7,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Schema;
 
 class ResourceForm
@@ -15,26 +16,44 @@ class ResourceForm
     {
         return $schema
             ->components([
-                Select::make('location_id')
-                    ->relationship('location', 'name'),
-                Select::make('resource_type_id')
-                    ->relationship('resourceType', 'name')
-                    ->required(),
-                TextInput::make('name')
-                    ->required(),
-                Textarea::make('description')
-                    ->columnSpanFull(),
-                Select::make('user_id')
-                    ->relationship('user', 'name'),
-                TextInput::make('capacity')
-                    ->required()
-                    ->numeric()
-                    ->default(1),
-                Toggle::make('is_active')
-                    ->required(),
-                KeyValue::make('metadata')
-                    ->label('Metadatos')
-                    ->columnSpanFull(),
+                Fieldset::make(__('filament.Details'))
+                    ->schema([
+                        Select::make('resource_type_id')
+                            ->label(__('filament.Resource Type'))
+                            ->relationship('resourceType', 'name')
+                            ->required(),
+                        TextInput::make('name')
+                            ->label(__('filament.name'))
+                            ->required(),
+                        Textarea::make('description')
+                            ->label(__('filament.description'))
+                            ->columnSpanFull(),
+                        Select::make('user_id')
+                            ->label(__('filament.User'))
+                            ->relationship('user', 'name'),
+                    ])
+                    ->columns(1),
+
+                Fieldset::make(__('filament.Options'))
+                    ->schema([
+                        TextInput::make('capacity')
+                            ->label(__('filament.capacity'))
+                            ->required()
+                            ->numeric()
+                            ->default(1),
+                        Toggle::make('is_active')
+                            ->label(__('filament.is_active'))
+                            ->required(),
+                    ])
+                    ->columns(2),
+
+                Fieldset::make(__('filament.Metadata'))
+                    ->schema([
+                        KeyValue::make('metadata')
+                            ->label(__('filament.metadata'))
+                            ->columnSpanFull(),
+                    ])
+                    ->columns(1),
             ]);
     }
 }

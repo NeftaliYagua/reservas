@@ -25,7 +25,7 @@ class ResourceFactory extends Factory
     public function definition(): array
     {
         return [
-            'location_id' => Location::factory(),
+            // location removed
             'resource_type_id' => ResourceType::factory(),
             'name' => fake()->words(2, true),
             'description' => fake()->optional()->sentence(),

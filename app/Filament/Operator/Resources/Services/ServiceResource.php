@@ -20,6 +20,21 @@ class ServiceResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedWrenchScrewdriver;
 
+    public static function getNavigationLabel(): string
+    {
+        return __('filament.Services');
+    }
+
+    public static function getLabel(): string
+    {
+        return __('filament.Service');
+    }
+
+    public static function getPluralLabel(): string
+    {
+        return __('filament.Services');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return ServiceForm::configure($schema);

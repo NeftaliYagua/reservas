@@ -20,6 +20,21 @@ class ResourceResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCube;
 
+    public static function getNavigationLabel(): string
+    {
+        return __('filament.Resources');
+    }
+
+    public static function getLabel(): string
+    {
+        return __('filament.Resource');
+    }
+
+    public static function getPluralLabel(): string
+    {
+        return __('filament.Resources');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return ResourceForm::configure($schema);

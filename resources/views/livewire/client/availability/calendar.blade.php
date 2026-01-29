@@ -1,7 +1,7 @@
 <div>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Availability Calendar') }}
+            {{ __('filament.Availability Calendar') }}
         </h2>
     </x-slot>
 
@@ -11,53 +11,41 @@
                 <div class="p-6 space-y-6">
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700">Location</label>
-                            <select wire:model.live="locationId" class="mt-1 block w-full border rounded-md px-3 py-2">
-                                <option value="">Select Location</option>
-                                @foreach($locations as $location)
-                                    <option value="{{ $location->id }}">{{ $location->name }}</option>
+                            <label class="block text-sm font-medium text-gray-700">{{ __('filament.Resource') }}</label>
+                            <select wire:model.live="resourceId" class="mt-1 block w-full border rounded-md px-3 py-2">
+                                <option value="">{{ __('filament.Select Resource') }}</option>
+                                @foreach($resources as $resource)
+                                    <option value="{{ $resource->id }}">{{ $resource->name }}</option>
                                 @endforeach
                             </select>
                         </div>
 
-                        @if($locationId)
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700">Resource</label>
-                                <select wire:model.live="resourceId" class="mt-1 block w-full border rounded-md px-3 py-2">
-                                    <option value="">Select Resource</option>
-                                    @foreach($resources as $resource)
-                                        <option value="{{ $resource->id }}">{{ $resource->name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700">Service</label>
-                                <select wire:model.live="serviceId" class="mt-1 block w-full border rounded-md px-3 py-2">
-                                    <option value="">Select Service</option>
-                                    @foreach($services as $service)
-                                        <option value="{{ $service->id }}">{{ $service->name }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        @endif
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">{{ __('filament.Service') }}</label>
+                            <select wire:model.live="serviceId" class="mt-1 block w-full border rounded-md px-3 py-2">
+                                <option value="">{{ __('filament.Select Service') }}</option>
+                                @foreach($services as $service)
+                                    <option value="{{ $service->id }}">{{ $service->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                     </div>
 
                     @if($resourceId && $serviceId)
                         <div class="flex justify-between items-center">
                             <button wire:click="previousWeek" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
-                                ← Previous
+                                ← {{ __('filament.previous') }}
                             </button>
                             <button wire:click="goToToday" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
-                                Today
+                                {{ __('filament.today') }}
                             </button>
                             <button wire:click="nextWeek" class="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded">
-                                Next →
+                                {{ __('filament.next') }} →
                             </button>
                         </div>
 
                         @if($loading)
-                            <p class="text-center text-gray-500">Loading calendar...</p>
+                            <p class="text-center text-gray-500">{{ __('filament.Loading calendar...') }}</p>
                         @else
                             <div class="overflow-x-auto">
                                 <table class="min-w-full border-collapse">
@@ -84,12 +72,12 @@
                                                             @endforeach
                                                             @if(count($timeSlots[$day['date']]) > 5)
                                                                 <div class="text-xs text-gray-500">
-                                                                    +{{ count($timeSlots[$day['date']]) - 5 }} more
+                                                                    +{{ count($timeSlots[$day['date']]) - 5 }} {{ __('filament.more') }}
                                                                 </div>
                                                             @endif
                                                         </div>
                                                     @else
-                                                        <p class="text-xs text-gray-400">No slots</p>
+                                                        <p class="text-xs text-gray-400">{{ __('filament.No slots') }}</p>
                                                     @endif
                                                 </td>
                                             @endforeach
@@ -99,7 +87,7 @@
                             </div>
                         @endif
                     @else
-                        <p class="text-center text-gray-500">Please select a location, resource, and service to view availability.</p>
+                        <p class="text-center text-gray-500">{{ __('filament.Please select a resource and service to view availability.') }}</p>
                     @endif
                 </div>
             </div>

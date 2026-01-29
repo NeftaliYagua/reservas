@@ -16,34 +16,43 @@ class ServicesTable
     {
         return $table
             ->columns([
-                TextColumn::make('location.name')
-                    ->searchable(),
+
                 TextColumn::make('name')
+                    ->label(__('filament.name'))
                     ->searchable(),
                 TextColumn::make('duration')
+                    ->label(__('filament.duration'))
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('price')
+                    ->label(__('filament.price'))
                     ->money()
                     ->sortable(),
                 TextColumn::make('buffer_before')
+                    ->label(__('filament.buffer_before'))
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('buffer_after')
+                    ->label(__('filament.buffer_after'))
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('capacity')
+                    ->label(__('filament.capacity'))
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('max_advance_days')
+                    ->label(__('filament.max_advance_days'))
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('min_advance_hours')
+                    ->label(__('filament.min_advance_hours'))
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('resourceType.name')
+                    ->label(__('filament.Resource Type'))
                     ->searchable(),
                 IconColumn::make('is_active')
+                    ->label(__('filament.is_active'))
                     ->boolean(),
                 TextColumn::make('created_at')
                     ->dateTime()
@@ -55,16 +64,13 @@ class ServicesTable
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                SelectFilter::make('location_id')
-                    ->relationship('location', 'name')
-                    ->label('Location'),
                 SelectFilter::make('resource_type_id')
                     ->relationship('resourceType', 'name')
-                    ->label('Resource Type'),
+                    ->label(__('filament.Resource Type')),
                 SelectFilter::make('is_active')
                     ->options([
-                        1 => 'Active',
-                        0 => 'Inactive',
+                        1 => __('filament.active'),
+                        0 => __('filament.inactive'),
                     ]),
             ])
             ->recordActions([

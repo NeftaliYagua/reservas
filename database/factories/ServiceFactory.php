@@ -23,7 +23,7 @@ class ServiceFactory extends Factory
     public function definition(): array
     {
         return [
-            'location_id' => Location::factory(),
+            // location removed
             'name' => fake()->randomElement([
                 'Usar Cancha',
                 'Clase de Entrenamiento Personal',

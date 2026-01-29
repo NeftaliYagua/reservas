@@ -54,10 +54,10 @@ class ReservationsTable
                     ->options(ReservationStatus::class),
                 SelectFilter::make('resource_id')
                     ->relationship('resource', 'name')
-                    ->label('Resource'),
+                    ->label(__('filament.Resource')),
                 SelectFilter::make('service_id')
                     ->relationship('service', 'name')
-                    ->label('Service'),
+                    ->label(__('filament.Service')),
             ])
             ->recordActions([
                 EditAction::make(),

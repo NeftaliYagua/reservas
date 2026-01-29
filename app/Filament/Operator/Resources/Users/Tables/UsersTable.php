@@ -26,36 +26,36 @@ class UsersTable
             ->defaultSort('id', 'desc')
             ->columns([
                 TextColumn::make('name')
-                    ->label('Nombre')
+                    ->label(__('filament.name'))
                     ->sortable()
                     ->searchable(),
                 TextColumn::make('email')
-                    ->label('Correo')
+                    ->label(__('filament.email_address'))
                     ->sortable()
                     ->searchable(),
                 ToggleColumn::make('status')
-                    ->label('Estado')
+                    ->label(__('filament.status'))
                     ->sortable()
                     ->disabled(fn () => ! $canManage()),
                 TextColumn::make('role')
-                    ->label('Rol')
+                    ->label(__('filament.role'))
                     ->sortable()
                     ->badge()
                     ->searchable(),
                 TextColumn::make('created_at')
-                    ->label('Creado')
+                    ->label(__('filament.created_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('updated_at')
-                    ->label('Actualizado')
+                    ->label(__('filament.updated_at'))
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
                 SelectFilter::make('role')
-                    ->label('Rol')
+                    ->label(__('filament.role'))
                     ->options(UserRole::class),
             ])
             ->actions([

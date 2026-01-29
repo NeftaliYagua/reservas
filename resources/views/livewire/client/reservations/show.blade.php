@@ -1,7 +1,7 @@
 <div>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Reservation Details') }}
+            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('filament.Reservation Details') }}
         </h2>
     </x-slot>
 
@@ -24,12 +24,7 @@
                             <p class="text-sm text-gray-500">Date & Time</p>
                             <p class="font-semibold">{{ $reservation->start->format('M d, Y H:i') }} - {{ $reservation->end->format('H:i') }}</p>
                         </div>
-                        @if($reservation->location)
-                            <div>
-                                <p class="text-sm text-gray-500">Location</p>
-                                <p class="font-semibold">{{ $reservation->location->name }}</p>
-                            </div>
-                        @endif
+                        
                         <div>
                             <p class="text-sm text-gray-500">Client Count</p>
                             <p class="font-semibold">{{ $reservation->client_count }}</p>
@@ -59,7 +54,7 @@
 
                     <div>
                         <a href="{{ route('client.reservations.index') }}" class="text-blue-500 hover:text-blue-700">
-                            ← Back to Reservations
+                            {{ __('filament.Back to Reservations') }}
                         </a>
                     </div>
                 </div>

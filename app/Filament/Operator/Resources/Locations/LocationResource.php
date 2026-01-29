@@ -20,6 +20,21 @@ class LocationResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedMapPin;
 
+    public static function getNavigationLabel(): string
+    {
+        return __('filament.Locations');
+    }
+
+    public static function getLabel(): string
+    {
+        return __('filament.Location');
+    }
+
+    public static function getPluralLabel(): string
+    {
+        return __('filament.Locations');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return LocationForm::configure($schema);
