@@ -18,14 +18,12 @@ class AgendaService
      * @param  resource  $resource  The resource
      * @param  Carbon  $startDate  Start date
      * @param  Carbon  $endDate  End date
-     * @param  Location|null  $location  Optional location filter
      * @return Collection Agenda items with available and occupied slots
      */
     public function getAgenda(
         Resource $resource,
         Carbon $startDate,
-        Carbon $endDate,
-        $location = null
+        Carbon $endDate
     ): Collection {
         $agenda = collect();
         $current = $startDate->copy();
@@ -33,7 +31,7 @@ class AgendaService
         while ($current->lte($endDate)) {
             $dayAgenda = [
                 'date' => $current->copy(),
-                'reservations' => $this->getReservationsForDate($resource, $current, $location),
+                'reservations' => $this->getReservationsForDate($resource, $current),
                 'available_slots' => $this->getAvailableSlotsForDate($resource, $current),
             ];
 
@@ -49,22 +47,15 @@ class AgendaService
      *
      * @param  resource  $resource  The resource
      * @param  Carbon  $date  The date
-     * @param  Location|null  $location  Optional location filter
      * @return Collection Reservations
      */
     protected function getReservationsForDate(
         Resource $resource,
-        Carbon $date,
-        $location = null
+        Carbon $date
     ): Collection {
-        $query = Reservation::where('resource_id', $resource->id)
-            ->whereDate('start', $date->toDateString());
-
-        if ($location) {
-            $query->where('location_id', $location->id);
-        }
-
-        return $query->with(['user', 'service'])
+        return Reservation::where('resource_id', $resource->id)
+            ->whereDate('start', $date->toDateString())
+            ->with(['user', 'service'])
             ->orderBy('start')
             ->get();
     }

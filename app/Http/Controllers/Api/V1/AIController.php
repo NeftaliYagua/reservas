@@ -7,7 +7,6 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\AddToWaitlistRequest;
 use App\Http\Requests\CreateAIReservationRequest;
-use App\Http\Requests\CreateRecurringReservationRequest;
 use App\Http\Requests\QueryAvailabilityRequest;
 use App\Services\AvailabilityService;
 use App\Services\ReservationService;
@@ -34,12 +33,10 @@ class AIController extends Controller
             content: new OA\JsonContent(
                 required: ['user_id', 'resource_id', 'service_id', 'start'],
                 properties: [
-                    new OA\Property(property: 'location_id', type: 'integer', nullable: true),
                     new OA\Property(property: 'user_id', type: 'integer'),
                     new OA\Property(property: 'resource_id', type: 'integer'),
                     new OA\Property(property: 'service_id', type: 'integer'),
                     new OA\Property(property: 'start', type: 'string', format: 'date-time'),
-                    new OA\Property(property: 'client_count', type: 'integer', nullable: true),
                     new OA\Property(property: 'timezone', type: 'string', nullable: true),
                     new OA\Property(property: 'notes', type: 'string', nullable: true),
                     new OA\Property(property: 'metadata', type: 'object', nullable: true),
@@ -63,7 +60,7 @@ class AIController extends Controller
 
             return response()->json([
                 'success' => true,
-                'reservation' => $reservation->load(['user', 'resource', 'service', 'location']),
+                'reservation' => $reservation->load(['user', 'resource', 'service']),
             ], 201);
         } catch (\Exception $e) {
             Log::error('IA reservation creation failed', ['error' => $e->getMessage(), 'request' => $request->all()]);
@@ -107,40 +104,6 @@ class AIController extends Controller
             'available_slots' => $slots->map(fn ($slot) => $slot->toIso8601String()),
             'count' => $slots->count(),
         ]);
-    }
-
-    /**
-     * Create recurring reservations for IA.
-     */
-    public function createRecurring(CreateRecurringReservationRequest $request): JsonResponse
-    {
-        try {
-            $validated = $request->validated();
-
-            $rule = \App\Models\RecurringRule::create([
-                'frequency' => $validated['frequency'],
-                'interval' => $validated['interval'] ?? 1,
-                'end_date' => isset($validated['end_date']) ? Carbon::parse($validated['end_date']) : null,
-                'occurrences' => $validated['occurrences'] ?? null,
-                'days_of_week' => $validated['days_of_week'] ?? null,
-            ]);
-
-            $reservations = $this->reservationService->createRecurring($rule, $validated['reservation_data']);
-
-            return response()->json([
-                'success' => true,
-                'recurring_rule_id' => $rule->id,
-                'reservations_created' => $reservations->count(),
-                'reservations' => $reservations->load(['user', 'resource', 'service', 'location']),
-            ], 201);
-        } catch (\Exception $e) {
-            Log::error('IA recurring reservation creation failed', ['error' => $e->getMessage()]);
-
-            return response()->json([
-                'success' => false,
-                'error' => $e->getMessage(),
-            ], 400);
-        }
     }
 
     /**

@@ -6,7 +6,6 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CheckAvailabilityRequest;
-use App\Models\Location;
 use App\Models\Resource;
 use App\Models\Service;
 use App\Services\AvailabilityService;
@@ -59,35 +58,6 @@ class AvailabilityController extends Controller
             'service_id' => $service->id,
             'date' => $date->toDateString(),
             'slots' => $slots->map(fn ($slot) => $slot->toIso8601String()),
-        ]);
-    }
-
-    /**
-     * Check availability by location.
-     */
-    public function checkLocation(CheckAvailabilityRequest $request, string $id): JsonResponse
-    {
-        $validated = $request->validated();
-        $location = Location::findOrFail($id);
-        $service = Service::findOrFail($validated['service_id']);
-        $date = Carbon::parse($validated['date']);
-
-        $resources = Resource::where('location_id', $location->id)
-            ->where('is_active', true)
-            ->with('resourceType')
-            ->get();
-
-        $availableResources = $resources->filter(function ($resource) use ($service, $date) {
-            return $this->availabilityService->checkWithBuffers($resource, $service, $date->copy()->setTime(9, 0));
-        });
-
-        return response()->json([
-            'location_id' => $location->id,
-            'date' => $date->toDateString(),
-            'service_id' => $service->id,
-            'available_resources' => $availableResources->pluck('id'),
-            'total_resources' => $resources->count(),
-            'available_count' => $availableResources->count(),
         ]);
     }
 }

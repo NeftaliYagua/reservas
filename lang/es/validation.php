@@ -161,7 +161,6 @@ return [
         'user_id' => 'usuario',
         'start' => 'fecha de inicio',
         'end' => 'fecha de fin',
-        'client_count' => 'cantidad de clientes',
         'notes' => 'notas',
         'internal_notes' => 'notas internas',
         'metadata' => 'metadatos',

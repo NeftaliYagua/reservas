@@ -28,6 +28,7 @@ class ResourcePanelProvider extends PanelProvider
             ->path('resource')
             ->login()
             ->brandName('Reservas')
+            ->viteTheme('resources/css/filament/resource/theme.css')
             ->colors([
                 'primary' => Color::Blue,
             ])
@@ -39,6 +40,7 @@ class ResourcePanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Resource/Widgets'), for: 'App\Filament\Resource\Widgets')
             ->widgets([
                 AccountWidget::class,
+                \App\Filament\Resource\Widgets\ResourceReservationStatsWidget::class,
                 \App\Filament\Resource\Widgets\ReservationsCalendar::class,
             ])
             ->middleware([

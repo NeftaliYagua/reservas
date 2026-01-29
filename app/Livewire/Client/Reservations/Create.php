@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Livewire\Client\Reservations;
 
-use App\Models\Location;
 use App\Models\Resource;
 use App\Models\Service;
 use App\Services\AvailabilityService;
@@ -24,8 +23,6 @@ class Create extends Component
     public string $selectedDate = '';
 
     public string $selectedTime = '';
-
-    public ?int $clientCount = 1;
 
     public ?string $notes = null;
 
@@ -49,13 +46,6 @@ class Create extends Component
             abort(403, 'Unauthorized');
         }
         $this->selectedDate = now()->addDay()->format('Y-m-d');
-    }
-
-    public function updatedLocationId(): void
-    {
-        $this->resourceId = null;
-        $this->serviceId = null;
-        $this->availableSlots = [];
     }
 
     public function updatedResourceId(): void
@@ -103,7 +93,6 @@ class Create extends Component
             'serviceId' => 'required|exists:services,id',
             'selectedDate' => 'required|date|after_or_equal:today',
             'selectedTime' => 'required|string',
-            'clientCount' => 'nullable|integer|min:1',
             'notes' => 'nullable|string|max:1000',
         ]);
 
@@ -125,7 +114,6 @@ class Create extends Component
                 'resource_id' => $this->resourceId,
                 'service_id' => $this->serviceId,
                 'start' => $start->toDateTimeString(),
-                'client_count' => $this->clientCount ?? 1,
                 'notes' => $this->notes,
             ]);
 
@@ -138,23 +126,15 @@ class Create extends Component
 
     public function render(): View|Factory
     {
-        $locations = Location::where('is_active', true)->orderBy('name')->get();
-        $resources = $this->locationId
-            ? Resource::where('location_id', $this->locationId)
-                ->where('is_active', true)
-                ->with('resourceType')
-                ->orderBy('name')
-                ->get()
-            : collect();
-        $services = $this->locationId
-            ? Service::where('location_id', $this->locationId)
-                ->where('is_active', true)
-                ->orderBy('name')
-                ->get()
-            : collect();
+        $resources = Resource::where('is_active', true)
+            ->with('resourceType')
+            ->orderBy('name')
+            ->get();
+        $services = Service::where('is_active', true)
+            ->orderBy('name')
+            ->get();
 
         return view('livewire.client.reservations.create', [
-            'locations' => $locations,
             'resources' => $resources,
             'services' => $services,
         ]);

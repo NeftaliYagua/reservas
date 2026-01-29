@@ -121,7 +121,6 @@ class ReservationApiTest extends TestCase
                 'resource_id' => $resource->id,
                 'service_id' => $service->id,
                 'start' => $start->toDateTimeString(),
-                'client_count' => 1,
             ]);
 
             $response->assertStatus(201);

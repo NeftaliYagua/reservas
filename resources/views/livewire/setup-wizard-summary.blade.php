@@ -5,9 +5,13 @@
     <div>
         <strong>Negocio:</strong> {{ $business_name ?? '' }}
     </div>
-    @if(!empty($location_name))
     <div>
-        <strong>Ubicación:</strong> {{ $location_name ?? '' }}
+        <strong>Dirección:</strong> {{ $legal_address ?? '' }}
     </div>
-    @endif
+    <div>
+        <strong>Teléfono:</strong> {{ $phone ?? '' }}
+    </div>
+    <div>
+        <strong>Email:</strong> {{ $contact_email ?? '' }}
+    </div>
 </div>

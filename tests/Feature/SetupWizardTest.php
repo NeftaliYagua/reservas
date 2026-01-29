@@ -30,7 +30,7 @@ class SetupWizardTest extends TestCase
         $this->markSystemAsInstalled();
         $superuser = User::factory()->create(['role' => UserRole::SUPERUSER]);
 
-        $response = $this->actingAs($superuser)->get('/sudo/setup');
+        $response = $this->actingAs($superuser)->get('/admin/setup');
 
         $response->assertStatus(200);
         $response->assertSee('Configuración Inicial del Sistema');
@@ -41,7 +41,7 @@ class SetupWizardTest extends TestCase
         $this->markSystemAsInstalled();
         $operator = User::factory()->create(['role' => UserRole::OPERATOR]);
 
-        $response = $this->actingAs($operator)->get('/sudo/setup');
+        $response = $this->actingAs($operator)->get('/admin/setup');
 
         $response->assertStatus(403);
     }
@@ -63,7 +63,7 @@ class SetupWizardTest extends TestCase
             'timezone' => 'America/Bogota',
         ]);
 
-        $response = $this->actingAs($superuser)->get('/sudo/setup');
+        $response = $this->actingAs($superuser)->get('/admin/setup');
 
         $response->assertStatus(200);
         $response->assertSee('Test Business');
@@ -82,7 +82,7 @@ class SetupWizardTest extends TestCase
             'email' => 'original@example.com',
         ]);
 
-        $response = $this->actingAs($superuser)->get('/sudo/setup');
+        $response = $this->actingAs($superuser)->get('/admin/setup');
 
         $response->assertStatus(200);
         $response->assertSee('Original Business');

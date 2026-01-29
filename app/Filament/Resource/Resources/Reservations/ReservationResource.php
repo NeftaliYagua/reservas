@@ -22,6 +22,21 @@ class ReservationResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    public static function getNavigationLabel(): string
+    {
+        return __('filament.Reservations');
+    }
+
+    public static function getLabel(): string
+    {
+        return __('filament.Reservation');
+    }
+
+    public static function getPluralLabel(): string
+    {
+        return __('filament.Reservations');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return ReservationForm::configure($schema);

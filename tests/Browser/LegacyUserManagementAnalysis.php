@@ -101,12 +101,12 @@ class LegacyUserManagementAnalysis extends DuskTestCase
 
             // Nuestro panel actual
             $browser->loginAs($admin)
-                ->visit('/operator')
+                ->visit('/admin')
                 ->pause(2000)
                 ->assertScreenshot('current-operator-dashboard');
 
             // Si tenemos gestión de usuarios en nuestro panel
-            // $browser->visit('/operator/users')
+            // $browser->visit('/admin/users')
             //     ->pause(2000)
             //     ->assertScreenshot('current-users-management');
         });

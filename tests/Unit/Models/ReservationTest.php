@@ -73,12 +73,6 @@ class ReservationTest extends TestCase
         $this->assertEquals($expectedEnd->format('Y-m-d H:i:s'), $calculatedEnd->format('Y-m-d H:i:s'));
     }
 
-    public function test_reservation_is_recurring_when_has_recurring_rule(): void
-    {
-        $reservation = Reservation::factory()->create(['recurring_rule_id' => null]);
-        $this->assertFalse($reservation->isRecurring());
-    }
-
     public function test_reservation_can_be_rescheduled_when_future_and_not_cancelled(): void
     {
         $reservation = Reservation::factory()->create([

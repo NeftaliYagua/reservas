@@ -58,12 +58,6 @@
                             @endif
 
                             <div>
-                                <label class="block text-sm font-medium text-gray-700">{{ __('filament.Client count') }}</label>
-                                <input type="number" wire:model="clientCount" min="1" class="mt-1 block w-full border rounded-md px-3 py-2">
-                                @error('clientCount') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                            </div>
-
-                            <div>
                                 <label class="block text-sm font-medium text-gray-700">{{ __('filament.notes') }} (Opcional)</label>
                                 <textarea wire:model="notes" rows="3" class="mt-1 block w-full border rounded-md px-3 py-2"></textarea>
                                 @error('notes') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror

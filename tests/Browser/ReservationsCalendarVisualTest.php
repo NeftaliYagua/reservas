@@ -90,7 +90,6 @@ class ReservationsCalendarVisualTest extends DuskTestCase
                 'status' => ReservationStatus::CONFIRMED,
                 'start' => $start,
                 'end' => $end,
-                'client_count' => 1,
             ]);
         }
     }
@@ -108,7 +107,7 @@ class ReservationsCalendarVisualTest extends DuskTestCase
                 ]);
 
             $browser->loginAs($admin)
-                ->visit('/operator')
+                ->visit('/admin')
                 ->waitFor('.fi-main-content', 10)
                 // Wait for Guava Calendar to load (FullCalendar uses .fc class)
                 ->waitFor('.fc', 15)
@@ -132,7 +131,7 @@ class ReservationsCalendarVisualTest extends DuskTestCase
                 ]);
 
             $browser->loginAs($admin)
-                ->visit('/operator')
+                ->visit('/admin')
                 ->waitFor('.fi-main-content', 10)
                 ->waitFor('.fc', 15)
                 ->pause(2000)

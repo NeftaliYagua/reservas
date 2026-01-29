@@ -42,8 +42,6 @@ class ReservationFactory extends Factory
             'status' => ReservationStatus::PENDING,
             'start' => $start,
             'end' => $end,
-            'client_count' => 1,
-            'recurring_rule_id' => null,
             'timezone' => 'UTC',
             'notes' => fake()->optional()->sentence(),
             'internal_notes' => null,

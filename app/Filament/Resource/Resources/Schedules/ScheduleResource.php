@@ -22,6 +22,21 @@ class ScheduleResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    public static function getNavigationLabel(): string
+    {
+        return __('filament.Schedules');
+    }
+
+    public static function getLabel(): string
+    {
+        return __('filament.Schedule');
+    }
+
+    public static function getPluralLabel(): string
+    {
+        return __('filament.Schedules');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return ScheduleForm::configure($schema);

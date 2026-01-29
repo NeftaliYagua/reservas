@@ -7,8 +7,6 @@ namespace Database\Seeders;
 use App\Enums\ReservationStatus;
 use App\Enums\UserRole;
 use App\Models\InstallationStatus;
-use App\Models\LegalSetting;
-use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\Resource;
 use App\Models\ResourceType;
@@ -97,38 +95,6 @@ class StagingSeeder extends Seeder
         InstallationStatus::getInstance()->markAsInstalled($superuser);
         $this->command->info('✓ System marked as installed');
 
-        // Step 2: Configure legal settings (same as SetupWizard)
-        LegalSetting::getInstance()->updateSettings([
-            'business_name' => 'Cortex IA - Staging',
-            'trade_registry' => 'STAGING-123456',
-            'legal_address' => 'Calle Principal 123, Bogotá, Colombia',
-            'phone' => '+57 1 234 5678',
-            'email' => 'contacto@cortex-ia.com.co',
-            'tax_id' => '900123456-7',
-        ]);
-        $this->command->info('✓ Legal settings configured');
-
-        // Step 3: Create only 2 locations (same as SetupWizard)
-        // Delete all existing locations first
-        Location::query()->delete();
-
-        $locations = [
-            Location::create([
-                'name' => 'Sede Principal',
-                'address' => 'Calle Principal 123, Bogotá',
-                'timezone' => 'America/Bogota',
-                'is_active' => true,
-            ]),
-            Location::create([
-                'name' => 'Sede Norte',
-                'address' => 'Avenida Norte 456, Medellín',
-                'timezone' => 'America/Bogota',
-                'is_active' => true,
-            ]),
-        ];
-
-        $this->command->info('✓ Created '.count($locations).' locations');
-
         // Create diverse resource types
         $resourceTypes = [
             ResourceType::factory()->physical()->create([
@@ -159,42 +125,39 @@ class StagingSeeder extends Seeder
 
         $this->command->info('✓ Created '.count($resourceTypes).' resource types');
 
-        // Create resources for each location and type
+        // Create resources for each type
         $resources = [];
-        foreach ($locations as $location) {
-            foreach ($resourceTypes as $type) {
-                $count = $type->is_human ? 2 : 3;
-                for ($i = 0; $i < $count; $i++) {
-                    $resource = Resource::factory()
-                        ->for($location)
-                        ->for($type)
+        foreach ($resourceTypes as $type) {
+            $count = $type->is_human ? 2 : 3;
+            for ($i = 0; $i < $count; $i++) {
+                $resource = Resource::factory()
+                    ->for($type)
+                    ->create([
+                        'name' => $type->is_human
+                            ? fake()->name()
+                            : $type->name.' '.($i + 1),
+                    ]);
+
+                if ($type->is_human) {
+                    $user = User::factory()->staff()->create([
+                        'name' => $resource->name,
+                        'email' => strtolower(str_replace(' ', '.', $resource->name)).'@example.com',
+                    ]);
+                    $resource->update(['user_id' => $user->id]);
+                }
+
+                $resources[] = $resource;
+
+                // Create schedules for each resource (Monday to Friday, 9 AM to 6 PM)
+                for ($day = 1; $day <= 5; $day++) {
+                    Schedule::factory()
+                        ->for($resource)
+                        ->forDay($day)
                         ->create([
-                            'name' => $type->is_human
-                                ? fake()->name()
-                                : $type->name.' '.($i + 1),
+                            'start_time' => '09:00',
+                            'end_time' => '18:00',
+                            'is_available' => true,
                         ]);
-
-                    if ($type->is_human) {
-                        $user = User::factory()->staff()->create([
-                            'name' => $resource->name,
-                            'email' => strtolower(str_replace(' ', '.', $resource->name)).'@example.com',
-                        ]);
-                        $resource->update(['user_id' => $user->id]);
-                    }
-
-                    $resources[] = $resource;
-
-                    // Create schedules for each resource (Monday to Friday, 9 AM to 6 PM)
-                    for ($day = 1; $day <= 5; $day++) {
-                        Schedule::factory()
-                            ->for($resource)
-                            ->forDay($day)
-                            ->create([
-                                'start_time' => '09:00',
-                                'end_time' => '18:00',
-                                'is_available' => true,
-                            ]);
-                    }
                 }
             }
         }
@@ -202,43 +165,39 @@ class StagingSeeder extends Seeder
         $this->command->info('✓ Created '.count($resources).' resources with schedules');
 
         // Create diverse services
-        $services = [];
-        foreach ($locations as $location) {
-            $locationServices = [
-                Service::factory()->for($location)->create([
-                    'name' => 'Usar Cancha',
-                    'description' => 'Reserva estándar para usar la cancha',
-                    'duration' => 60,
-                    'price' => 50000,
-                    'buffer_before' => 0,
-                    'buffer_after' => 10,
-                ]),
-                Service::factory()->for($location)->create([
-                    'name' => 'Clase de Entrenamiento Personal',
-                    'description' => 'Clase personalizada con entrenador',
-                    'duration' => 45,
-                    'price' => 80000,
-                    'buffer_before' => 5,
-                    'buffer_after' => 5,
-                ]),
-                Service::factory()->for($location)->group()->create([
-                    'name' => 'Clase Grupal de Yoga',
-                    'description' => 'Clase grupal de yoga',
-                    'duration' => 60,
-                    'price' => 30000,
-                    'capacity' => 15,
-                ]),
-                Service::factory()->for($location)->create([
-                    'name' => 'Sesión de Fisioterapia',
-                    'description' => 'Sesión individual de fisioterapia',
-                    'duration' => 30,
-                    'price' => 60000,
-                    'buffer_before' => 10,
-                    'buffer_after' => 10,
-                ]),
-            ];
-            $services = array_merge($services, $locationServices);
-        }
+        $services = [
+            Service::factory()->create([
+                'name' => 'Usar Cancha',
+                'description' => 'Reserva estándar para usar la cancha',
+                'duration' => 60,
+                'price' => 50000,
+                'buffer_before' => 0,
+                'buffer_after' => 10,
+            ]),
+            Service::factory()->create([
+                'name' => 'Clase de Entrenamiento Personal',
+                'description' => 'Clase personalizada con entrenador',
+                'duration' => 45,
+                'price' => 80000,
+                'buffer_before' => 5,
+                'buffer_after' => 5,
+            ]),
+            Service::factory()->group()->create([
+                'name' => 'Clase Grupal de Yoga',
+                'description' => 'Clase grupal de yoga',
+                'duration' => 60,
+                'price' => 30000,
+                'capacity' => 15,
+            ]),
+            Service::factory()->create([
+                'name' => 'Sesión de Fisioterapia',
+                'description' => 'Sesión individual de fisioterapia',
+                'duration' => 30,
+                'price' => 60000,
+                'buffer_before' => 10,
+                'buffer_after' => 10,
+            ]),
+        ];
 
         $this->command->info('✓ Created '.count($services).' services');
 
@@ -272,11 +231,9 @@ class StagingSeeder extends Seeder
                 'user_id' => $client->id,
                 'resource_id' => $resource->id,
                 'service_id' => $service->id,
-                'location_id' => $resource->location_id,
                 'status' => ReservationStatus::COMPLETED,
                 'start' => $start,
                 'end' => $end,
-                'client_count' => 1,
             ]);
             $reservationCount++;
         }
@@ -301,11 +258,9 @@ class StagingSeeder extends Seeder
                 'user_id' => $client->id,
                 'resource_id' => $resource->id,
                 'service_id' => $service->id,
-                'location_id' => $resource->location_id,
                 'status' => ReservationStatus::CONFIRMED,
                 'start' => $start,
                 'end' => $end,
-                'client_count' => 1,
             ]);
             $reservationCount++;
         }
@@ -330,11 +285,9 @@ class StagingSeeder extends Seeder
                 'user_id' => $client->id,
                 'resource_id' => $resource->id,
                 'service_id' => $service->id,
-                'location_id' => $resource->location_id,
                 'status' => ReservationStatus::PENDING,
                 'start' => $start,
                 'end' => $end,
-                'client_count' => 1,
             ]);
             $reservationCount++;
         }

@@ -6,7 +6,6 @@ namespace App\Services;
 
 use App\Enums\ReservationStatus;
 use App\Models\CancellationPolicy;
-use App\Models\RecurringRule;
 use App\Models\Reservation;
 use App\Models\Resource;
 use App\Models\Service;
@@ -55,35 +54,12 @@ class ReservationService
                 'status' => ReservationStatus::PENDING,
                 'start' => $start,
                 'end' => $end,
-                'client_count' => $data['client_count'] ?? 1,
                 'timezone' => $data['timezone'] ?? config('app.timezone'),
                 'notes' => $data['notes'] ?? null,
                 'internal_notes' => $data['internal_notes'] ?? null,
                 'metadata' => $data['metadata'] ?? null,
             ]);
         });
-    }
-
-    /**
-     * Create recurring reservations.
-     *
-     * @param  RecurringRule  $rule  The recurring rule
-     * @param  array  $data  Reservation template data
-     * @return Collection Created reservations
-     */
-    public function createRecurring(RecurringRule $rule, array $data): \Illuminate\Support\Collection
-    {
-        $start = Carbon::parse($data['start']);
-        $occurrences = $rule->generateOccurrences($start);
-
-        $reservations = collect();
-
-        foreach ($occurrences as $occurrenceStart) {
-            $data['start'] = $occurrenceStart->toDateTimeString();
-            $reservations->push($this->createReservation($data));
-        }
-
-        return $reservations;
     }
 
     /**
@@ -181,14 +157,12 @@ class ReservationService
 
         return DB::transaction(function () use ($reservation, $newStart, $newEnd) {
             $newReservation = Reservation::create([
-                'location_id' => $reservation->location_id,
                 'user_id' => $reservation->user_id,
                 'resource_id' => $reservation->resource_id,
                 'service_id' => $reservation->service_id,
                 'status' => ReservationStatus::RESCHEDULED,
                 'start' => $newStart,
                 'end' => $newEnd,
-                'client_count' => $reservation->client_count,
                 'timezone' => $reservation->timezone,
                 'notes' => $reservation->notes,
                 'internal_notes' => $reservation->internal_notes,

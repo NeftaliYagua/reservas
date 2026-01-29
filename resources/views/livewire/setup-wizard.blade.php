@@ -16,8 +16,7 @@
                     @foreach([
                         ['step' => 1, 'label' => 'Superusuario', 'icon' => 'heroicon-m-user-circle'],
                         ['step' => 2, 'label' => 'Información Jurídica', 'icon' => 'heroicon-m-document-text'],
-                        ['step' => 3, 'label' => 'Primera Ubicación', 'icon' => 'heroicon-m-map-pin'],
-                        ['step' => 4, 'label' => 'Resumen', 'icon' => 'heroicon-m-check-circle'],
+                        ['step' => 3, 'label' => 'Resumen', 'icon' => 'heroicon-m-check-circle'],
                     ] as $stepInfo)
                         <div class="flex items-center flex-1">
                             <div class="flex flex-col items-center flex-1">
@@ -45,7 +44,7 @@
             <!-- Form Card -->
             <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg border border-gray-200 dark:border-gray-700">
                 <div class="p-6 sm:p-8">
-                    @if($this->currentStep === 4)
+                    @if($this->currentStep === 3)
                         <!-- Summary Step -->
                         <div class="space-y-6">
                             <div>
@@ -59,12 +58,18 @@
                                         <dt class="text-sm font-medium text-gray-500">Negocio</dt>
                                         <dd class="mt-1 text-sm text-gray-900">{{ $this->business_name }}</dd>
                                     </div>
-                                    @if(!empty($this->location_name))
                                     <div>
-                                        <dt class="text-sm font-medium text-gray-500">Ubicación</dt>
-                                        <dd class="mt-1 text-sm text-gray-900">{{ $this->location_name }}</dd>
+                                        <dt class="text-sm font-medium text-gray-500">Dirección</dt>
+                                        <dd class="mt-1 text-sm text-gray-900">{{ $this->legal_address }}</dd>
                                     </div>
-                                    @endif
+                                    <div>
+                                        <dt class="text-sm font-medium text-gray-500">Teléfono</dt>
+                                        <dd class="mt-1 text-sm text-gray-900">{{ $this->phone }}</dd>
+                                    </div>
+                                    <div>
+                                        <dt class="text-sm font-medium text-gray-500">Email</dt>
+                                        <dd class="mt-1 text-sm text-gray-900">{{ $this->contact_email }}</dd>
+                                    </div>
                                 </dl>
                             </div>
                         </div>
@@ -82,8 +87,6 @@
                                             @endif
                                         @elseif($this->currentStep === 2)
                                             Información legal y de contacto de tu negocio
-                                        @elseif($this->currentStep === 3)
-                                            Configura tu primera ubicación o sucursal (opcional)
                                         @endif
                                     </h3>
                                     <p class="text-sm text-gray-600">
@@ -95,8 +98,6 @@
                                             @endif
                                         @elseif($this->currentStep === 2)
                                             Esta información será utilizada en documentos oficiales
-                                        @elseif($this->currentStep === 3)
-                                            Puedes agregar más ubicaciones después de la instalación
                                         @endif
                                     </p>
                                 </div>
@@ -171,17 +172,6 @@
                                             <input type="text" id="tax_id" wire:model.blur="tax_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
                                             @error('tax_id') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
                                         </div>
-                                    @elseif($this->currentStep === 3)
-                                        <div>
-                                            <label for="location_name" class="block text-sm font-medium text-gray-700">Nombre de la ubicación</label>
-                                            <input type="text" id="location_name" wire:model.blur="location_name" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
-                                            @error('location_name') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
-                                        </div>
-                                        <div>
-                                            <label for="location_address" class="block text-sm font-medium text-gray-700">Dirección</label>
-                                            <textarea id="location_address" wire:model.blur="location_address" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm"></textarea>
-                                            @error('location_address') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
-                                        </div>
                                     @endif
                                 </div>
                             </div>
@@ -202,7 +192,7 @@
                             Anterior
                         </button>
 
-                        @if($this->currentStep < 4)
+                        @if($this->currentStep < 3)
                             <button
                                 wire:click="nextStep"
                                 type="button"

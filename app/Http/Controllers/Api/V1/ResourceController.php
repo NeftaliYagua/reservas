@@ -16,11 +16,7 @@ class ResourceController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = Resource::with(['resourceType', 'location', 'user'])->where('is_active', true);
-
-        if ($request->has('location_id')) {
-            $query->where('location_id', $request->location_id);
-        }
+        $query = Resource::with(['resourceType', 'user'])->where('is_active', true);
 
         if ($request->has('resource_type_id')) {
             $query->where('resource_type_id', $request->resource_type_id);
@@ -36,7 +32,7 @@ class ResourceController extends Controller
      */
     public function show(string $id): JsonResponse
     {
-        $resource = Resource::with(['resourceType', 'location', 'user', 'schedules'])->findOrFail($id);
+        $resource = Resource::with(['resourceType', 'user', 'schedules'])->findOrFail($id);
 
         return response()->json($resource);
     }

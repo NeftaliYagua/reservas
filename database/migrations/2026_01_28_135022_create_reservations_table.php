@@ -13,15 +13,12 @@ return new class extends Migration
     {
         Schema::create('reservations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('location_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('resource_id')->constrained()->cascadeOnDelete();
             $table->foreignId('service_id')->constrained()->cascadeOnDelete();
             $table->string('status');
             $table->timestamp('start');
             $table->timestamp('end');
-            $table->integer('client_count')->default(1);
-            $table->foreignId('recurring_rule_id')->nullable()->constrained()->nullOnDelete();
             $table->string('timezone')->default('UTC');
             $table->text('notes')->nullable();
             $table->text('internal_notes')->nullable();

@@ -15,8 +15,6 @@ use Livewire\Component;
 
 class Calendar extends Component
 {
-    public ?int $locationId = null;
-
     public ?int $resourceId = null;
 
     public ?int $serviceId = null;
@@ -43,13 +41,6 @@ class Calendar extends Component
         }
         $this->currentDate = now()->format('Y-m-d');
         $this->generateCalendarDays();
-    }
-
-    public function updatedLocationId(): void
-    {
-        $this->resourceId = null;
-        $this->serviceId = null;
-        $this->timeSlots = [];
     }
 
     public function updatedResourceId(): void

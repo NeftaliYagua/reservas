@@ -8,10 +8,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class Schedule extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsActivity;
 
     /**
      * The attributes that are mass assignable.
@@ -79,5 +81,24 @@ class Schedule extends Model
             'start' => $this->start_time,
             'end' => $this->end_time,
         ];
+    }
+
+    /**
+     * Get the activity log options.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->logOnly($this->fillable);
+    }
+
+    /**
+     * Get the string representation of the schedule.
+     */
+    public function __toString(): string
+    {
+        return $this->start_time?->format('H:i').' - '.$this->end_time?->format('H:i') ?? '';
     }
 }

@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Models\Location;
 use App\Models\Resource;
 use App\Models\ResourceType;
 use App\Models\Service;
@@ -42,16 +41,6 @@ class ProductionSeeder extends Seeder
 
         $this->command->info('✓ Marked system as installed');
 
-        // Create a default location
-        $location = Location::factory()->create([
-            'name' => 'Sede Principal',
-            'address' => null,
-            'timezone' => config('app.timezone', 'UTC'),
-            'is_active' => true,
-        ]);
-
-        $this->command->info('✓ Created default location');
-
         // Create basic resource types
         $resourceTypes = [
             ResourceType::factory()->physical()->create([
@@ -69,7 +58,6 @@ class ProductionSeeder extends Seeder
         // Create one example resource of each type
         foreach ($resourceTypes as $type) {
             $resource = Resource::factory()
-                ->for($location)
                 ->for($type)
                 ->create([
                     'name' => $type->is_human ? 'Ejemplo Recurso Humano' : 'Ejemplo Recurso Físico',
@@ -87,7 +75,7 @@ class ProductionSeeder extends Seeder
         $this->command->info('✓ Created example resources');
 
         // Create one example service
-        Service::factory()->for($location)->create([
+        Service::factory()->create([
             'name' => 'Servicio Ejemplo',
             'description' => 'Servicio de ejemplo para producción',
             'duration' => 60,

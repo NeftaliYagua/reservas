@@ -40,7 +40,6 @@ class ReservationLifecycleTest extends TestCase
             'resource_id' => $this->resource->id,
             'service_id' => $this->service->id,
             'start' => $start->toDateTimeString(),
-            'client_count' => 1,
         ]);
         $response->assertStatus(201);
         $this->assertDatabaseHas('reservations', [

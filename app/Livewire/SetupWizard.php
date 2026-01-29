@@ -6,8 +6,6 @@ namespace App\Livewire;
 
 use App\Enums\UserRole;
 use App\Models\InstallationStatus;
-use App\Models\LegalSetting;
-// locations removed
 use App\Models\User;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
@@ -40,17 +38,9 @@ class SetupWizard extends Component
 
     public ?string $tax_id = null;
 
-    // Step 3: Location
-    public ?string $location_name = null;
-
-    public ?string $location_address = null;
-
-    // Timezone (not used in form, but may be set by Livewire from session)
-    public ?string $timezone = null;
-
     public int $currentStep = 1;
 
-    public const TOTAL_STEPS = 4;
+    public const TOTAL_STEPS = 2;
 
     public bool $isEditMode = false;
 
@@ -74,20 +64,12 @@ class SetupWizard extends Component
 
     protected function loadExistingData(): void
     {
-        $legal = LegalSetting::getInstance();
-        $this->business_name = $legal->business_name ?? '';
-        $this->trade_registry = $legal->trade_registry;
-        $this->legal_address = $legal->legal_address ?? '';
-        $this->phone = $legal->phone ?? '';
-        $this->contact_email = $legal->email ?? '';
-        $this->tax_id = $legal->tax_id;
-
-        // locations removed; skip location setup
-        $firstLocation = null;
-        if ($firstLocation) {
-            $this->location_name = $firstLocation->name;
-            $this->location_address = $firstLocation->address;
-        }
+        $this->business_name = env('COMPANY_NAME', '');
+        $this->trade_registry = env('COMPANY_TRADE_REGISTRY');
+        $this->legal_address = env('COMPANY_ADDRESS', '');
+        $this->phone = env('COMPANY_PHONE', '');
+        $this->contact_email = env('COMPANY_EMAIL', '');
+        $this->tax_id = env('COMPANY_NIF');
     }
 
     public function nextStep(): void
@@ -124,19 +106,6 @@ class SetupWizard extends Component
                 'trade_registry' => 'nullable|string|max:255',
                 'tax_id' => 'nullable|string|max:50',
             ],
-            3 => [
-                'location_name' => 'nullable|string|max:255',
-                'location_address' => 'nullable|string',
-            ],
-            4 => [
-                'name' => $this->isEditMode ? 'nullable' : 'required|string|max:255',
-                'email' => $this->isEditMode ? 'nullable' : 'required|email|unique:users,email|max:255',
-                'password' => $this->isEditMode ? 'nullable' : 'required|string|min:8|confirmed',
-                'business_name' => 'required|string|max:255',
-                'legal_address' => 'required|string',
-                'phone' => 'required|string|max:50',
-                'contact_email' => 'required|email|max:255',
-            ],
             default => [],
         };
     }
@@ -158,19 +127,6 @@ class SetupWizard extends Component
                 'trade_registry' => 'nullable|string|max:255',
                 'tax_id' => 'nullable|string|max:50',
             ],
-            3 => [
-                'location_name' => 'nullable|string|max:255',
-                'location_address' => 'nullable|string',
-            ],
-            4 => [
-                'name' => $this->isEditMode ? 'nullable' : 'required|string|max:255',
-                'email' => $this->isEditMode ? 'nullable' : 'required|email|unique:users,email|max:255',
-                'password' => $this->isEditMode ? 'nullable' : 'required|string|min:8|confirmed',
-                'business_name' => 'required|string|max:255',
-                'legal_address' => 'required|string',
-                'phone' => 'required|string|max:50',
-                'contact_email' => 'required|email|max:255',
-            ],
             default => [],
         };
 
@@ -179,7 +135,7 @@ class SetupWizard extends Component
 
     public function save(): void
     {
-        $this->validateStep(4);
+        $this->validateStep(2);
 
         DB::transaction(function () {
             if (! $this->isEditMode) {
@@ -193,23 +149,44 @@ class SetupWizard extends Component
                 InstallationStatus::getInstance()->markAsInstalled($superuser);
             }
 
-            LegalSetting::getInstance()->updateSettings([
-                'business_name' => $this->business_name,
-                'trade_registry' => $this->trade_registry,
-                'legal_address' => $this->legal_address,
-                'phone' => $this->phone,
-                'email' => $this->contact_email,
-                'tax_id' => $this->tax_id,
-            ]);
+            $envFile = base_path('.env');
+            if (file_exists($envFile)) {
+                $envContent = file_get_contents($envFile);
+                $envContent = preg_replace('/^COMPANY_NAME=.*$/m', "COMPANY_NAME={$this->business_name}", $envContent);
+                $envContent = preg_replace('/^COMPANY_TRADE_REGISTRY=.*$/m', "COMPANY_TRADE_REGISTRY={$this->trade_registry}", $envContent);
+                $envContent = preg_replace('/^COMPANY_ADDRESS=.*$/m', "COMPANY_ADDRESS={$this->legal_address}", $envContent);
+                $envContent = preg_replace('/^COMPANY_PHONE=.*$/m', "COMPANY_PHONE={$this->phone}", $envContent);
+                $envContent = preg_replace('/^COMPANY_EMAIL=.*$/m', "COMPANY_EMAIL={$this->contact_email}", $envContent);
+                $envContent = preg_replace('/^COMPANY_NIF=.*$/m', "COMPANY_NIF={$this->tax_id}", $envContent);
 
-            // locations removed; do nothing
+                if (! str_contains($envContent, 'COMPANY_NAME=')) {
+                    $envContent .= "\nCOMPANY_NAME={$this->business_name}\n";
+                }
+                if (! str_contains($envContent, 'COMPANY_TRADE_REGISTRY=')) {
+                    $envContent .= "COMPANY_TRADE_REGISTRY={$this->trade_registry}\n";
+                }
+                if (! str_contains($envContent, 'COMPANY_ADDRESS=')) {
+                    $envContent .= "COMPANY_ADDRESS={$this->legal_address}\n";
+                }
+                if (! str_contains($envContent, 'COMPANY_PHONE=')) {
+                    $envContent .= "COMPANY_PHONE={$this->phone}\n";
+                }
+                if (! str_contains($envContent, 'COMPANY_EMAIL=')) {
+                    $envContent .= "COMPANY_EMAIL={$this->contact_email}\n";
+                }
+                if (! str_contains($envContent, 'COMPANY_NIF=')) {
+                    $envContent .= "COMPANY_NIF={$this->tax_id}\n";
+                }
+
+                file_put_contents($envFile, $envContent);
+            }
         });
 
         if ($this->isEditMode) {
             session()->flash('message', 'Configuración actualizada correctamente.');
-            redirect()->route('filament.sudo.pages.dashboard');
+            redirect()->route('filament.admin.pages.dashboard');
         } else {
-            redirect()->route('filament.sudo.auth.login');
+            redirect()->route('filament.admin.auth.login');
         }
     }
 

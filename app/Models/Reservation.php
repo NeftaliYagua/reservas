@@ -11,10 +11,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
+use Spatie\Activitylog\LogOptions;
+use Spatie\Activitylog\Traits\LogsActivity;
 
 class Reservation extends Model implements Eventable
 {
-    use HasFactory;
+    use HasFactory, LogsActivity;
 
     /**
      * The attributes that are mass assignable.
@@ -28,8 +30,6 @@ class Reservation extends Model implements Eventable
         'status',
         'start',
         'end',
-        'client_count',
-        'recurring_rule_id',
         'timezone',
         'notes',
         'internal_notes',
@@ -47,14 +47,9 @@ class Reservation extends Model implements Eventable
             'status' => ReservationStatus::class,
             'start' => 'datetime',
             'end' => 'datetime',
-            'client_count' => 'integer',
             'metadata' => 'array',
         ];
     }
-
-    /**
-     * Get the location.
-     */
 
     /**
      * Get the user who made the reservation.
@@ -81,19 +76,6 @@ class Reservation extends Model implements Eventable
     }
 
     /**
-     * Get the recurring rule.
-     */
-    public function recurringRule(): BelongsTo
-    {
-        return $this->belongsTo(RecurringRule::class);
-    }
-
-    /**
-     * Get the parent reservation (if rescheduled).
-     */
-    // parent/child reservation relations removed: reservations no longer reference a parent reservation
-
-    /**
      * Calculate end time based on start and service.
      */
     public function calculateEnd(Carbon $start, Service $service): Carbon
@@ -103,14 +85,6 @@ class Reservation extends Model implements Eventable
             ->addMinutes($service->buffer_before)
             ->addMinutes($service->duration)
             ->addMinutes($service->buffer_after);
-    }
-
-    /**
-     * Check if reservation is recurring.
-     */
-    public function isRecurring(): bool
-    {
-        return $this->recurring_rule_id !== null;
     }
 
     /**
@@ -162,5 +136,24 @@ class Reservation extends Model implements Eventable
             ReservationStatus::COMPLETED => '#6b7280', // gray
             default => '#3b82f6', // blue
         };
+    }
+
+    /**
+     * Get the activity log options.
+     */
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+            ->logOnlyDirty()
+            ->dontSubmitEmptyLogs()
+            ->logOnly($this->fillable);
+    }
+
+    /**
+     * Get the string representation of the reservation.
+     */
+    public function __toString(): string
+    {
+        return $this->start?->format('Y-m-d H:i') ?? '';
     }
 }

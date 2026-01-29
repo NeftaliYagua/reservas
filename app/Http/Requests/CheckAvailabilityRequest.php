@@ -42,14 +42,6 @@ class CheckAvailabilityRequest extends FormRequest
             ];
         }
 
-        // Rules for checkLocation endpoint
-        if ($route && str_contains($route, 'checkLocation')) {
-            return [
-                'service_id' => 'required|exists:services,id',
-                'date' => 'required|date',
-            ];
-        }
-
         // Default rules (all fields optional for flexibility)
         return [
             'start' => 'nullable|date',

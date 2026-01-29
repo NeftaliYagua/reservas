@@ -161,7 +161,7 @@ class UserTest extends TestCase
     public function test_user_can_access_operator_panel_when_operator_and_active(): void
     {
         $operator = User::factory()->operator()->create(['status' => true]);
-        $panel = \Filament\Facades\Filament::getPanel('operator');
+        $panel = \Filament\Facades\Filament::getPanel('admin');
 
         $this->assertTrue($operator->canAccessPanel($panel));
     }
@@ -169,7 +169,7 @@ class UserTest extends TestCase
     public function test_user_can_access_operator_panel_when_admin_and_active(): void
     {
         $admin = User::factory()->admin()->create(['status' => true]);
-        $panel = \Filament\Facades\Filament::getPanel('operator');
+        $panel = \Filament\Facades\Filament::getPanel('admin');
 
         $this->assertTrue($admin->canAccessPanel($panel));
     }
@@ -177,7 +177,7 @@ class UserTest extends TestCase
     public function test_user_cannot_access_operator_panel_when_inactive(): void
     {
         $operator = User::factory()->operator()->create(['status' => false]);
-        $panel = \Filament\Facades\Filament::getPanel('operator');
+        $panel = \Filament\Facades\Filament::getPanel('admin');
 
         $this->assertFalse($operator->canAccessPanel($panel));
     }
@@ -185,7 +185,7 @@ class UserTest extends TestCase
     public function test_user_cannot_access_operator_panel_when_client(): void
     {
         $client = User::factory()->client()->create(['status' => true]);
-        $panel = \Filament\Facades\Filament::getPanel('operator');
+        $panel = \Filament\Facades\Filament::getPanel('admin');
 
         $this->assertFalse($client->canAccessPanel($panel));
     }
@@ -209,7 +209,7 @@ class UserTest extends TestCase
     public function test_user_can_access_sudo_panel_when_superuser_and_active(): void
     {
         $superuser = User::factory()->superuser()->create(['status' => true]);
-        $panel = \Filament\Facades\Filament::getPanel('sudo');
+        $panel = \Filament\Facades\Filament::getPanel('admin');
 
         $this->assertTrue($superuser->canAccessPanel($panel));
     }
@@ -217,7 +217,7 @@ class UserTest extends TestCase
     public function test_user_cannot_access_sudo_panel_when_not_superuser(): void
     {
         $admin = User::factory()->admin()->create(['status' => true]);
-        $panel = \Filament\Facades\Filament::getPanel('sudo');
+        $panel = \Filament\Facades\Filament::getPanel('admin');
 
         $this->assertFalse($admin->canAccessPanel($panel));
     }

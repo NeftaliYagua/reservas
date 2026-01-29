@@ -41,7 +41,7 @@ class ReservationController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = Reservation::with(['user', 'resource', 'service', 'location']);
+        $query = Reservation::with(['user', 'resource', 'service']);
 
         if ($request->has('status')) {
             $query->where('status', $request->status);
@@ -77,12 +77,10 @@ class ReservationController extends Controller
             content: new OA\JsonContent(
                 required: ['user_id', 'resource_id', 'service_id', 'start'],
                 properties: [
-                    new OA\Property(property: 'location_id', type: 'integer', nullable: true),
                     new OA\Property(property: 'user_id', type: 'integer'),
                     new OA\Property(property: 'resource_id', type: 'integer'),
                     new OA\Property(property: 'service_id', type: 'integer'),
                     new OA\Property(property: 'start', type: 'string', format: 'date-time'),
-                    new OA\Property(property: 'client_count', type: 'integer', nullable: true),
                     new OA\Property(property: 'timezone', type: 'string', nullable: true),
                     new OA\Property(property: 'notes', type: 'string', nullable: true),
                     new OA\Property(property: 'metadata', type: 'object', nullable: true),
@@ -103,7 +101,7 @@ class ReservationController extends Controller
             $validated = $request->validated();
             $reservation = $this->reservationService->createReservation($validated);
 
-            return response()->json($reservation->load(['user', 'resource', 'service', 'location']), 201);
+            return response()->json($reservation->load(['user', 'resource', 'service']), 201);
         } catch (\Exception $e) {
             Log::error('Failed to create reservation', ['error' => $e->getMessage(), 'request' => $request->all()]);
 
@@ -128,7 +126,7 @@ class ReservationController extends Controller
      */
     public function show(string $id): JsonResponse
     {
-        $reservation = Reservation::with(['user', 'resource', 'service', 'location'])->findOrFail($id);
+        $reservation = Reservation::with(['user', 'resource', 'service'])->findOrFail($id);
 
         return response()->json($reservation);
     }
@@ -143,7 +141,7 @@ class ReservationController extends Controller
             $validated = $request->validated();
             $reservation->update($validated);
 
-            return response()->json($reservation->fresh()->load(['user', 'resource', 'service', 'location']));
+            return response()->json($reservation->fresh()->load(['user', 'resource', 'service']));
         } catch (\Exception $e) {
             Log::error('Failed to update reservation', ['error' => $e->getMessage(), 'id' => $id]);
 

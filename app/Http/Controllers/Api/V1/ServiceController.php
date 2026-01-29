@@ -16,11 +16,7 @@ class ServiceController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $query = Service::with(['resourceType', 'location'])->where('is_active', true);
-
-        if ($request->has('location_id')) {
-            $query->where('location_id', $request->location_id);
-        }
+        $query = Service::with(['resourceType'])->where('is_active', true);
 
         if ($request->has('resource_type_id')) {
             $query->where('resource_type_id', $request->resource_type_id);
@@ -36,7 +32,7 @@ class ServiceController extends Controller
      */
     public function show(string $id): JsonResponse
     {
-        $service = Service::with(['resourceType', 'location'])->findOrFail($id);
+        $service = Service::with(['resourceType'])->findOrFail($id);
 
         return response()->json($service);
     }

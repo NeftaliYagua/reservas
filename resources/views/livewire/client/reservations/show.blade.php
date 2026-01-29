@@ -26,10 +26,6 @@
                         </div>
                         
                         <div>
-                            <p class="text-sm text-gray-500">Client Count</p>
-                            <p class="font-semibold">{{ $reservation->client_count }}</p>
-                        </div>
-                        <div>
                             <p class="text-sm text-gray-500">Created</p>
                             <p class="font-semibold">{{ $reservation->created_at->format('M d, Y H:i') }}</p>
                         </div>
