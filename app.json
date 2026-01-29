@@ -35,10 +35,44 @@
       "description": "URL de la aplicación (se configura automáticamente en Heroku)",
       "required": false
     },
+    "APP_LOCALE": {
+      "description": "Idioma por defecto de la aplicación",
+      "value": "es",
+      "required": false
+    },
+    "APP_FALLBACK_LOCALE": {
+      "description": "Idioma de respaldo",
+      "value": "en",
+      "required": false
+    },
+    "APP_FAKER_LOCALE": {
+      "description": "Idioma para datos falsos",
+      "value": "en_US",
+      "required": false
+    },
+    "APP_MAINTENANCE_DRIVER": {
+      "description": "Driver para modo mantenimiento",
+      "value": "file",
+      "required": false
+    },
+    "BCRYPT_ROUNDS": {
+      "description": "Rondas de encriptación bcrypt",
+      "value": "12",
+      "required": false
+    },
     "LOG_CHANNEL": {
       "description": "Canal de logs",
       "value": "errorlog",
       "required": true
+    },
+    "LOG_STACK": {
+      "description": "Stack de logs",
+      "value": "single",
+      "required": false
+    },
+    "LOG_DEPRECATIONS_CHANNEL": {
+      "description": "Canal para deprecaciones",
+      "required": false
     },
     "LOG_LEVEL": {
       "description": "Nivel de logs",
@@ -60,6 +94,25 @@
       "value": "redis",
       "required": true
     },
+    "SESSION_LIFETIME": {
+      "description": "Tiempo de vida de la sesión en minutos",
+      "value": "120",
+      "required": false
+    },
+    "SESSION_ENCRYPT": {
+      "description": "Encriptar sesiones",
+      "value": "false",
+      "required": false
+    },
+    "SESSION_PATH": {
+      "description": "Ruta de la sesión",
+      "value": "/",
+      "required": false
+    },
+    "SESSION_DOMAIN": {
+      "description": "Dominio de la sesión",
+      "required": false
+    },
     "CACHE_STORE": {
       "description": "Store de caché (redis recomendado)",
       "value": "redis",
@@ -77,20 +130,24 @@
     },
     "PUSHER_APP_ID": {
       "description": "ID de la aplicación Pusher",
-      "required": true
+      "required": false
     },
     "PUSHER_APP_KEY": {
       "description": "Clave de la aplicación Pusher",
-      "required": true
+      "required": false
     },
     "PUSHER_APP_SECRET": {
       "description": "Secreto de la aplicación Pusher",
-      "required": true
+      "required": false
     },
     "PUSHER_APP_CLUSTER": {
       "description": "Cluster de Pusher",
-      "value": "us2",
-      "required": true
+      "required": false
+    },
+    "FILESYSTEM_DISK": {
+      "description": "Disco del sistema de archivos",
+      "value": "local",
+      "required": false
     },
     "MAIL_MAILER": {
       "description": "Mailer para envío de correos (smtp recomendado)",
@@ -104,6 +161,117 @@
     "MAIL_FROM_NAME": {
       "description": "Nombre del remitente",
       "value": "Reservas",
+      "required": false
+    },
+    "MAIL_SCHEME": {
+      "description": "Esquema de correo",
+      "required": false
+    },
+    "MAIL_HOST": {
+      "description": "Host del servidor de correo",
+      "required": false
+    },
+    "MAIL_PORT": {
+      "description": "Puerto del servidor de correo",
+      "value": "2525",
+      "required": false
+    },
+    "MAIL_USERNAME": {
+      "description": "Usuario del servidor de correo",
+      "required": false
+    },
+    "MAIL_PASSWORD": {
+      "description": "Contraseña del servidor de correo",
+      "required": false
+    },
+    "REDIS_CLIENT": {
+      "description": "Cliente de Redis",
+      "value": "phpredis",
+      "required": false
+    },
+    "REDIS_HOST": {
+      "description": "Host de Redis (se configura automáticamente con addon)",
+      "required": false
+    },
+    "REDIS_PASSWORD": {
+      "description": "Contraseña de Redis (se configura automáticamente con addon)",
+      "required": false
+    },
+    "REDIS_PORT": {
+      "description": "Puerto de Redis",
+      "value": "6379",
+      "required": false
+    },
+    "AWS_ACCESS_KEY_ID": {
+      "description": "AWS Access Key ID",
+      "required": false
+    },
+    "AWS_SECRET_ACCESS_KEY": {
+      "description": "AWS Secret Access Key",
+      "required": false
+    },
+    "AWS_DEFAULT_REGION": {
+      "description": "Región por defecto de AWS",
+      "value": "us-east-1",
+      "required": false
+    },
+    "AWS_BUCKET": {
+      "description": "Bucket de AWS S3",
+      "required": false
+    },
+    "AWS_USE_PATH_STYLE_ENDPOINT": {
+      "description": "Usar estilo de ruta para endpoint de AWS",
+      "value": "false",
+      "required": false
+    },
+    "VITE_APP_NAME": {
+      "description": "Nombre de la aplicación para Vite",
+      "required": false
+    },
+    "VITE_PUSHER_APP_KEY": {
+      "description": "Clave de Pusher para Vite",
+      "required": false
+    },
+    "VITE_PUSHER_APP_CLUSTER": {
+      "description": "Cluster de Pusher para Vite",
+      "required": false
+    },
+    "COMPANY_NAME": {
+      "description": "Nombre de la empresa",
+      "value": "Cortex IA",
+      "required": false
+    },
+    "COMPANY_TRADE_REGISTRY": {
+      "description": "Registro comercial de la empresa",
+      "required": false
+    },
+    "COMPANY_ADDRESS": {
+      "description": "Dirección de la empresa",
+      "required": false
+    },
+    "COMPANY_PHONE": {
+      "description": "Teléfono de la empresa",
+      "required": false
+    },
+    "COMPANY_EMAIL": {
+      "description": "Correo electrónico de la empresa",
+      "required": false
+    },
+    "COMPANY_NIF": {
+      "description": "NIF/NIT de la empresa",
+      "required": false
+    },
+    "SYSTEM_SUDO": {
+      "description": "Control de acceso superusuario (1 para habilitar)",
+      "value": "1",
+      "required": false
+    },
+    "SYSTEM_SOME": {
+      "description": "Configuración del sistema SOME",
+      "required": false
+    },
+    "SYSTEM_LIPSUM": {
+      "description": "Configuración del sistema LIPSUM",
       "required": false
     }
   },
