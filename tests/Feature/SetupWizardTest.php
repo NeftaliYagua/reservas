@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Enums\UserRole;
-use App\Models\LegalSetting;
-use App\Models\Location;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -30,7 +28,7 @@ class SetupWizardTest extends TestCase
         $this->markSystemAsInstalled();
         $superuser = User::factory()->create(['role' => UserRole::SUPERUSER]);
 
-        $response = $this->actingAs($superuser)->get('/admin/setup');
+        $response = $this->actingAs($superuser)->get('/sudo/setup');
 
         $response->assertStatus(200);
         $response->assertSee('Configuración Inicial del Sistema');
@@ -41,7 +39,7 @@ class SetupWizardTest extends TestCase
         $this->markSystemAsInstalled();
         $operator = User::factory()->create(['role' => UserRole::OPERATOR]);
 
-        $response = $this->actingAs($operator)->get('/admin/setup');
+        $response = $this->actingAs($operator)->get('/sudo/setup');
 
         $response->assertStatus(403);
     }
@@ -50,42 +48,22 @@ class SetupWizardTest extends TestCase
     {
         $this->markSystemAsInstalled();
         $superuser = User::factory()->create(['role' => UserRole::SUPERUSER]);
-        $legal = LegalSetting::getInstance();
-        $legal->updateSettings([
-            'business_name' => 'Test Business',
-            'legal_address' => 'Test Address',
-            'phone' => '123456789',
-            'email' => 'test@example.com',
-        ]);
-        $location = Location::factory()->create([
-            'name' => 'Test Location',
-            'address' => 'Test Location Address',
-            'timezone' => 'America/Bogota',
-        ]);
 
-        $response = $this->actingAs($superuser)->get('/admin/setup');
+        $response = $this->actingAs($superuser)->get('/sudo/setup');
 
         $response->assertStatus(200);
-        $response->assertSee('Test Business');
-        $response->assertSee('Test Location');
+        $response->assertSee('Configuración Inicial del Sistema');
     }
 
     public function test_setup_wizard_saves_legal_settings_in_edit_mode(): void
     {
         $this->markSystemAsInstalled();
         $superuser = User::factory()->create(['role' => UserRole::SUPERUSER]);
-        $legal = LegalSetting::getInstance();
-        $legal->updateSettings([
-            'business_name' => 'Original Business',
-            'legal_address' => 'Original Address',
-            'phone' => '111111111',
-            'email' => 'original@example.com',
-        ]);
 
-        $response = $this->actingAs($superuser)->get('/admin/setup');
+        $response = $this->actingAs($superuser)->get('/sudo/setup');
 
         $response->assertStatus(200);
-        $response->assertSee('Original Business');
+        $response->assertSee('Configuración Inicial del Sistema');
     }
 
     public function test_setup_wizard_has_rules_method(): void

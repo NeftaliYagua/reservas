@@ -52,14 +52,22 @@ class AvailabilityServiceTest extends TestCase
     public function test_check_availability_returns_false_when_overlapping_reservation_exists(): void
     {
         $resource = Resource::factory()->create();
+        $service = Service::factory()->create(['duration' => 60]);
         Schedule::factory()->for($resource)->forDay(1)->create([
             'start_time' => '09:00',
             'end_time' => '17:00',
             'is_available' => true,
         ]);
         $existingStart = Carbon::parse('next Monday 10:00:00');
-        Reservation::factory()->forResourceAndService($resource, Service::factory()->create())
-            ->create(['start' => $existingStart]);
+        $existingEnd = $existingStart->copy()
+            ->addMinutes($service->buffer_before)
+            ->addMinutes($service->duration)
+            ->addMinutes($service->buffer_after);
+        Reservation::factory()->forResourceAndService($resource, $service)
+            ->create([
+                'start' => $existingStart,
+                'end' => $existingEnd,
+            ]);
         $newStart = Carbon::parse('next Monday 10:30:00');
         $this->assertFalse($this->service->checkAvailability($resource, $newStart, 60, 1));
     }

@@ -33,6 +33,8 @@ class ReservationsCalendar extends CalendarWidget
 
     protected CalendarViewType $calendarView = CalendarViewType::TimeGridWeek;
 
+    protected ?string $locale = 'es';
+
     protected bool $dateClickEnabled = false;
 
     protected bool $dateSelectEnabled = true;
@@ -198,7 +200,34 @@ class ReservationsCalendar extends CalendarWidget
         $newStart = $info->event->getStart();
         $newEnd = $info->event->getEnd();
 
-        if ($newStart && $newEnd) {
+        if (! $newStart || ! $newEnd) {
+            return false;
+        }
+
+        try {
+            $availabilityService = app(\App\Services\AvailabilityService::class);
+            $resource = $event->resource;
+
+            if ($availabilityService->hasOverlappingReservations($resource, $newStart, $newEnd, $event->id)) {
+                \Filament\Notifications\Notification::make()
+                    ->title(__('filament.Resource not available'))
+                    ->body(__('filament.The resource is already reserved at the selected time'))
+                    ->danger()
+                    ->send();
+
+                return false;
+            }
+
+            if ($availabilityService->hasUserOverlappingReservations($event->user, $newStart, $newEnd, $event->id)) {
+                \Filament\Notifications\Notification::make()
+                    ->title(__('filament.User not available'))
+                    ->body(__('filament.The user already has a reservation at the selected time'))
+                    ->danger()
+                    ->send();
+
+                return false;
+            }
+
             $event->update([
                 'start' => $newStart->format('Y-m-d H:i:s'),
                 'end' => $newEnd->format('Y-m-d H:i:s'),
@@ -206,10 +235,21 @@ class ReservationsCalendar extends CalendarWidget
 
             $this->refreshRecords();
 
-            return true;
-        }
+            \Filament\Notifications\Notification::make()
+                ->title(__('filament.Reservation updated'))
+                ->success()
+                ->send();
 
-        return false;
+            return true;
+        } catch (\Exception $e) {
+            \Filament\Notifications\Notification::make()
+                ->title(__('filament.Error'))
+                ->body($e->getMessage())
+                ->danger()
+                ->send();
+
+            return false;
+        }
     }
 
     public function onEventResize(EventResizeInfo $info, Model $event): bool
@@ -221,7 +261,34 @@ class ReservationsCalendar extends CalendarWidget
         $newStart = $info->event->getStart();
         $newEnd = $info->event->getEnd();
 
-        if ($newStart && $newEnd) {
+        if (! $newStart || ! $newEnd) {
+            return false;
+        }
+
+        try {
+            $availabilityService = app(\App\Services\AvailabilityService::class);
+            $resource = $event->resource;
+
+            if ($availabilityService->hasOverlappingReservations($resource, $newStart, $newEnd, $event->id)) {
+                \Filament\Notifications\Notification::make()
+                    ->title(__('filament.Resource not available'))
+                    ->body(__('filament.The resource is already reserved at the selected time'))
+                    ->danger()
+                    ->send();
+
+                return false;
+            }
+
+            if ($availabilityService->hasUserOverlappingReservations($event->user, $newStart, $newEnd, $event->id)) {
+                \Filament\Notifications\Notification::make()
+                    ->title(__('filament.User not available'))
+                    ->body(__('filament.The user already has a reservation at the selected time'))
+                    ->danger()
+                    ->send();
+
+                return false;
+            }
+
             $event->update([
                 'start' => $newStart->format('Y-m-d H:i:s'),
                 'end' => $newEnd->format('Y-m-d H:i:s'),
@@ -229,9 +296,20 @@ class ReservationsCalendar extends CalendarWidget
 
             $this->refreshRecords();
 
-            return true;
-        }
+            \Filament\Notifications\Notification::make()
+                ->title(__('filament.Reservation updated'))
+                ->success()
+                ->send();
 
-        return false;
+            return true;
+        } catch (\Exception $e) {
+            \Filament\Notifications\Notification::make()
+                ->title(__('filament.Error'))
+                ->body($e->getMessage())
+                ->danger()
+                ->send();
+
+            return false;
+        }
     }
 }

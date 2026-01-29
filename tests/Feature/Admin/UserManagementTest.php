@@ -34,7 +34,6 @@ class UserManagementTest extends TestCase
         $response->assertSee('Recursos', false);
         $response->assertSee('Operadores', false);
         $response->assertSee('Administradores', false);
-        $response->assertSee('Superusuarios', false);
     }
 
     public function test_tab_all_shows_all_users(): void

@@ -45,6 +45,10 @@ class ReservationService
 
         $end = $this->calculateEnd($start, $service);
 
+        if ($this->availabilityService->hasUserOverlappingReservations($user, $start, $end)) {
+            throw new \Exception('El usuario ya tiene una reserva en ese horario');
+        }
+
         return DB::transaction(function () use ($data, $resource, $service, $user, $start, $end) {
             return Reservation::create([
                 // location removed: reservations inherit location implicitly from resources
@@ -118,23 +122,13 @@ class ReservationService
 
         $newEnd = $this->calculateEnd($newStart, $service);
         $bufferStart = $newStart->copy()->subMinutes($service->buffer_before);
-        $totalDuration = $service->getTotalDuration();
 
-        $hasOverlap = \App\Models\Reservation::where('resource_id', $resource->id)
-            ->where('id', '!=', $reservation->id)
-            ->where('status', '!=', \App\Enums\ReservationStatus::CANCELLED)
-            ->where(function ($query) use ($bufferStart, $newEnd) {
-                $query->whereBetween('start', [$bufferStart, $newEnd])
-                    ->orWhereBetween('end', [$bufferStart, $newEnd])
-                    ->orWhere(function ($q) use ($bufferStart, $newEnd) {
-                        $q->where('start', '<=', $bufferStart)
-                            ->where('end', '>=', $newEnd);
-                    });
-            })
-            ->exists();
-
-        if ($hasOverlap) {
+        if ($this->availabilityService->hasOverlappingReservations($resource, $bufferStart, $newEnd, $reservation->id)) {
             throw new \Exception('Resource is not available at the new time');
+        }
+
+        if ($this->availabilityService->hasUserOverlappingReservations($reservation->user, $newStart, $newEnd, $reservation->id)) {
+            throw new \Exception('El usuario ya tiene una reserva en ese horario');
         }
 
         $schedule = \App\Models\Schedule::where('resource_id', $resource->id)

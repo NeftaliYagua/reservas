@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Api;
 
-use App\Models\Location;
 use App\Models\Resource;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -29,24 +28,9 @@ class ResourceApiTest extends TestCase
             '*' => [
                 'id',
                 'name',
-                'location_id',
                 'is_active',
             ],
         ]);
-    }
-
-    public function test_can_filter_resources_by_location(): void
-    {
-        $location = Location::first();
-        if ($location) {
-            $response = $this->getJson("/api/v1/resources?location_id={$location->id}");
-
-            $response->assertStatus(200);
-            $data = $response->json();
-            if (count($data) > 0) {
-                $this->assertEquals($location->id, $data[0]['location_id']);
-            }
-        }
     }
 
     public function test_can_filter_resources_by_resource_type(): void
@@ -76,10 +60,8 @@ class ResourceApiTest extends TestCase
             $response->assertJsonStructure([
                 'id',
                 'name',
-                'location_id',
                 'is_active',
                 'resource_type',
-                'location',
                 'user',
                 'schedules',
             ]);

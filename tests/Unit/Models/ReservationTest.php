@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Unit\Models;
 
 use App\Enums\ReservationStatus;
-use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\Resource;
 use App\Models\Service;
@@ -41,14 +40,6 @@ class ReservationTest extends TestCase
         $reservation = Reservation::factory()->forResourceAndService($resource, $service)->create();
         $this->assertInstanceOf(Service::class, $reservation->service);
         $this->assertEquals($service->id, $reservation->service->id);
-    }
-
-    public function test_reservation_belongs_to_location(): void
-    {
-        $location = Location::factory()->create();
-        $resource = Resource::factory()->for($location)->create();
-        $reservation = Reservation::factory()->forResourceAndService($resource, Service::factory()->create())->create();
-        $this->assertInstanceOf(Location::class, $reservation->location);
     }
 
     public function test_reservation_status_is_casted_to_enum(): void

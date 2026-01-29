@@ -95,7 +95,6 @@ class ReservationApiTest extends TestCase
                 'user',
                 'resource',
                 'service',
-                'location',
             ]);
         }
     }

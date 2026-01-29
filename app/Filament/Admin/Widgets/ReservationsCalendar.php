@@ -6,6 +6,13 @@ namespace App\Filament\Admin\Widgets;
 
 use App\Filament\Admin\Resources\Reservations\Schemas\ReservationForm;
 use App\Models\Reservation;
+use App\Models\Resource;
+use App\Models\Service;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Forms\Contracts\HasForms;
+use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Schema;
 use Guava\Calendar\Enums\CalendarViewType;
 use Guava\Calendar\Filament\Actions\CreateAction;
 use Guava\Calendar\Filament\Actions\DeleteAction;
@@ -21,13 +28,19 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
 
-class ReservationsCalendar extends CalendarWidget
+class ReservationsCalendar extends CalendarWidget implements HasForms
 {
+    use InteractsWithForms;
+
     protected static ?int $sort = 10;
 
     protected int|string|array $columnSpan = 'full';
 
+    protected string $view = 'filament.admin.widgets.reservations-calendar';
+
     protected CalendarViewType $calendarView = CalendarViewType::TimeGridWeek;
+
+    protected ?string $locale = 'es';
 
     protected bool $dateClickEnabled = false;
 
@@ -41,12 +54,78 @@ class ReservationsCalendar extends CalendarWidget
 
     protected ?string $defaultEventClickAction = 'view';
 
+    public ?int $resourceFilter = null;
+
+    public ?int $serviceFilter = null;
+
+    protected function getForms(): array
+    {
+        return [
+            'filtersForm',
+        ];
+    }
+
+    public function filtersForm(Schema $schema): Schema
+    {
+        return $schema
+            ->schema([
+                Fieldset::make(__('filament.Filters'))
+                    ->schema([
+                        Select::make('resourceFilter')
+                            ->label(__('filament.Resource'))
+                            ->options(Resource::query()->where('is_active', true)->orderBy('name')->pluck('name', 'id'))
+                            ->placeholder(__('filament.All Resources'))
+                            ->searchable()
+                            ->live()
+                            ->afterStateUpdated(function ($state) {
+                                $this->resourceFilter = $state;
+                                $this->refreshRecords();
+                            })
+                            ->columnSpan(1),
+                        Select::make('serviceFilter')
+                            ->label(__('filament.Service'))
+                            ->options(Service::query()->where('is_active', true)->orderBy('name')->pluck('name', 'id'))
+                            ->placeholder(__('filament.All Services'))
+                            ->searchable()
+                            ->live()
+                            ->afterStateUpdated(function ($state) {
+                                $this->serviceFilter = $state;
+                                $this->refreshRecords();
+                            })
+                            ->columnSpan(1),
+                    ])
+                    ->columns(2),
+            ])
+            ->state([
+                'resourceFilter' => $this->resourceFilter,
+                'serviceFilter' => $this->serviceFilter,
+            ]);
+    }
+
+    public function mount(): void
+    {
+        $this->filtersForm->fill([
+            'resourceFilter' => $this->resourceFilter,
+            'serviceFilter' => $this->serviceFilter,
+        ]);
+    }
+
     protected function getEvents(FetchInfo $info): Collection|array|Builder
     {
-        return Reservation::query()
+        $query = Reservation::query()
             ->where('start', '>=', $info->start)
             ->where('end', '<=', $info->end)
             ->with(['user', 'resource', 'service']);
+
+        if ($this->resourceFilter) {
+            $query->where('resource_id', $this->resourceFilter);
+        }
+
+        if ($this->serviceFilter) {
+            $query->where('service_id', $this->serviceFilter);
+        }
+
+        return $query;
     }
 
     public function reservationSchema(\Filament\Schemas\Schema $schema): \Filament\Schemas\Schema
@@ -128,7 +207,34 @@ class ReservationsCalendar extends CalendarWidget
         $newStart = $info->event->getStart();
         $newEnd = $info->event->getEnd();
 
-        if ($newStart && $newEnd) {
+        if (! $newStart || ! $newEnd) {
+            return false;
+        }
+
+        try {
+            $availabilityService = app(\App\Services\AvailabilityService::class);
+            $resource = $event->resource;
+
+            if ($availabilityService->hasOverlappingReservations($resource, $newStart, $newEnd, $event->id)) {
+                \Filament\Notifications\Notification::make()
+                    ->title(__('filament.Resource not available'))
+                    ->body(__('filament.The resource is already reserved at the selected time'))
+                    ->danger()
+                    ->send();
+
+                return false;
+            }
+
+            if ($availabilityService->hasUserOverlappingReservations($event->user, $newStart, $newEnd, $event->id)) {
+                \Filament\Notifications\Notification::make()
+                    ->title(__('filament.User not available'))
+                    ->body(__('filament.The user already has a reservation at the selected time'))
+                    ->danger()
+                    ->send();
+
+                return false;
+            }
+
             $event->update([
                 'start' => $newStart->format('Y-m-d H:i:s'),
                 'end' => $newEnd->format('Y-m-d H:i:s'),
@@ -136,10 +242,21 @@ class ReservationsCalendar extends CalendarWidget
 
             $this->refreshRecords();
 
-            return true;
-        }
+            \Filament\Notifications\Notification::make()
+                ->title(__('filament.Reservation updated'))
+                ->success()
+                ->send();
 
-        return false;
+            return true;
+        } catch (\Exception $e) {
+            \Filament\Notifications\Notification::make()
+                ->title(__('filament.Error'))
+                ->body($e->getMessage())
+                ->danger()
+                ->send();
+
+            return false;
+        }
     }
 
     public function onEventResize(EventResizeInfo $info, Model $event): bool
@@ -151,7 +268,34 @@ class ReservationsCalendar extends CalendarWidget
         $newStart = $info->event->getStart();
         $newEnd = $info->event->getEnd();
 
-        if ($newStart && $newEnd) {
+        if (! $newStart || ! $newEnd) {
+            return false;
+        }
+
+        try {
+            $availabilityService = app(\App\Services\AvailabilityService::class);
+            $resource = $event->resource;
+
+            if ($availabilityService->hasOverlappingReservations($resource, $newStart, $newEnd, $event->id)) {
+                \Filament\Notifications\Notification::make()
+                    ->title(__('filament.Resource not available'))
+                    ->body(__('filament.The resource is already reserved at the selected time'))
+                    ->danger()
+                    ->send();
+
+                return false;
+            }
+
+            if ($availabilityService->hasUserOverlappingReservations($event->user, $newStart, $newEnd, $event->id)) {
+                \Filament\Notifications\Notification::make()
+                    ->title(__('filament.User not available'))
+                    ->body(__('filament.The user already has a reservation at the selected time'))
+                    ->danger()
+                    ->send();
+
+                return false;
+            }
+
             $event->update([
                 'start' => $newStart->format('Y-m-d H:i:s'),
                 'end' => $newEnd->format('Y-m-d H:i:s'),
@@ -159,9 +303,20 @@ class ReservationsCalendar extends CalendarWidget
 
             $this->refreshRecords();
 
-            return true;
-        }
+            \Filament\Notifications\Notification::make()
+                ->title(__('filament.Reservation updated'))
+                ->success()
+                ->send();
 
-        return false;
+            return true;
+        } catch (\Exception $e) {
+            \Filament\Notifications\Notification::make()
+                ->title(__('filament.Error'))
+                ->body($e->getMessage())
+                ->danger()
+                ->send();
+
+            return false;
+        }
     }
 }

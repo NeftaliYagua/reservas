@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Api;
 
-use App\Models\Location;
 use App\Models\Resource;
 use App\Models\Schedule;
 use App\Models\Service;
@@ -18,9 +17,8 @@ class AvailabilityApiTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->location = Location::factory()->create();
-        $this->resource = Resource::factory()->for($this->location)->create();
-        $this->service = Service::factory()->for($this->location)->create(['duration' => 60]);
+        $this->resource = Resource::factory()->create();
+        $this->service = Service::factory()->create(['duration' => 60]);
         Schedule::factory()->for($this->resource)->forDay(now()->addDay()->dayOfWeek)->create([
             'start_time' => '09:00',
             'end_time' => '17:00',
@@ -46,17 +44,6 @@ class AvailabilityApiTest extends TestCase
         $data = $response->json();
         $this->assertArrayHasKey('slots', $data);
         $this->assertIsArray($data['slots']);
-    }
-
-    public function test_can_check_location_availability(): void
-    {
-        $date = now()->addDay();
-        $response = $this->getJson("/api/v1/availability/location/{$this->location->id}?date=".urlencode($date->toDateString())."&service_id={$this->service->id}");
-        $response->assertStatus(200);
-        $data = $response->json();
-        $this->assertArrayHasKey('available_resources', $data);
-        $this->assertArrayHasKey('total_resources', $data);
-        $this->assertArrayHasKey('available_count', $data);
     }
 
     public function test_availability_check_requires_valid_resource(): void

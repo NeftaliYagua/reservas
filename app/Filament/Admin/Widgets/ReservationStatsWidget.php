@@ -13,8 +13,6 @@ class ReservationStatsWidget extends StatsOverviewWidget
 {
     protected static ?int $sort = 1;
 
-    protected int|string|array $columnSpan = 'full';
-
     protected function getPollingInterval(): ?string
     {
         return '30s';

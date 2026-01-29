@@ -219,7 +219,7 @@ class UserTest extends TestCase
         $admin = User::factory()->admin()->create(['status' => true]);
         $panel = \Filament\Facades\Filament::getPanel('admin');
 
-        $this->assertFalse($admin->canAccessPanel($panel));
+        $this->assertTrue($admin->canAccessPanel($panel));
     }
 
     public function test_user_has_default_status_true(): void

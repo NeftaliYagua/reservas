@@ -10,7 +10,6 @@ use App\Models\Resource;
 use App\Models\Schedule;
 use App\Models\ScheduleException;
 use App\Models\Service;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 class AvailabilityService
@@ -19,14 +18,14 @@ class AvailabilityService
      * Check if resource is available for a given time slot.
      *
      * @param  resource  $resource  The resource to check
-     * @param  Carbon  $start  Start time
+     * @param  \Carbon\Carbon|\Illuminate\Support\Carbon  $start  Start time
      * @param  int  $duration  Duration in minutes
      * @param  int  $capacity  Required capacity
      * @return bool True if available
      */
     public function checkAvailability(
         Resource $resource,
-        Carbon $start,
+        \Carbon\Carbon|\Illuminate\Support\Carbon $start,
         int $duration,
         int $capacity = 1
     ): bool {
@@ -52,13 +51,13 @@ class AvailabilityService
      *
      * @param  resource  $resource  The resource
      * @param  Service  $service  The service
-     * @param  Carbon  $start  Start time
+     * @param  \Carbon\Carbon|\Illuminate\Support\Carbon  $start  Start time
      * @return bool True if available
      */
     public function checkWithBuffers(
         Resource $resource,
         Service $service,
-        Carbon $start
+        \Carbon\Carbon|\Illuminate\Support\Carbon $start
     ): bool {
         $bufferStart = $start->copy()->subMinutes($service->buffer_before);
         $totalDuration = $service->getTotalDuration();
@@ -75,13 +74,13 @@ class AvailabilityService
      * Get available slots for a resource on a specific date.
      *
      * @param  resource  $resource  The resource
-     * @param  Carbon  $date  The date
+     * @param  \Carbon\Carbon|\Illuminate\Support\Carbon  $date  The date
      * @param  Service  $service  The service
      * @return Collection Available time slots
      */
     public function getAvailableSlots(
         Resource $resource,
-        Carbon $date,
+        \Carbon\Carbon|\Illuminate\Support\Carbon $date,
         Service $service
     ): Collection {
         $slots = collect();
@@ -108,14 +107,14 @@ class AvailabilityService
      * Check if time is within working hours.
      *
      * @param  resource  $resource  The resource
-     * @param  Carbon  $start  Start time
-     * @param  Carbon  $end  End time
+     * @param  \Carbon\Carbon|\Illuminate\Support\Carbon  $start  Start time
+     * @param  \Carbon\Carbon|\Illuminate\Support\Carbon  $end  End time
      * @return bool True if within working hours
      */
     protected function isWithinWorkingHours(
         Resource $resource,
-        Carbon $start,
-        Carbon $end
+        \Carbon\Carbon|\Illuminate\Support\Carbon $start,
+        \Carbon\Carbon|\Illuminate\Support\Carbon $end
     ): bool {
         $schedule = $this->getScheduleForDate($resource, $start);
 
@@ -141,26 +140,51 @@ class AvailabilityService
     /**
      * Check for overlapping reservations.
      *
+     * Two time ranges overlap if and only if:
+     * start_new < end_existing AND end_new > start_existing
+     *
      * @param  resource  $resource  The resource
-     * @param  Carbon  $start  Start time
-     * @param  Carbon  $end  End time
+     * @param  \Carbon\Carbon|\Illuminate\Support\Carbon  $start  Start time
+     * @param  \Carbon\Carbon|\Illuminate\Support\Carbon  $end  End time
+     * @param  int|null  $excludeReservationId  Reservation ID to exclude from check (useful for updates)
      * @return bool True if there are overlaps
      */
-    protected function hasOverlappingReservations(
+    public function hasOverlappingReservations(
         Resource $resource,
-        Carbon $start,
-        Carbon $end
+        \Carbon\Carbon|\Illuminate\Support\Carbon $start,
+        \Carbon\Carbon|\Illuminate\Support\Carbon $end,
+        ?int $excludeReservationId = null
     ): bool {
         return Reservation::where('resource_id', $resource->id)
             ->where('status', '!=', ReservationStatus::CANCELLED)
-            ->where(function ($query) use ($start, $end) {
-                $query->whereBetween('start', [$start, $end])
-                    ->orWhereBetween('end', [$start, $end])
-                    ->orWhere(function ($q) use ($start, $end) {
-                        $q->where('start', '<=', $start)
-                            ->where('end', '>=', $end);
-                    });
-            })
+            ->when($excludeReservationId, fn ($q) => $q->where('id', '!=', $excludeReservationId))
+            ->where('start', '<', $end)
+            ->where('end', '>', $start)
+            ->exists();
+    }
+
+    /**
+     * Check if user has overlapping reservations.
+     *
+     * Prevents a user from having multiple reservations at the same time.
+     *
+     * @param  \App\Models\User  $user  The user
+     * @param  \Carbon\Carbon|\Illuminate\Support\Carbon  $start  Start time
+     * @param  \Carbon\Carbon|\Illuminate\Support\Carbon  $end  End time
+     * @param  int|null  $excludeReservationId  Reservation ID to exclude from check (useful for updates)
+     * @return bool True if user has overlapping reservations
+     */
+    public function hasUserOverlappingReservations(
+        \App\Models\User $user,
+        \Carbon\Carbon|\Illuminate\Support\Carbon $start,
+        \Carbon\Carbon|\Illuminate\Support\Carbon $end,
+        ?int $excludeReservationId = null
+    ): bool {
+        return Reservation::where('user_id', $user->id)
+            ->where('status', '!=', ReservationStatus::CANCELLED)
+            ->when($excludeReservationId, fn ($q) => $q->where('id', '!=', $excludeReservationId))
+            ->where('start', '<', $end)
+            ->where('end', '>', $start)
             ->exists();
     }
 
@@ -168,10 +192,10 @@ class AvailabilityService
      * Get schedule for a specific date.
      *
      * @param  resource  $resource  The resource
-     * @param  Carbon  $date  The date
+     * @param  \Carbon\Carbon|\Illuminate\Support\Carbon  $date  The date
      * @return Schedule|null The schedule or null
      */
-    protected function getScheduleForDate(Resource $resource, Carbon $date): ?Schedule
+    protected function getScheduleForDate(Resource $resource, \Carbon\Carbon|\Illuminate\Support\Carbon $date): ?Schedule
     {
         return Schedule::where('resource_id', $resource->id)
             ->where('day_of_week', $date->dayOfWeek)
@@ -183,10 +207,10 @@ class AvailabilityService
      * Get exception for a specific date.
      *
      * @param  resource  $resource  The resource
-     * @param  Carbon  $date  The date
+     * @param  \Carbon\Carbon|\Illuminate\Support\Carbon  $date  The date
      * @return ScheduleException|null The exception or null
      */
-    protected function getExceptionForDate(Resource $resource, Carbon $date): ?ScheduleException
+    protected function getExceptionForDate(Resource $resource, \Carbon\Carbon|\Illuminate\Support\Carbon $date): ?ScheduleException
     {
         return ScheduleException::where('resource_id', $resource->id)
             ->whereDate('date', $date->toDateString())
@@ -197,10 +221,10 @@ class AvailabilityService
      * Get working hours for a date.
      *
      * @param  resource  $resource  The resource
-     * @param  Carbon  $date  The date
+     * @param  \Carbon\Carbon|\Illuminate\Support\Carbon  $date  The date
      * @return array|null Array with 'start' and 'end' or null
      */
-    protected function getWorkingHours(Resource $resource, Carbon $date): ?array
+    protected function getWorkingHours(Resource $resource, \Carbon\Carbon|\Illuminate\Support\Carbon $date): ?array
     {
         $schedule = $this->getScheduleForDate($resource, $date);
         if (! $schedule) {

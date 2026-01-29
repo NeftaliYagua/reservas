@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Enums\ReservationStatus;
-use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\Resource;
 use App\Models\Service;

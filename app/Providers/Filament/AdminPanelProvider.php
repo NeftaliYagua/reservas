@@ -39,7 +39,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Admin/Widgets'), for: 'App\Filament\Admin\Widgets')
             ->widgets([
-                AccountWidget::class,
+                // AccountWidget::class,
                 \App\Filament\Admin\Widgets\ReservationStatsWidget::class,
                 \App\Filament\Admin\Widgets\ReservationStatusChart::class,
                 \App\Filament\Admin\Widgets\ReservationServiceChart::class,

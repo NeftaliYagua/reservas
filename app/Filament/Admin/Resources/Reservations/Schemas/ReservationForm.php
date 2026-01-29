@@ -18,42 +18,41 @@ class ReservationForm
     {
         return $schema
             ->components([
-                Fieldset::make(__('filament.General'))
+                Fieldset::make(__('filament.Resource and Service'))
                     ->schema([
                         Select::make('resource_id')
                             ->label(__('filament.Resource'))
-                            ->relationship('resource', 'name', fn (Builder $query) => $query->where('is_active', true))
+                            ->relationship('resource', 'name', fn (Builder $query) => $query->where('is_active', true)->orderBy('name'))
                             ->required()
                             ->preload()
                             ->searchable()
                             ->placeholder(__('filament.Select Resource'))
-                            ->helperText(__('filament.Select the resource for this reservation')),
+                            ->helperText(__('filament.Select the resource for this reservation'))
+                            ->columnSpan(1),
                         Select::make('service_id')
                             ->label(__('filament.Service'))
-                            ->relationship('service', 'name')
+                            ->relationship('service', 'name', fn (Builder $query) => $query->orderBy('name'))
                             ->required()
                             ->preload()
                             ->searchable()
                             ->placeholder(__('filament.Select Service'))
-                            ->helperText(__('filament.Select the service for this reservation')),
+                            ->helperText(__('filament.Select the service for this reservation'))
+                            ->columnSpan(1),
+                    ])
+                    ->columns(2),
+
+                Fieldset::make(__('filament.Client'))
+                    ->schema([
                         Select::make('user_id')
                             ->label(__('filament.Client'))
-                            ->relationship('user', 'name', fn (Builder $query) => $query->where('role', UserRole::CLIENT->value))
+                            ->relationship('user', 'name', fn (Builder $query) => $query->where('role', UserRole::CLIENT->value)->orderBy('name'))
                             ->required()
                             ->preload()
                             ->searchable()
                             ->placeholder(__('filament.Select Client'))
-                            ->helperText(__('filament.Select the client for this reservation')),
-                        ToggleButtons::make('status')
-                            ->label(__('filament.Status'))
-                            ->options(ReservationStatus::class)
-                            ->enum(ReservationStatus::class)
-                            ->required()
-                            ->inline()
-                            ->grouped()
+                            ->helperText(__('filament.Select the client for this reservation'))
                             ->columnSpanFull(),
-                    ])
-                    ->columns(2),
+                    ]),
 
                 Fieldset::make(__('filament.Timing'))
                     ->schema([
@@ -64,7 +63,8 @@ class ReservationForm
                             ->displayFormat('d/m/Y H:i')
                             ->seconds(false)
                             ->minutesStep(15)
-                            ->helperText(__('filament.Select the start date and time')),
+                            ->helperText(__('filament.Select the start date and time'))
+                            ->columnSpan(1),
                         DateTimePicker::make('end')
                             ->label(__('filament.End'))
                             ->required()
@@ -78,9 +78,22 @@ class ReservationForm
                                 if ($start && ! $state) {
                                     $set('end', \Illuminate\Support\Carbon::parse($start)->addHour()->format('Y-m-d H:i:s'));
                                 }
-                            }),
+                            })
+                            ->columnSpan(1),
                     ])
                     ->columns(2),
+
+                Fieldset::make(__('filament.Status'))
+                    ->schema([
+                        ToggleButtons::make('status')
+                            ->label(__('filament.Status'))
+                            ->options(ReservationStatus::class)
+                            ->enum(ReservationStatus::class)
+                            ->required()
+                            ->inline()
+                            ->grouped()
+                            ->columnSpanFull(),
+                    ]),
 
                 Fieldset::make(__('filament.Additional'))
                     ->schema([

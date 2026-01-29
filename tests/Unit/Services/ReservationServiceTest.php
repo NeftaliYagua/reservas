@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Unit\Services;
 
 use App\Enums\ReservationStatus;
-use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\Resource;
 use App\Models\Schedule;
@@ -31,9 +30,8 @@ class ReservationServiceTest extends TestCase
 
     public function test_create_reservation_successfully(): void
     {
-        $location = Location::factory()->create();
-        $resource = Resource::factory()->for($location)->create();
-        $service = Service::factory()->for($location)->create(['duration' => 60]);
+        $resource = Resource::factory()->create();
+        $service = Service::factory()->create(['duration' => 60]);
         $user = User::factory()->create();
         Schedule::factory()->for($resource)->forDay(now()->addDay()->dayOfWeek)->create([
             'start_time' => '09:00',
@@ -42,7 +40,6 @@ class ReservationServiceTest extends TestCase
         ]);
         $start = now()->addDay()->setTime(10, 0);
         $data = [
-            'location_id' => $location->id,
             'user_id' => $user->id,
             'resource_id' => $resource->id,
             'service_id' => $service->id,
@@ -58,13 +55,11 @@ class ReservationServiceTest extends TestCase
 
     public function test_create_reservation_throws_exception_when_not_available(): void
     {
-        $location = Location::factory()->create();
-        $resource = Resource::factory()->for($location)->create();
-        $service = Service::factory()->for($location)->create();
+        $resource = Resource::factory()->create();
+        $service = Service::factory()->create();
         $user = User::factory()->create();
         $start = now()->addDay();
         $data = [
-            'location_id' => $location->id,
             'user_id' => $user->id,
             'resource_id' => $resource->id,
             'service_id' => $service->id,
@@ -85,9 +80,8 @@ class ReservationServiceTest extends TestCase
 
     public function test_reschedule_reservation_successfully(): void
     {
-        $location = Location::factory()->create();
-        $resource = Resource::factory()->for($location)->create();
-        $service = Service::factory()->for($location)->create([
+        $resource = Resource::factory()->create();
+        $service = Service::factory()->create([
             'duration' => 60,
             'buffer_before' => 0,
             'buffer_after' => 0,
@@ -98,8 +92,16 @@ class ReservationServiceTest extends TestCase
             'end_time' => '17:00',
             'is_available' => true,
         ]);
+        $existingEnd = $originalStart->copy()
+            ->addMinutes($service->buffer_before)
+            ->addMinutes($service->duration)
+            ->addMinutes($service->buffer_after);
         $reservation = Reservation::factory()->forResourceAndService($resource, $service)
-            ->create(['start' => $originalStart, 'status' => ReservationStatus::CONFIRMED]);
+            ->create([
+                'start' => $originalStart,
+                'end' => $existingEnd,
+                'status' => ReservationStatus::CONFIRMED,
+            ]);
         $newStart = now()->addDays(2)->setTime(14, 0);
         Schedule::factory()->for($resource)->forDay($newStart->dayOfWeek)->create([
             'start_time' => '09:00',

@@ -38,15 +38,6 @@ class AdminPanelTest extends TestCase
         $response->assertStatus(200);
     }
 
-    public function test_operator_can_access_locations_list(): void
-    {
-        $operator = User::where('email', 'operador@cortex-ia.com.co')->firstOrFail();
-
-        $response = $this->actingAs($operator)->get('/admin/locations');
-
-        $response->assertStatus(200);
-    }
-
     public function test_operator_can_access_resources_list(): void
     {
         $operator = User::where('email', 'operador@cortex-ia.com.co')->firstOrFail();

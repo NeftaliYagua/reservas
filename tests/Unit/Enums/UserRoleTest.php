@@ -25,7 +25,7 @@ class UserRoleTest extends TestCase
     {
         $this->assertEquals('client', UserRole::CLIENT->value);
         $this->assertEquals('staff', UserRole::STAFF->value);
-        $this->assertEquals('admin', UserRole::OPERATOR->value);
+        $this->assertEquals('operator', UserRole::OPERATOR->value);
         $this->assertEquals('admin', UserRole::ADMIN->value);
         $this->assertEquals('superuser', UserRole::SUPERUSER->value);
     }

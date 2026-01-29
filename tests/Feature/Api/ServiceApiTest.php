@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Api;
 
-use App\Models\Location;
 use App\Models\Service;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -28,27 +27,9 @@ class ServiceApiTest extends TestCase
             '*' => [
                 'id',
                 'name',
-                'location_id',
                 'is_active',
             ],
         ]);
-    }
-
-    public function test_can_filter_services_by_location(): void
-    {
-        $location = Location::factory()->create();
-        // create services for this location and another one
-        Service::factory()->for($location)->create();
-        Service::factory()->create();
-
-        $response = $this->getJson("/api/v1/services?location_id={$location->id}");
-
-        $response->assertStatus(200);
-        $data = $response->json();
-        $this->assertNotEmpty($data);
-        foreach ($data as $service) {
-            $this->assertEquals($location->id, $service['location_id']);
-        }
     }
 
     public function test_can_filter_services_by_resource_type(): void
@@ -80,10 +61,8 @@ class ServiceApiTest extends TestCase
         $response->assertJsonStructure([
             'id',
             'name',
-            'location_id',
             'is_active',
             'resource_type',
-            'location',
         ]);
     }
 

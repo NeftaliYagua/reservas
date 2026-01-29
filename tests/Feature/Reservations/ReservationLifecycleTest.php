@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Tests\Feature\Reservations;
 
 use App\Enums\ReservationStatus;
-use App\Models\Location;
 use App\Models\Reservation;
 use App\Models\Resource;
 use App\Models\Schedule;
@@ -21,9 +20,8 @@ class ReservationLifecycleTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        $this->location = Location::factory()->create();
-        $this->resource = Resource::factory()->for($this->location)->create();
-        $this->service = Service::factory()->for($this->location)->create(['duration' => 60]);
+        $this->resource = Resource::factory()->create();
+        $this->service = Service::factory()->create(['duration' => 60]);
         $this->user = User::factory()->client()->create();
         Schedule::factory()->for($this->resource)->forDay(now()->addDay()->dayOfWeek)->create([
             'start_time' => '09:00',
