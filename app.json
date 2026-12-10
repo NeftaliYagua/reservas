@@ -23,8 +23,8 @@
       "required": true
     },
     "APP_KEY": {
-      "description": "Clave de encriptación de Laravel (base64, 32 bytes; se genera automáticamente)",
-      "generator": "secret"
+      "description": "Clave de Laravel. Si queda vacía o no es base64 de 32 bytes, la aplicación genera una válida al arrancar.",
+      "required": false
     },
     "APP_DEBUG": {
       "description": "Modo debug (false en producción)",

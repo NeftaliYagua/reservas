@@ -13,6 +13,7 @@ final class EnsureAppKey
             return false;
         }
         $decoded = base64_decode(substr($key, 7), true);
+
         return $decoded !== false && strlen($decoded) === 32;
     }
 
@@ -25,6 +26,7 @@ final class EnsureAppKey
     {
         if (! is_file($path)) {
             file_put_contents($path, 'APP_KEY='.$key.PHP_EOL);
+
             return;
         }
         $contents = file_get_contents($path);
@@ -41,6 +43,36 @@ final class EnsureAppKey
         }
     }
 
+    public static function apply(string $cachePath): string
+    {
+        $raw = getenv('APP_KEY');
+        $current = $raw === false ? null : $raw;
+        if (self::isValid($current)) {
+            return $current;
+        }
+        $stored = null;
+        if (is_file($cachePath)) {
+            $loaded = include $cachePath;
+            if (is_string($loaded) && self::isValid($loaded)) {
+                $stored = $loaded;
+            }
+        }
+        if ($stored === null) {
+            $stored = self::generate();
+            $directory = dirname($cachePath);
+            if (! is_dir($directory) && ! mkdir($directory, 0755, true) && ! is_dir($directory)) {
+                throw new RuntimeException('No se pudo crear '.$directory);
+            }
+            if (file_put_contents($cachePath, '<?php return '.var_export($stored, true).';'.PHP_EOL) === false) {
+                throw new RuntimeException('No se pudo escribir '.$cachePath);
+            }
+        }
+        putenv('APP_KEY='.$stored);
+        $_ENV['APP_KEY'] = $stored;
+        $_SERVER['APP_KEY'] = $stored;
+        return $stored;
+    }
+
     /**
      * @return array{key: string, changed: bool}
      */
@@ -49,6 +81,7 @@ final class EnsureAppKey
         if (self::isValid($current)) {
             return ['key' => (string) $current, 'changed' => false];
         }
+
         return ['key' => self::generate(), 'changed' => true];
     }
 }

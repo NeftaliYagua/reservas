@@ -53,6 +53,61 @@ class EnsureAppKeyTest extends TestCase
         $this->assertTrue(EnsureAppKey::isValid($resolved['key']));
     }
 
+    public function test_apply_replaces_invalid_env_key_and_reuses_the_stored_key(): void
+    {
+        $directory = sys_get_temp_dir().'/app-key-'.bin2hex(random_bytes(4));
+        mkdir($directory);
+        $path = $directory.'/app-key.php';
+        $previous = getenv('APP_KEY');
+        $invalid = bin2hex(random_bytes(32));
+        putenv('APP_KEY='.$invalid);
+        $_ENV['APP_KEY'] = $invalid;
+        $_SERVER['APP_KEY'] = $invalid;
+        $first = EnsureAppKey::apply($path);
+        $this->assertTrue(EnsureAppKey::isValid($first));
+        $this->assertNotSame($invalid, $first);
+        $this->assertSame($first, getenv('APP_KEY'));
+        putenv('APP_KEY=not-a-laravel-key');
+        $_ENV['APP_KEY'] = 'not-a-laravel-key';
+        $_SERVER['APP_KEY'] = 'not-a-laravel-key';
+        $second = EnsureAppKey::apply($path);
+        $this->assertSame($first, $second);
+        $this->assertSame($first, getenv('APP_KEY'));
+        if ($previous === false) {
+            putenv('APP_KEY');
+            unset($_ENV['APP_KEY'], $_SERVER['APP_KEY']);
+        } else {
+            putenv('APP_KEY='.$previous);
+            $_ENV['APP_KEY'] = $previous;
+            $_SERVER['APP_KEY'] = $previous;
+        }
+        unlink($path);
+        rmdir($directory);
+    }
+
+    public function test_apply_keeps_a_valid_env_key(): void
+    {
+        $directory = sys_get_temp_dir().'/app-key-'.bin2hex(random_bytes(4));
+        mkdir($directory);
+        $path = $directory.'/app-key.php';
+        $previous = getenv('APP_KEY');
+        $valid = EnsureAppKey::generate();
+        putenv('APP_KEY='.$valid);
+        $_ENV['APP_KEY'] = $valid;
+        $_SERVER['APP_KEY'] = $valid;
+        $this->assertSame($valid, EnsureAppKey::apply($path));
+        $this->assertFileDoesNotExist($path);
+        if ($previous === false) {
+            putenv('APP_KEY');
+            unset($_ENV['APP_KEY'], $_SERVER['APP_KEY']);
+        } else {
+            putenv('APP_KEY='.$previous);
+            $_ENV['APP_KEY'] = $previous;
+            $_SERVER['APP_KEY'] = $previous;
+        }
+        rmdir($directory);
+    }
+
     public function test_write_env_sets_or_replaces_app_key(): void
     {
         $path = tempnam(sys_get_temp_dir(), 'env');

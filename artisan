@@ -6,6 +6,9 @@ use Symfony\Component\Console\Input\ArgvInput;
 
 define('LARAVEL_START', microtime(true));
 
+require __DIR__.'/scripts/EnsureAppKey.php';
+EnsureAppKey::apply(__DIR__.'/bootstrap/cache/app-key.php');
+
 // Register the Composer autoloader...
 require __DIR__.'/vendor/autoload.php';
 
