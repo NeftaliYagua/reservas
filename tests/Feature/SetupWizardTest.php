@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use App\Enums\UserRole;
+use App\Livewire\SetupWizard;
+use App\Models\InstallationStatus;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 use Tests\TestCase;
 
 class SetupWizardTest extends TestCase
@@ -90,6 +93,30 @@ class SetupWizardTest extends TestCase
         $this->assertArrayHasKey('name', $rules, 'Las reglas del paso 1 deben incluir "name"');
         $this->assertArrayHasKey('email', $rules, 'Las reglas del paso 1 deben incluir "email"');
         $this->assertArrayHasKey('password', $rules, 'Las reglas del paso 1 deben incluir "password"');
+    }
+
+    public function test_setup_wizard_advances_from_legal_information_to_summary(): void
+    {
+        config(['testing.allow_uninstalled' => true]);
+        $status = InstallationStatus::getInstance();
+        $this->assertNotNull($status);
+        $status->update(['is_installed' => false]);
+        Livewire::test(SetupWizard::class)
+            ->set('name', 'Neftali Yagua')
+            ->set('email', 'setup-playwright@coderic.org')
+            ->set('password', 'password123')
+            ->set('password_confirmation', 'password123')
+            ->call('nextStep')
+            ->assertSet('currentStep', 2)
+            ->set('business_name', 'Coderic SAS')
+            ->set('trade_registry', '901685633')
+            ->set('legal_address', 'fsdffsdf')
+            ->set('phone', '3054552108')
+            ->set('contact_email', 'coderic@coderic.org')
+            ->set('tax_id', '901685633')
+            ->call('nextStep')
+            ->assertSet('currentStep', 3)
+            ->assertSee('Resumen de la configuración');
     }
 
     public function test_setup_wizard_validation_works_for_step_2(): void

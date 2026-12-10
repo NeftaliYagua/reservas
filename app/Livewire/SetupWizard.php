@@ -40,7 +40,7 @@ class SetupWizard extends Component
 
     public int $currentStep = 1;
 
-    public const TOTAL_STEPS = 2;
+    public const TOTAL_STEPS = 3;
 
     public bool $isEditMode = false;
 
