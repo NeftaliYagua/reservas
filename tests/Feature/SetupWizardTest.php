@@ -9,6 +9,7 @@ use App\Livewire\SetupWizard;
 use App\Models\InstallationStatus;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
 use Livewire\Livewire;
 use Tests\TestCase;
 
@@ -117,6 +118,37 @@ class SetupWizardTest extends TestCase
             ->call('nextStep')
             ->assertSet('currentStep', 3)
             ->assertSee('Resumen de la configuración');
+    }
+
+    public function test_setup_wizard_stores_the_password_that_was_entered(): void
+    {
+        config(['testing.allow_uninstalled' => true]);
+        $status = InstallationStatus::getInstance();
+        $this->assertNotNull($status);
+        $status->update(['is_installed' => false]);
+        $envPath = base_path('.env');
+        $envBackup = file_exists($envPath) ? file_get_contents($envPath) : null;
+        try {
+            Livewire::test(SetupWizard::class)
+                ->set('name', 'Coderic')
+                ->set('email', 'wizard-password@example.com')
+                ->set('password', 'password123')
+                ->set('password_confirmation', 'password123')
+                ->set('business_name', 'Coderic SAS')
+                ->set('legal_address', 'Calle 1')
+                ->set('phone', '3054552108')
+                ->set('contact_email', 'coderic@coderic.org')
+                ->set('currentStep', 3)
+                ->call('save');
+            $user = User::query()->where('email', 'wizard-password@example.com')->first();
+            $this->assertNotNull($user);
+            $this->assertTrue(Hash::check('password123', $user->password));
+            $this->assertSame(UserRole::SUPERUSER, $user->role);
+        } finally {
+            if ($envBackup !== null) {
+                file_put_contents($envPath, $envBackup);
+            }
+        }
     }
 
     public function test_setup_wizard_validation_works_for_step_2(): void
