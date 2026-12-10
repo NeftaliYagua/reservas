@@ -52,19 +52,10 @@
     },
     "scripts": {
         "ensure-app-key": [
-            "php -r \"$k=getenv('APP_KEY')?:''; exit((str_starts_with($k,'base64:')&&strlen((string)base64_decode(substr($k,7),true))===32)?0:1);\" || php artisan key:generate --ansi --force"
+            "@php scripts/ensure-app-key.php"
         ],
         "production": [
-            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
-            "@ensure-app-key",
-            "@php artisan storage:link",
-            "@php artisan migrate --force",
-            "@php artisan db:seed --class=ProductionSeeder --force",
-            "@php artisan config:cache",
-            "@php artisan event:cache",
-            "@php artisan route:cache",
-            "@php artisan view:cache",
-            "@php artisan optimize"
+            "bash scripts/production.sh"
         ],
         "setup": [
             "composer install",

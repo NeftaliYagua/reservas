@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('permissions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->after('id')->constrained()->cascadeOnDelete();
-            $table->string('resource')->after('user_id');
-            $table->boolean('lista')->default(false)->after('resource');
-            $table->boolean('masivo')->default(false)->after('lista');
-            $table->boolean('crear')->default(false)->after('masivo');
-            $table->boolean('leer')->default(false)->after('crear');
-            $table->boolean('editar')->default(false)->after('leer');
-            $table->boolean('eliminar')->default(false)->after('editar');
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->string('resource');
+            $table->boolean('lista')->default(false);
+            $table->boolean('masivo')->default(false);
+            $table->boolean('crear')->default(false);
+            $table->boolean('leer')->default(false);
+            $table->boolean('editar')->default(false);
+            $table->boolean('eliminar')->default(false);
             $table->unique(['user_id', 'resource']);
             $table->timestamps();
         });
