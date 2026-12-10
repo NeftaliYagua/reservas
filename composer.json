@@ -51,10 +51,25 @@
         }
     },
     "scripts": {
+        "ensure-app-key": [
+            "php -r \"$k=getenv('APP_KEY')?:''; exit((str_starts_with($k,'base64:')&&strlen((string)base64_decode(substr($k,7),true))===32)?0:1);\" || php artisan key:generate --ansi --force"
+        ],
+        "production": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
+            "@ensure-app-key",
+            "@php artisan storage:link",
+            "@php artisan migrate --force",
+            "@php artisan db:seed --class=ProductionSeeder --force",
+            "@php artisan config:cache",
+            "@php artisan event:cache",
+            "@php artisan route:cache",
+            "@php artisan view:cache",
+            "@php artisan optimize"
+        ],
         "setup": [
             "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
-            "@php artisan key:generate",
+            "@ensure-app-key",
             "@php artisan migrate --force",
             "npm install",
             "npm run build"
@@ -66,7 +81,7 @@
         "dev-install": [
             "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
-            "@php artisan key:generate",
+            "@ensure-app-key",
             "@php artisan migrate:fresh --force",
             "@php artisan db:seed --class=StagingSeeder --force",
             "npm install",
@@ -75,13 +90,13 @@
         "post-install": [
             "composer install --no-dev --optimize-autoloader",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
-            "@php artisan key:generate --force",
+            "@ensure-app-key",
             "@php artisan migrate --force",
             "@php artisan db:seed --class=ProductionSeeder --force",
             "@php artisan config:cache",
             "@php artisan route:cache",
             "@php artisan view:cache",
-            "npm ci --production",
+            "npm ci --omit=dev",
             "npm run build"
         ],
         "test": [

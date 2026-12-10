@@ -288,7 +288,7 @@
     }
   ],
   "scripts": {
-    "postdeploy": "./production.sh"
+    "postdeploy": "composer run production"
   },
   "stack": "heroku-24",
   "success_url": "/setup"
