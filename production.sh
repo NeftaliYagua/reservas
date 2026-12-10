@@ -11,11 +11,16 @@ echo "🚀 Starting production deployment..."
 # Ensure .env exists (Heroku provides it via app.json env vars, but just in case)
 php -r "file_exists('.env') || copy('.env.example', '.env');" || true
 
-# Generate application key if not set (Heroku should set it via app.json generator)
-if [ -z "$APP_KEY" ] || [ "$APP_KEY" = "" ]; then
-    echo "📝 Generating application key..."
+# Laravel needs base64: + 32 bytes. A plain hex from a generic secret generator is rejected.
+php -r '
+$key = getenv("APP_KEY") ?: "";
+$valid = str_starts_with($key, "base64:")
+    && strlen((string) base64_decode(substr($key, 7), true)) === 32;
+exit($valid ? 0 : 1);
+' || {
+    echo "📝 Generating a valid Laravel application key..."
     php artisan key:generate --ansi --force || true
-fi
+}
 
 # Create storage link (required for file uploads)
 echo "🔗 Creating storage link..."
