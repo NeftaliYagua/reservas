@@ -46,10 +46,7 @@ return new class extends Migration
                           AND end > NEW.start
                     ) THEN
                         SIGNAL SQLSTATE '45000'
-                        SET MESSAGE_TEXT = CONCAT(
-                            'El recurso ya está reservado en el rango de tiempo especificado (',
-                            NEW.start, ' - ', NEW.end, ')'
-                        );
+                        SET MESSAGE_TEXT = 'El recurso ya está reservado en el rango de tiempo especificado';
                     END IF;
                     
                     IF EXISTS (
@@ -62,10 +59,7 @@ return new class extends Migration
                           AND end > NEW.start
                     ) THEN
                         SIGNAL SQLSTATE '45000'
-                        SET MESSAGE_TEXT = CONCAT(
-                            'El usuario ya tiene una reserva en el rango de tiempo especificado (',
-                            NEW.start, ' - ', NEW.end, ')'
-                        );
+                        SET MESSAGE_TEXT = 'El usuario ya tiene una reserva en el rango de tiempo especificado';
                     END IF;
                 END IF;
             END
@@ -97,10 +91,7 @@ return new class extends Migration
                           AND end > NEW.start
                     ) THEN
                         SIGNAL SQLSTATE '45000'
-                        SET MESSAGE_TEXT = CONCAT(
-                            'El recurso ya está reservado en el rango de tiempo especificado (',
-                            NEW.start, ' - ', NEW.end, ')'
-                        );
+                        SET MESSAGE_TEXT = 'El recurso ya está reservado en el rango de tiempo especificado';
                     END IF;
                     
                     IF EXISTS (
@@ -114,10 +105,7 @@ return new class extends Migration
                           AND end > NEW.start
                     ) THEN
                         SIGNAL SQLSTATE '45000'
-                        SET MESSAGE_TEXT = CONCAT(
-                            'El usuario ya tiene una reserva en el rango de tiempo especificado (',
-                            NEW.start, ' - ', NEW.end, ')'
-                        );
+                        SET MESSAGE_TEXT = 'El usuario ya tiene una reserva en el rango de tiempo especificado';
                     END IF;
                 END IF;
             END
