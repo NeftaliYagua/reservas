@@ -70,6 +70,7 @@ final class EnsureAppKey
         putenv('APP_KEY='.$stored);
         $_ENV['APP_KEY'] = $stored;
         $_SERVER['APP_KEY'] = $stored;
+
         return $stored;
     }
 

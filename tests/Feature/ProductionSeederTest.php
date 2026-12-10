@@ -19,6 +19,23 @@ class ProductionSeederTest extends TestCase
     use RefreshDatabase;
 
     /**
+     * Start from the migration row: a fresh install is not installed.
+     */
+    protected function setUp(): void
+    {
+        parent::setUp();
+        config(['testing.allow_uninstalled' => true]);
+        $status = InstallationStatus::query()->first();
+        if ($status !== null) {
+            $status->update([
+                'is_installed' => false,
+                'installed_at' => null,
+                'installed_by' => null,
+            ]);
+        }
+    }
+
+    /**
      * A production install must not insert demo catalog or accounts.
      */
     public function test_production_seeder_does_not_create_demo_records(): void
@@ -35,7 +52,6 @@ class ProductionSeederTest extends TestCase
      */
     public function test_production_seeder_keeps_setup_wizard_available_on_fresh_install(): void
     {
-        config(['testing.allow_uninstalled' => true]);
         $this->seed(ProductionSeeder::class);
         $status = InstallationStatus::query()->first();
         $this->assertNotNull($status);
@@ -49,7 +65,6 @@ class ProductionSeederTest extends TestCase
      */
     public function test_production_seeder_preserves_existing_installation(): void
     {
-        config(['testing.allow_uninstalled' => true]);
         $user = User::factory()->create([
             'role' => UserRole::SUPERUSER,
         ]);
