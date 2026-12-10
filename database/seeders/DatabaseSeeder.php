@@ -11,7 +11,7 @@ use Illuminate\Database\Seeder;
  *
  * Main seeder that delegates to environment-specific seeders.
  * Automatically detects the environment and uses the appropriate seeder:
- * - Production: ProductionSeeder (minimal data)
+ * - Production: ProductionSeeder (no demo data; setup wizard finishes install)
  * - Staging/Local/Development/Testing: StagingSeeder (comprehensive test data)
  *
  * Note: StagingSeeder is used for both staging and testing environments
