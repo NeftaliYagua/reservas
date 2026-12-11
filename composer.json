@@ -21,7 +21,7 @@
         "laravel/tinker": "^2.10.1",
         "livewire/livewire": "^4.1",
         "pusher/pusher-php-server": "^7.2",
-        "spatie/laravel-activitylog": "^4.10",
+        "spatie/laravel-activitylog": "^5.1",
         "troccoli/blade-health-icons": "^5.0"
     },
     "require-dev": {
