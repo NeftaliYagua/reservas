@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Api;
 
 use App\Models\Resource;
+use App\Models\Schedule;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -31,34 +32,37 @@ class AIControllerApiTest extends TestCase
 
     public function test_can_create_reservation_via_ai(): void
     {
-        $user = User::where('email', 'cliente@cortex-ia.com.co')->firstOrFail();
+        $user = User::factory()->client()->create();
+        $resource = Resource::factory()->create();
+        $service = Service::factory()->create([
+            'duration' => 60,
+            'buffer_before' => 0,
+            'buffer_after' => 0,
+        ]);
+        $start = now()->addDay()->setTime(10, 0);
+        Schedule::factory()->for($resource)->forDay($start->dayOfWeek)->create([
+            'start_time' => '09:00',
+            'end_time' => '18:00',
+            'is_available' => true,
+        ]);
         Sanctum::actingAs($user);
-
-        $resource = Resource::first();
-        $service = Service::first();
-
-        if ($resource && $service) {
-            $start = now()->addDay()->setTime(10, 0);
-
-            $response = $this->postJson('/api/v1/ai/reservations/create', [
-                'user_id' => $user->id,
-                'resource_id' => $resource->id,
-                'service_id' => $service->id,
-                'start' => $start->toDateTimeString(),
-            ]);
-
-            $response->assertStatus(201);
-            $response->assertJsonStructure([
-                'success',
-                'reservation' => [
-                    'id',
-                    'user_id',
-                    'resource_id',
-                    'service_id',
-                ],
-            ]);
-            $this->assertTrue($response->json('success'));
-        }
+        $response = $this->postJson('/api/v1/ai/reservations/create', [
+            'user_id' => $user->id,
+            'resource_id' => $resource->id,
+            'service_id' => $service->id,
+            'start' => $start->toDateTimeString(),
+        ]);
+        $response->assertStatus(201);
+        $response->assertJsonStructure([
+            'success',
+            'reservation' => [
+                'id',
+                'user_id',
+                'resource_id',
+                'service_id',
+            ],
+        ]);
+        $this->assertTrue($response->json('success'));
     }
 
     public function test_can_query_availability_via_ai(): void
