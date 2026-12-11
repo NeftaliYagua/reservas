@@ -1104,8 +1104,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-28T08:10:45+00:00",
-            "published-time": "2026-11-28T08:11:15+00:00"
+            "time": "2026-11-28T08:10:45+00:00"
         },
         {
             "name": "dflydev/dot-access-data",
@@ -4491,8 +4490,7 @@
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
                 "source": "https://github.com/nikic/PHP-Parser/tree/v5.10.0"
             },
-            "time": "2026-11-28T17:47:43+00:00",
-            "published-time": "2026-11-28T17:48:41+00:00"
+            "time": "2026-11-28T17:47:43+00:00"
         },
         {
             "name": "nunomaduro/termwind",
@@ -4959,8 +4957,7 @@
                 "issues": "https://github.com/phpstan/phpdoc-parser/issues",
                 "source": "https://github.com/phpstan/phpdoc-parser/tree/2.6.1"
             },
-            "time": "2026-12-03T16:54:54+00:00",
-            "published-time": "2026-12-03T17:01:37+00:00"
+            "time": "2026-12-03T16:54:54+00:00"
         },
         {
             "name": "pragmarx/google2fa",
@@ -5180,8 +5177,7 @@
                 "issues": "https://github.com/php-fig/container/issues",
                 "source": "https://github.com/php-fig/container/tree/2.0.2"
             },
-            "time": "2021-11-05T16:47:00+00:00",
-            "published-time": "2021-11-05T16:53:27+00:00"
+            "time": "2021-11-05T16:47:00+00:00"
         },
         {
             "name": "psr/event-dispatcher",
@@ -5231,8 +5227,7 @@
                 "issues": "https://github.com/php-fig/event-dispatcher/issues",
                 "source": "https://github.com/php-fig/event-dispatcher/tree/1.0.0"
             },
-            "time": "2019-01-08T18:20:26+00:00",
-            "published-time": "2019-03-25T15:31:44+00:00"
+            "time": "2019-01-08T18:20:26+00:00"
         },
         {
             "name": "psr/http-client",
@@ -5442,8 +5437,7 @@
             "support": {
                 "source": "https://github.com/php-fig/log/tree/3.0.2"
             },
-            "time": "2024-09-11T13:17:53+00:00",
-            "published-time": "2024-09-11T13:21:14+00:00"
+            "time": "2024-09-11T13:17:53+00:00"
         },
         {
             "name": "psr/simple-cache",
@@ -5697,8 +5691,7 @@
                 "issues": "https://github.com/DerManoMann/type-info-extras/issues",
                 "source": "https://github.com/DerManoMann/type-info-extras/tree/1.1.1"
             },
-            "time": "2026-12-06T23:21:31+00:00",
-            "published-time": "2026-12-06T23:22:23+00:00"
+            "time": "2026-12-06T23:21:31+00:00"
         },
         {
             "name": "ralouphie/getallheaders",
@@ -6389,8 +6382,7 @@
                 "issues": "https://github.com/swagger-api/swagger-ui/issues",
                 "source": "https://github.com/swagger-api/swagger-ui/tree/v5.36.0"
             },
-            "time": "2026-11-23T07:25:52+00:00",
-            "published-time": "2026-11-23T07:26:49+00:00"
+            "time": "2026-11-23T07:25:52+00:00"
         },
         {
             "name": "symfony/clock",
@@ -6565,8 +6557,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-10T10:27:32+00:00",
-            "published-time": "2026-12-10T12:09:20+00:00"
+            "time": "2026-12-10T10:27:32+00:00"
         },
         {
             "name": "symfony/css-selector",
@@ -6706,8 +6697,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00",
-            "published-time": "2026-11-04T11:25:34+00:00"
+            "time": "2026-09-16T14:15:10+00:00"
         },
         {
             "name": "symfony/error-handler",
@@ -6954,8 +6944,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00",
-            "published-time": "2026-11-04T11:25:36+00:00"
+            "time": "2026-09-16T14:15:10+00:00"
         },
         {
             "name": "symfony/finder",
@@ -7023,8 +7012,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-09T21:54:51+00:00",
-            "published-time": "2026-12-10T12:09:23+00:00"
+            "time": "2026-12-09T21:54:51+00:00"
         },
         {
             "name": "symfony/html-sanitizer",
@@ -7555,8 +7543,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-04-10T16:19:22+00:00",
-            "published-time": "2026-04-26T14:44:50+00:00"
+            "time": "2026-04-10T16:19:22+00:00"
         },
         {
             "name": "symfony/polyfill-intl-grapheme",
@@ -7638,8 +7625,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T12:29:26+00:00",
-            "published-time": "2026-12-05T15:40:28+00:00"
+            "time": "2026-12-05T12:29:26+00:00"
         },
         {
             "name": "symfony/polyfill-intl-idn",
@@ -7811,8 +7797,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-23T22:02:09+00:00",
-            "published-time": "2026-09-30T10:23:47+00:00"
+            "time": "2026-09-23T22:02:09+00:00"
         },
         {
             "name": "symfony/polyfill-mbstring",
@@ -7897,8 +7882,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-05T12:29:41+00:00",
-            "published-time": "2026-12-05T15:40:28+00:00"
+            "time": "2026-12-05T12:29:41+00:00"
         },
         {
             "name": "symfony/polyfill-php80",
@@ -7982,8 +7966,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-25T15:50:05+00:00",
-            "published-time": "2026-09-30T10:23:35+00:00"
+            "time": "2026-09-25T15:50:05+00:00"
         },
         {
             "name": "symfony/polyfill-php83",
@@ -8223,8 +8206,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-30T15:20:09+00:00",
-            "published-time": "2026-11-15T14:20:22+00:00"
+            "time": "2026-10-30T15:20:09+00:00"
         },
         {
             "name": "symfony/polyfill-uuid",
@@ -8544,8 +8526,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-20T17:38:25+00:00",
-            "published-time": "2026-11-04T11:25:33+00:00"
+            "time": "2026-10-20T17:38:25+00:00"
         },
         {
             "name": "symfony/string",
@@ -8635,8 +8616,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-09T11:01:32+00:00",
-            "published-time": "2026-12-10T12:19:27+00:00"
+            "time": "2026-12-09T11:01:32+00:00"
         },
         {
             "name": "symfony/translation",
@@ -8811,8 +8791,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-03T08:17:19+00:00",
-            "published-time": "2026-11-04T11:25:31+00:00"
+            "time": "2026-10-03T08:17:19+00:00"
         },
         {
             "name": "symfony/type-info",
@@ -8897,8 +8876,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-08T15:34:46+00:00",
-            "published-time": "2026-12-10T12:17:59+00:00"
+            "time": "2026-12-08T15:34:46+00:00"
         },
         {
             "name": "symfony/uid",
@@ -9139,8 +9117,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-10T09:57:53+00:00",
-            "published-time": "2026-12-10T12:09:52+00:00"
+            "time": "2026-12-10T09:57:53+00:00"
         },
         {
             "name": "tijsverkoyen/css-to-inline-styles",
@@ -9572,8 +9549,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-07T02:19:49+00:00",
-            "published-time": "2026-12-07T02:29:58+00:00"
+            "time": "2026-12-07T02:19:49+00:00"
         }
     ],
     "packages-dev": [
@@ -9978,16 +9954,16 @@
         },
         {
             "name": "laravel/pint",
-            "version": "v1.27.0",
+            "version": "v1.32.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/pint.git",
-                "reference": "c67b4195b75491e4dfc6b00b1c78b68d86f54c90"
+                "reference": "1cf8e0320bed4b3c6e51df92039a5636c3887728"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/pint/zipball/c67b4195b75491e4dfc6b00b1c78b68d86f54c90",
-                "reference": "c67b4195b75491e4dfc6b00b1c78b68d86f54c90",
+                "url": "https://api.github.com/repos/laravel/pint/zipball/1cf8e0320bed4b3c6e51df92039a5636c3887728",
+                "reference": "1cf8e0320bed4b3c6e51df92039a5636c3887728",
                 "shasum": ""
             },
             "require": {
@@ -9995,16 +9971,19 @@
                 "ext-mbstring": "*",
                 "ext-tokenizer": "*",
                 "ext-xml": "*",
-                "php": "^8.2.0"
+                "php": "^8.3.0"
             },
             "require-dev": {
-                "friendsofphp/php-cs-fixer": "^3.92.4",
-                "illuminate/view": "^12.44.0",
-                "larastan/larastan": "^3.8.1",
-                "laravel-zero/framework": "^12.0.4",
-                "mockery/mockery": "^1.6.12",
-                "nunomaduro/termwind": "^2.3.3",
-                "pestphp/pest": "^3.8.4"
+                "composer/semver": "^3.6.0",
+                "friendsofphp/php-cs-fixer": "^3.95.30",
+                "illuminate/view": "^13.42.0",
+                "larastan/larastan": "^3.15.0",
+                "laravel-zero/framework": "^13.0.0",
+                "laravel/agent-detector": "^2.0.5",
+                "laravel/prompts": "^0.3.27",
+                "mockery/mockery": "^1.6.15",
+                "nunomaduro/termwind": "^2.4.1",
+                "pestphp/pest": "^4.7.8"
             },
             "bin": [
                 "builds/pint"
@@ -10041,7 +10020,7 @@
                 "issues": "https://github.com/laravel/pint/issues",
                 "source": "https://github.com/laravel/pint"
             },
-            "time": "2026-01-05T16:49:17+00:00"
+            "time": "2026-11-11T16:45:13+00:00"
         },
         {
             "name": "laravel/sail",
@@ -12132,5 +12111,5 @@
         "php": "^8.3"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
