@@ -40,10 +40,6 @@
                                     "start"
                                 ],
                                 "properties": {
-                                    "location_id": {
-                                        "type": "integer",
-                                        "nullable": true
-                                    },
                                     "user_id": {
                                         "type": "integer"
                                     },
@@ -56,10 +52,6 @@
                                     "start": {
                                         "type": "string",
                                         "format": "date-time"
-                                    },
-                                    "client_count": {
-                                        "type": "integer",
-                                        "nullable": true
                                     },
                                     "timezone": {
                                         "type": "string",
@@ -174,10 +166,6 @@
                                     "start"
                                 ],
                                 "properties": {
-                                    "location_id": {
-                                        "type": "integer",
-                                        "nullable": true
-                                    },
                                     "user_id": {
                                         "type": "integer"
                                     },
@@ -190,10 +178,6 @@
                                     "start": {
                                         "type": "string",
                                         "format": "date-time"
-                                    },
-                                    "client_count": {
-                                        "type": "integer",
-                                        "nullable": true
                                     },
                                     "timezone": {
                                         "type": "string",

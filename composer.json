@@ -13,7 +13,7 @@
         "codeat3/blade-grommet-icons": "^1.10",
         "codeat3/blade-pepicons": "^1.6",
         "codeat3/blade-simple-icons": "^8.1",
-        "darkaonline/l5-swagger": "^10.1",
+        "darkaonline/l5-swagger": "^12.0",
         "filament/filament": "^5.0",
         "guava/calendar": "^3.0",
         "laravel/framework": "^12.0",

@@ -103,6 +103,12 @@ return [
 
         'scanOptions' => [
             /**
+             * classic keeps the attribute scan this project already publishes.
+             * hybrid is the package default and can change the generated document.
+             */
+            'mode' => env('L5_SWAGGER_SCAN_MODE', 'classic'),
+
+            /**
              * Configuration for default processors. Allows to pass processors configuration to swagger-php.
              *
              * @link https://zircote.github.io/swagger-php/reference/processors.html
